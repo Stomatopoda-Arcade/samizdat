@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 import type { BackupSection } from '@/backup/sections';
-import { parseCardRef } from '@/sets/schema';
+import { parseCardRef, setOrUniverseId } from '@/sets/schema';
 
 import { checkDeckName } from './name';
 import { listDecks, replaceAllDecks } from './repository';
-import { SLOT_IDS, type SlotId } from './slots';
+import { inferDeckSet, SLOT_IDS, type SlotId } from './slots';
 
 export const DECKS_SECTION = 'decks';
 
@@ -19,6 +19,8 @@ const deckSchema = z.object({
     const checked = checkDeckName(name);
     return checked.ok && checked.name === name;
   }, 'invalid deck name'),
+  /** Left out by backups made before decks had a set; restored with `inferDeckSet`. */
+  setId: setOrUniverseId.nullable().optional(),
   slots: z.object(
     Object.fromEntries(SLOT_IDS.map((id) => [id, cardRefSchema.nullable()])) as Record<
       SlotId,
@@ -38,8 +40,9 @@ export const decksSectionSchema = z.object({
 export type DecksSection = z.infer<typeof decksSectionSchema>;
 
 /**
- * Every deck, by card reference. Importing replaces all decks on the device; references to
- * cards that are not installed there show as missing until their set is installed.
+ * Every deck, by set and card reference. Importing replaces all decks on the device; references
+ * to cards that are not installed there show as missing until their set is installed. Decks
+ * from backups made before decks had a set get the set most of their cards come from.
  */
 export const decksSection: BackupSection<DecksSection> = {
   name: DECKS_SECTION,
@@ -50,6 +53,7 @@ export const decksSection: BackupSection<DecksSection> = {
       decks: decks.map((deck) => ({
         id: deck.id,
         name: deck.name,
+        setId: deck.setId,
         slots: { ...deck.slots },
         createdAt: deck.createdAt,
         updatedAt: deck.updatedAt,
@@ -57,6 +61,12 @@ export const decksSection: BackupSection<DecksSection> = {
     };
   },
   async importDb(db, data) {
-    await replaceAllDecks(db, data.decks);
+    await replaceAllDecks(
+      db,
+      data.decks.map((deck) => ({
+        ...deck,
+        setId: deck.setId === undefined ? inferDeckSet(deck.slots) : deck.setId,
+      })),
+    );
   },
 };

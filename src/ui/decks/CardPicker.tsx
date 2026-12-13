@@ -8,13 +8,13 @@ import { getDeck, updateSlot } from '@/decks/repository';
 import { isSlotId, type SlotId } from '@/decks/slots';
 import { useDecksStore } from '@/decks/store';
 import { setFileUri } from '@/sets/library';
-import { getCard, listSets, listUniverses, type SearchResult } from '@/sets/repository';
+import { getCard, getInstalledSet, type SearchResult } from '@/sets/repository';
 import { cardRef } from '@/sets/schema';
 
 import { CardView } from '../card/CardView';
 import { SUIT_LABEL, SUIT_SYMBOL, suitColor } from '../card/suits';
 import { Body, Button, ErrorText, Field, Screen, useColors } from '../kit';
-import { Chip, ChipRow, SectionHeading } from '../library/parts';
+import { SectionHeading } from '../library/parts';
 import { useLibraryData } from '../library/useLibraryData';
 import { Spacing } from '../theme';
 import { slotLabel } from './labels';
@@ -36,24 +36,21 @@ export function CardPicker() {
 
 function Picker({ deckId, slot }: { deckId: string; slot: SlotId }) {
   const router = useRouter();
-  const [universeId, setUniverseId] = useState<string | null>(null);
-  const [setId, setSetId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const deck = useDeckData((db) => getDeck(db, deckId), [deckId]);
-  const universes = useLibraryData((db) => listUniverses(db), []);
-  // Set filters are offered within one universe: the chosen one, or the only one installed.
-  const onlyUniverse =
-    universes.status === 'ready' && universes.data.length === 1 ? universes.data[0]!.id : null;
-  const setsOf = universeId ?? onlyUniverse;
-  const sets = useLibraryData(async (db) => (setsOf ? listSets(db, setsOf) : []), [setsOf]);
   const slots = deck.status === 'ready' ? deck.data?.slots : undefined;
+  const setId = deck.status === 'ready' ? (deck.data?.setId ?? null) : null;
+  const deckSet = useLibraryData(
+    async (db) => (setId ? getInstalledSet(db, setId) : null),
+    [setId],
+  );
   const cards = useDeckData(
-    async (db) => (slots ? listEligibleCards(db, slots, slot, { universeId, setId, query }) : []),
+    async (db) => (slots ? listEligibleCards(db, setId, slots, slot, { query }) : []),
     // `slots` is a new object on each deck load; its contents are what matter.
-    [JSON.stringify(slots ?? null), slot, universeId, setId, query],
+    [JSON.stringify(slots ?? null), setId, slot, query],
   );
 
   if (deck.status === 'loading') return <Screen>{null}</Screen>;
@@ -84,11 +81,6 @@ function Picker({ deckId, slot }: { deckId: string; slot: SlotId }) {
     }
   }
 
-  function chooseUniverse(next: string | null) {
-    setUniverseId(next);
-    setSetId(null);
-  }
-
   return (
     <Screen>
       <Stack.Screen options={{ title: slotLabel(slot) }} />
@@ -106,37 +98,27 @@ function Picker({ deckId, slot }: { deckId: string; slot: SlotId }) {
         returnKeyType="search"
         clearButtonMode="while-editing"
       />
-      {universes.status === 'ready' && universes.data.length > 1 ? (
-        <ChipRow>
-          <Chip label="All universes" selected={!universeId} onPress={() => chooseUniverse(null)} />
-          {universes.data.map((u) => (
-            <Chip
-              key={u.id}
-              label={u.name}
-              selected={universeId === u.id}
-              onPress={() => chooseUniverse(u.id)}
-            />
-          ))}
-        </ChipRow>
-      ) : null}
-      {sets.status === 'ready' && sets.data.length > 1 ? (
-        <ChipRow>
-          <Chip label="All sets" selected={!setId} onPress={() => setSetId(null)} />
-          {sets.data.map((s) => (
-            <Chip
-              key={s.id}
-              label={s.name}
-              selected={setId === s.id}
-              onPress={() => setSetId(s.id)}
-            />
-          ))}
-        </ChipRow>
+      {setId === null ? (
+        <Body muted>Choose a set for this deck before adding cards.</Body>
+      ) : deckSet.status === 'ready' && !deckSet.data ? (
+        <Body muted>
+          This deck&apos;s set, {setId}, is not installed. Install it again, or change the
+          deck&apos;s set, to choose cards.
+        </Body>
+      ) : deckSet.status === 'ready' ? (
+        <Body muted>Cards from {deckSet.data!.name}, this deck&apos;s set.</Body>
       ) : null}
 
       {cards.status === 'error' ? <ErrorText>{cards.error}</ErrorText> : null}
-      {cards.status === 'ready' && cards.data.length === 0 ? (
+      {cards.status === 'ready' &&
+      cards.data.length === 0 &&
+      deckSet.status === 'ready' &&
+      deckSet.data ? (
         <Body muted>
-          No cards fit this slot with these filters. Cards already in this deck are not offered.
+          {query.trim()
+            ? 'No cards in this set fit this slot and match your search.'
+            : 'No cards in this set fit this slot.'}{' '}
+          Cards already in this deck are not offered.
         </Body>
       ) : null}
       {cards.status === 'ready' && cards.data.length > 0 ? (

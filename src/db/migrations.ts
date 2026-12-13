@@ -1,3 +1,5 @@
+import { inferDeckSet, type DeckSlots } from '@/decks/slots';
+
 import type { Migration } from './types';
 
 /**
@@ -126,6 +128,36 @@ export const MIGRATIONS: readonly Migration[] = [
           recorded_at INTEGER NOT NULL
         );
       `);
+    },
+  },
+  {
+    version: 5,
+    async up(db) {
+      // Each deck belongs to one set. Like the slot references, `set_id` is not a foreign key:
+      // removing a set leaves it in place, shown as not installed. Existing decks get the set
+      // most of their cards come from (see `inferDeckSet`); slots from other sets are kept and
+      // shown as from the wrong set. Decks with no cards stay null until the player picks one.
+      await db.execAsync('ALTER TABLE decks ADD COLUMN set_id TEXT');
+      const rows = await db.getAllAsync<{ id: string } & Record<string, string | null>>(
+        `SELECT id, leader_ref, spades_ref, hearts_ref, diamonds_ref, clubs_ref,
+                ace_spades_ref, ace_hearts_ref, ace_diamonds_ref, ace_clubs_ref
+           FROM decks`,
+      );
+      for (const row of rows) {
+        const slots: DeckSlots = {
+          leader: row.leader_ref ?? null,
+          spades: row.spades_ref ?? null,
+          hearts: row.hearts_ref ?? null,
+          diamonds: row.diamonds_ref ?? null,
+          clubs: row.clubs_ref ?? null,
+          aceSpades: row.ace_spades_ref ?? null,
+          aceHearts: row.ace_hearts_ref ?? null,
+          aceDiamonds: row.ace_diamonds_ref ?? null,
+          aceClubs: row.ace_clubs_ref ?? null,
+        };
+        const setId = inferDeckSet(slots);
+        if (setId) await db.runAsync('UPDATE decks SET set_id = ? WHERE id = ?', setId, row.id);
+      }
     },
   },
 ];

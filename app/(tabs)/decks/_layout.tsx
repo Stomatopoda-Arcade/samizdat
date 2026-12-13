@@ -7,6 +7,7 @@ export default function DecksLayout() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{ title: 'Decks' }} />
+      <Stack.Screen name="choose-set" options={{ title: 'Choose a set' }} />
       <Stack.Screen name="[id]/index" options={{ title: 'Deck' }} />
       <Stack.Screen name="[id]/pick/[slot]" options={{ title: 'Choose a card' }} />
       <Stack.Screen name="[id]/reference" options={{ title: 'Reference' }} />

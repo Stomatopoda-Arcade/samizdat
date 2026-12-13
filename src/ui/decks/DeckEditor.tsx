@@ -14,7 +14,7 @@ import { confirm } from '../confirm';
 import { Body, Button, ErrorText, Field, Screen, useColors } from '../kit';
 import { SectionHeading } from '../library/parts';
 import { Spacing } from '../theme';
-import { slotLabel, slotProblem } from './labels';
+import { deckSetLabel, slotLabel, slotProblem } from './labels';
 import { useDeckData } from './useDeckData';
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -47,7 +47,7 @@ export function DeckEditor() {
       </Screen>
     );
   }
-  const { deck, evaluation } = state.data;
+  const { deck, evaluation, set } = state.data;
   const ready = SLOT_IDS.filter((slot) => evaluation.slots[slot].status === 'ok').length;
 
   async function duplicate() {
@@ -84,14 +84,33 @@ export function DeckEditor() {
     }
   }
 
+  const chooseSet = () =>
+    router.push({ pathname: '/decks/choose-set', params: { deckId: deck.id } });
+  // A deck without a set takes no cards, so its slots lead to choosing one first.
   const pick = (slot: SlotId) =>
-    router.push({ pathname: '/decks/[id]/pick/[slot]', params: { id: deck.id, slot } });
+    deck.setId === null
+      ? chooseSet()
+      : router.push({ pathname: '/decks/[id]/pick/[slot]', params: { id: deck.id, slot } });
 
   return (
     <Screen>
       <Stack.Screen options={{ title: deck.name }} />
       {/* Keyed by the saved name, so it starts over when the name changes elsewhere. */}
       <NameField key={`${deck.id}:${deck.name}`} deckId={deck.id} name={deck.name} />
+
+      {set ? (
+        <>
+          <Body muted>Set: {deckSetLabel(set)}</Body>
+          <Button title="Change set" variant="secondary" onPress={chooseSet} disabled={busy} />
+        </>
+      ) : (
+        <>
+          <Body>
+            Choose a set for this deck before adding cards. All of its cards come from it.
+          </Body>
+          <Button title="Choose a set" onPress={chooseSet} disabled={busy} />
+        </>
+      )}
 
       <Body muted={evaluation.complete}>
         {evaluation.complete

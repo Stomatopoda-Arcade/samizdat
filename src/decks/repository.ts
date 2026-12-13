@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 
 import type { Db } from '@/db/types';
 import { manifestCards } from '@/sets/repository';
-import { parseCardRef, type SetManifest } from '@/sets/schema';
+import { parseCardRef, setOrUniverseId, type SetManifest } from '@/sets/schema';
 
 import { checkDeckName, duplicateDeckName, newDeckName } from './name';
 import { emptySlots, SLOT_IDS, type Deck, type SlotId } from './slots';
@@ -25,6 +25,7 @@ const SLOT_COLUMNS = SLOT_IDS.map((id) => SLOT_COLUMN[id]);
 type DeckRow = {
   id: string;
   name: string;
+  set_id: string | null;
   created_at: number;
   updated_at: number;
 } & Record<string, string | number | null>;
@@ -35,6 +36,7 @@ function toDeck(row: DeckRow): Deck {
   return {
     id: row.id,
     name: row.name,
+    setId: row.set_id ?? null,
     slots,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -47,6 +49,11 @@ function validName(input: string): string {
   return result.name;
 }
 
+function validSetId(setId: string): string {
+  if (!setOrUniverseId.safeParse(setId).success) throw new Error(`Not a set id: ${setId}`);
+  return setId;
+}
+
 function validRef(ref: string | null): string | null {
   if (ref !== null && !parseCardRef(ref)) throw new Error(`Not a card reference: ${ref}`);
   return ref;
@@ -55,20 +62,28 @@ function validRef(ref: string | null): string | null {
 /** Writes a whole deck row. Used for new decks, copies and restored backups. */
 export async function insertDeck(db: Db, deck: Deck): Promise<void> {
   await db.runAsync(
-    `INSERT INTO decks (id, name, ${SLOT_COLUMNS.join(', ')}, created_at, updated_at)
-     VALUES (?, ?, ${SLOT_COLUMNS.map(() => '?').join(', ')}, ?, ?)`,
+    `INSERT INTO decks (id, name, set_id, ${SLOT_COLUMNS.join(', ')}, created_at, updated_at)
+     VALUES (?, ?, ?, ${SLOT_COLUMNS.map(() => '?').join(', ')}, ?, ?)`,
     deck.id,
     deck.name,
+    deck.setId,
     ...SLOT_IDS.map((id) => deck.slots[id]),
     deck.createdAt,
     deck.updatedAt,
   );
 }
 
-export async function createDeck(db: Db, name: string, now = Date.now()): Promise<Deck> {
+/** Creates an empty deck belonging to the set. */
+export async function createDeck(
+  db: Db,
+  name: string,
+  setId: string,
+  now = Date.now(),
+): Promise<Deck> {
   const deck: Deck = {
     id: randomUUID(),
     name: validName(name),
+    setId: validSetId(setId),
     slots: emptySlots(),
     createdAt: now,
     updatedAt: now,
@@ -77,9 +92,9 @@ export async function createDeck(db: Db, name: string, now = Date.now()): Promis
   return deck;
 }
 
-/** Creates an empty deck named `New deck`, numbered if that name is taken. */
-export async function createUntitledDeck(db: Db, now = Date.now()): Promise<Deck> {
-  return createDeck(db, newDeckName(await deckNames(db)), now);
+/** Creates an empty deck of the set named `New deck`, numbered if that name is taken. */
+export async function createUntitledDeck(db: Db, setId: string, now = Date.now()): Promise<Deck> {
+  return createDeck(db, newDeckName(await deckNames(db)), setId, now);
 }
 
 async function deckNames(db: Db): Promise<string[]> {
@@ -104,7 +119,10 @@ async function requireChange(result: Promise<{ changes: number }>, id: string): 
   if ((await result).changes === 0) throw new Error(`No deck with id ${id}`);
 }
 
-/** Puts a card reference in a slot, or empties it with null. Saved immediately. */
+/**
+ * Puts a card reference in a slot, or empties it with null. Saved immediately. A card must
+ * come from the deck's set; a deck without a set takes no cards until it is given one.
+ */
 export async function updateSlot(
   db: Db,
   id: string,
@@ -112,10 +130,22 @@ export async function updateSlot(
   ref: string | null,
   now = Date.now(),
 ): Promise<void> {
+  const parsed = validRef(ref) ? parseCardRef(ref!) : null;
+  if (parsed) {
+    const row = await db.getFirstAsync<{ set_id: string | null }>(
+      'SELECT set_id FROM decks WHERE id = ?',
+      id,
+    );
+    if (!row) throw new Error(`No deck with id ${id}`);
+    if (row.set_id === null) throw new Error('Choose a set for this deck before adding cards.');
+    if (parsed.setId !== row.set_id) {
+      throw new Error(`${ref} is not from this deck's set (${row.set_id}).`);
+    }
+  }
   await requireChange(
     db.runAsync(
       `UPDATE decks SET ${SLOT_COLUMN[slot]} = ?, updated_at = ? WHERE id = ?`,
-      validRef(ref),
+      ref,
       now,
       id,
     ),
@@ -135,13 +165,34 @@ export async function renameDeck(
   );
 }
 
-/** Copies a deck's slots into a new deck named `<name> (copy)`, numbered if that is taken. */
+/** Gives a deck a new set and empties all nine slots, whose cards came from the old set. */
+export async function setDeckSet(
+  db: Db,
+  id: string,
+  setId: string,
+  now = Date.now(),
+): Promise<void> {
+  await requireChange(
+    db.runAsync(
+      `UPDATE decks SET set_id = ?, ${SLOT_COLUMNS.map((c) => `${c} = NULL`).join(', ')},
+              updated_at = ?
+        WHERE id = ?`,
+      validSetId(setId),
+      now,
+      id,
+    ),
+    id,
+  );
+}
+
+/** Copies a deck's set and slots into a new deck named `<name> (copy)`, numbered if that is taken. */
 export async function duplicateDeck(db: Db, id: string, now = Date.now()): Promise<Deck> {
   const source = await getDeck(db, id);
   if (!source) throw new Error(`No deck with id ${id}`);
   const copy: Deck = {
     id: randomUUID(),
     name: duplicateDeckName(source.name, await deckNames(db)),
+    setId: source.setId,
     slots: { ...source.slots },
     createdAt: now,
     updatedAt: now,

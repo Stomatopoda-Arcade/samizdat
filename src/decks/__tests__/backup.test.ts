@@ -12,7 +12,7 @@ import { character } from '@/test/setFixtures';
 
 import { createDeck, getDeck, listDecks, updateSlot } from '../repository';
 import { evaluateStoredDeck } from '../resolve';
-import { ACE_SLOT, CHARACTER_SLOT, emptySlots } from '../slots';
+import { ACE_SLOT, CHARACTER_SLOT, emptySlots, type DeckSlots } from '../slots';
 
 jest.mock('expo-secure-store', () => require('@/test/memorySecureStore').mockModule);
 jest.mock('expo-crypto', () => require('@/test/mockExpoCrypto').mockModule);
@@ -28,7 +28,7 @@ async function installTestSet(db: TestDb) {
 }
 
 async function buildCompleteDeck(db: TestDb, name: string) {
-  const deck = await createDeck(db, name, 10);
+  const deck = await createDeck(db, name, 'test.set', 10);
   await updateSlot(db, deck.id, 'leader', 'test.set/spades-character-2', 11);
   for (const suit of SUITS) {
     await updateSlot(db, deck.id, CHARACTER_SLOT[suit], `test.set/${suit}-character-1`, 12);
@@ -64,18 +64,19 @@ describe('decks backup section', () => {
     await createIdentity(db, 'Ada');
     await installTestSet(db);
     const complete = await buildCompleteDeck(db, 'Complete');
-    const draft = await createDeck(db, 'Draft', 20);
+    const draft = await createDeck(db, 'Draft', 'test.set', 20);
     await updateSlot(db, draft.id, 'hearts', 'test.set/hearts-character-1', 21);
     expect((await evaluateStoredDeck(db, complete)).evaluation.complete).toBe(true);
 
     const file = await exportBackup(db, PASS, { scrypt: FAST });
 
     await onOtherDevice(async (other) => {
-      await createDeck(other, 'Replaced');
+      await createDeck(other, 'Replaced', 'test.set');
       await importBackup(other, file, PASS);
 
       const restored = await listDecks(other);
       expect(restored).toEqual(await listDecks(db));
+      expect(restored.map((d) => d.setId)).toEqual(['test.set', 'test.set']);
 
       // No sets on this device: every filled slot is missing, with its reference kept.
       const evaluated = await evaluateStoredDeck(
@@ -96,11 +97,54 @@ describe('decks backup section', () => {
     });
   });
 
+  it('gives decks from a backup made before decks had a set the set most cards come from', async () => {
+    await createIdentity(db, 'Ada');
+    const identity = await identitySection.exportData(db);
+    const mixed = {
+      ...emptySlots(),
+      leader: 'other.set/a',
+      spades: 'test.set/b',
+      hearts: 'test.set/c',
+    };
+    const tied = { ...emptySlots(), leader: 'other.set/a', spades: 'test.set/b' };
+    const old = (id: string, slots: DeckSlots) => ({
+      id,
+      name: id,
+      slots,
+      createdAt: 0,
+      updatedAt: 0,
+    });
+    const decks = { decks: [old('Mixed', mixed), old('Tied', tied), old('Empty', emptySlots())] };
+    const file = await encryptBackup({ identity, decks }, PASS, { scrypt: FAST });
+
+    await importBackup(db, file, PASS);
+
+    expect(await listDecks(db)).toEqual([
+      { ...old('Empty', emptySlots()), setId: null },
+      { ...old('Mixed', mixed), setId: 'test.set' },
+      { ...old('Tied', tied), setId: 'other.set' },
+    ]);
+  });
+
+  it('keeps an explicit null deck set', async () => {
+    await createIdentity(db, 'Ada');
+    const identity = await identitySection.exportData(db);
+    const slots = { ...emptySlots(), leader: 'test.set/a' };
+    const decks = {
+      decks: [{ id: 'n', name: 'N', setId: null, slots, createdAt: 0, updatedAt: 0 }],
+    };
+    const file = await encryptBackup({ identity, decks }, PASS, { scrypt: FAST });
+
+    await importBackup(db, file, PASS);
+
+    expect((await getDeck(db, 'n'))?.setId).toBeNull();
+  });
+
   it('keeps existing decks when the backup has no decks section', async () => {
     await createIdentity(db, 'Ada');
     const identity = await identitySection.exportData(db);
     const file = await encryptBackup({ identity }, PASS, { scrypt: FAST });
-    const kept = await createDeck(db, 'Kept');
+    const kept = await createDeck(db, 'Kept', 'test.set');
 
     await importBackup(db, file, PASS);
     expect(await listDecks(db)).toEqual([kept]);
@@ -108,7 +152,7 @@ describe('decks backup section', () => {
 
   it('refuses a damaged decks section and changes nothing', async () => {
     await createIdentity(db, 'Ada');
-    const kept = await createDeck(db, 'Kept');
+    const kept = await createDeck(db, 'Kept', 'test.set');
     const identity = await identitySection.exportData(db);
     const bad = [
       { decks: [{ id: 'x', name: '', slots: {}, createdAt: 0, updatedAt: 0 }] },
@@ -118,6 +162,18 @@ describe('decks backup section', () => {
             id: 'x',
             name: 'Ok',
             slots: { ...emptySlots(), leader: 'not a ref' },
+            createdAt: 0,
+            updatedAt: 0,
+          },
+        ],
+      },
+      {
+        decks: [
+          {
+            id: 'x',
+            name: 'Ok',
+            setId: 'Not A Set',
+            slots: emptySlots(),
             createdAt: 0,
             updatedAt: 0,
           },

@@ -132,7 +132,7 @@ describe('migrate', () => {
        VALUES ('s', '1.0.0', 'S', 'u', 'h', '{}', 'd', 0)`,
     );
 
-    await expect(migrate(db, MIGRATIONS)).resolves.toBe(MIGRATIONS.length);
+    await expect(migrate(db, MIGRATIONS.slice(0, 3))).resolves.toBe(3);
 
     const columns = await db.getAllAsync<{ name: string; notnull: number }>(
       "PRAGMA table_info('decks')",
@@ -164,7 +164,7 @@ describe('migrate', () => {
       "INSERT INTO decks (id, name, created_at, updated_at) VALUES ('d', 'D', 0, 0)",
     );
 
-    await expect(migrate(db, MIGRATIONS)).resolves.toBe(4);
+    await expect(migrate(db, MIGRATIONS.slice(0, 4))).resolves.toBe(4);
 
     const columns = async (table: string) =>
       (await db.getAllAsync<{ name: string }>(`PRAGMA table_info('${table}')`)).map((c) => c.name);
@@ -196,6 +196,48 @@ describe('migrate', () => {
     expect(await db.getAllAsync('SELECT * FROM ledger_entries')).toEqual([]);
     expect(await db.getAllAsync('SELECT * FROM active_duel')).toEqual([]);
     expect(await db.getFirstAsync<{ id: string }>('SELECT id FROM decks')).toEqual({ id: 'd' });
+  });
+
+  it('migrates a v4 database to v5, giving each deck the set most of its cards come from', async () => {
+    await migrate(db, MIGRATIONS.slice(0, 4));
+    const insert = (id: string, refs: Record<string, string>) => {
+      const columns = Object.keys(refs);
+      return db.runAsync(
+        `INSERT INTO decks (id, name, ${columns.map((c) => `${c}, `).join('')}created_at, updated_at)
+         VALUES (?, ?, ${columns.map(() => '?, ').join('')}0, 0)`,
+        id,
+        id,
+        ...Object.values(refs),
+      );
+    };
+    const mixed = {
+      leader_ref: 'demo.extra/a',
+      spades_ref: 'demo.core/b',
+      hearts_ref: 'demo.core/c',
+      clubs_ref: 'demo.extra/d',
+      ace_clubs_ref: 'demo.core/e',
+    };
+    await insert('mixed', mixed);
+    await insert('tied', { spades_ref: 'demo.core/b', leader_ref: 'demo.extra/a' });
+    await insert('empty', {});
+
+    await expect(migrate(db, MIGRATIONS)).resolves.toBe(5);
+
+    const setOf = async (id: string) =>
+      (
+        await db.getFirstAsync<{ set_id: string | null }>(
+          'SELECT set_id FROM decks WHERE id = ?',
+          id,
+        )
+      )?.set_id;
+    expect(await setOf('mixed')).toBe('demo.core');
+    expect(await setOf('tied')).toBe('demo.extra');
+    expect(await setOf('empty')).toBeNull();
+    const row = await db.getFirstAsync<Record<string, unknown>>(
+      'SELECT * FROM decks WHERE id = ?',
+      'mixed',
+    );
+    expect(row).toMatchObject({ ...mixed, diamonds_ref: null, ace_spades_ref: null });
   });
 
   it('allows one active duel and one ledger entry per duel id', async () => {

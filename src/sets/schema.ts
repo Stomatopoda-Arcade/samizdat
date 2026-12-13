@@ -60,7 +60,11 @@ const id = (max: number, pattern: RegExp, allowed: string) =>
     .max(max, `must be at most ${max} characters`)
     .regex(pattern, `may only contain ${allowed}`);
 
-const setOrUniverseId = id(LIMITS.idLength, ID_PATTERN, 'lowercase letters, digits, "." and "-"');
+export const setOrUniverseId = id(
+  LIMITS.idLength,
+  ID_PATTERN,
+  'lowercase letters, digits, "." and "-"',
+);
 const cardId = id(LIMITS.cardIdLength, CARD_ID_PATTERN, 'lowercase letters, digits and "-"');
 
 const singleLine = (max: number) =>

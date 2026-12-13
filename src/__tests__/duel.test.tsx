@@ -2,8 +2,8 @@ import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testi
 import { Alert, Linking } from 'react-native';
 
 import { getInstalledSet, setAppState } from '@/sets/repository';
-import { createDeck, getDeck, updateSlot } from '@/decks/repository';
-import { ACE_SLOT, CHARACTER_SLOT } from '@/decks/slots';
+import { createDeck, getDeck, insertDeck, updateSlot } from '@/decks/repository';
+import { ACE_SLOT, CHARACTER_SLOT, emptySlots, inferDeckSet } from '@/decks/slots';
 import { useDecksStore } from '@/decks/store';
 import { snapshotDeck } from '@/duel/deck';
 import { decodeEnvelope, envelopeToText } from '@/duel/envelope';
@@ -98,13 +98,33 @@ function testManifest(id: string, universe: string) {
 const install = (id: string, universe: string) =>
   installSet(mockDb.current!, mockStorage.current, loadedSet(testManifest(id, universe)));
 
+/**
+ * A full deck whose Leader comes from `leaderSet` and other cards from `setId`. When the two
+ * differ, it is a mixed-set deck saved before decks had a set, with the set it was upgraded to.
+ */
 async function deck(name: string, leaderSet: string, setId = 'press.core') {
   const db = mockDb.current!;
-  const created = await createDeck(db, name);
-  await updateSlot(db, created.id, 'leader', `${leaderSet}/diamonds-character-2`);
+  const slots = emptySlots();
+  slots.leader = `${leaderSet}/diamonds-character-2`;
   for (const s of SUITS) {
-    await updateSlot(db, created.id, CHARACTER_SLOT[s], `${setId}/${s}-character-1`);
-    await updateSlot(db, created.id, ACE_SLOT[s], `${setId}/${s}-ace`);
+    slots[CHARACTER_SLOT[s]] = `${setId}/${s}-character-1`;
+    slots[ACE_SLOT[s]] = `${setId}/${s}-ace`;
+  }
+  if (leaderSet !== setId) {
+    const legacy = {
+      id: name,
+      name,
+      setId: inferDeckSet(slots),
+      slots,
+      createdAt: 0,
+      updatedAt: 0,
+    };
+    await insertDeck(db, legacy);
+    return legacy;
+  }
+  const created = await createDeck(db, name, setId);
+  for (const [slot, ref] of Object.entries(slots)) {
+    await updateSlot(db, created.id, slot as keyof typeof slots, ref);
   }
   return created;
 }
@@ -171,11 +191,10 @@ describe('Duel tab', () => {
     await launch();
 
     await fireEvent.press(await screen.findByText('Host a duel'));
-    // Only complete single-set decks can be chosen.
+    // Only complete single-set decks can be chosen: a mixed-set deck saved before decks had a
+    // set is incomplete, because its Leader is from the wrong set.
     expect(
-      await screen.findByText(
-        /Unavailable\. Uses cards from 2 sets: a duel deck must use cards from a single set/,
-      ),
+      await screen.findByText(/Unavailable\. Incomplete: only complete decks can be used/),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByText('Press deck'));
 
@@ -321,6 +340,17 @@ describe('Duel tab', () => {
     expect(await screen.findByText('Unconfirmed loss recorded against Bob.')).toBeOnTheScreen();
     alert.mockRestore();
     expect(await getTotals(db)).toEqual({ wins: 0, losses: 0, unconfirmed: 1 });
+  });
+
+  it('shows a mixed-set deck saved before decks had a set as unavailable for joining', async () => {
+    await deck('Mixed deck', 'radio.core');
+    await launch();
+    await fireEvent.press(await screen.findByText('Join a duel'));
+    expect(
+      await screen.findByText(/Unavailable\. Incomplete: only complete decks can be used/),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText('Mixed deck'));
+    expect(screen.queryByText('Scan their offer')).toBeNull();
   });
 
   it('abandons a duel without an entry', async () => {

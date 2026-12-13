@@ -120,7 +120,7 @@ describe('evaluateDeck', () => {
     expect(result.complete).toBe(false);
   });
 
-  it('accepts a complete deck mixing universes', () => {
+  it('without a deck set, as for duel snapshots, accepts a complete deck mixing sets', () => {
     const slots = {
       ...completeDeck('press'),
       leader: 'radio.core/diamonds-character-2',
@@ -131,5 +131,47 @@ describe('evaluateDeck', () => {
     expect(result.complete).toBe(true);
     const universes = new Set(SLOT_IDS.map((id) => result.slots[id].resolved?.universe));
     expect(universes).toEqual(new Set(['press', 'radio']));
+  });
+
+  describe('with a deck set', () => {
+    it('accepts a complete deck whose cards all come from it', () => {
+      const result = evaluateDeck(completeDeck('press'), resolve, { setId: 'press.core' });
+      expect(result.complete).toBe(true);
+    });
+
+    it('marks an installed card from another set as wrong-set, and the deck incomplete', () => {
+      const slots = { ...completeDeck('press'), clubs: 'radio.core/clubs-character' };
+      const result = evaluateDeck(slots, resolve, { setId: 'press.core' });
+      expect(result.slots.clubs).toMatchObject({
+        status: 'wrong-set',
+        ref: 'radio.core/clubs-character',
+      });
+      expect(result.slots.spades.status).toBe('ok');
+      expect(result.complete).toBe(false);
+    });
+
+    it('marks a card from another set as wrong-set even when it is not installed', () => {
+      const slots = { ...completeDeck('press'), aceClubs: 'gone.set/clubs-ace' };
+      const result = evaluateDeck(slots, resolve, { setId: 'press.core' });
+      expect(result.slots.aceClubs).toMatchObject({
+        status: 'wrong-set',
+        ref: 'gone.set/clubs-ace',
+        resolved: null,
+      });
+    });
+
+    it('still marks a card of the deck set that is not installed as missing', () => {
+      const slots = { ...completeDeck('press'), aceClubs: 'press.core/gone' };
+      const result = evaluateDeck(slots, resolve, { setId: 'press.core' });
+      expect(result.slots.aceClubs.status).toBe('missing');
+    });
+
+    it('is never complete when the deck has no set', () => {
+      const empty = evaluateDeck(emptySlots(), resolve, { setId: null });
+      expect(empty.complete).toBe(false);
+      const filled = evaluateDeck(completeDeck('press'), resolve, { setId: null });
+      expect(filled.complete).toBe(false);
+      expect(filled.slots.leader.status).toBe('wrong-set');
+    });
   });
 });
