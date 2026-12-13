@@ -1,0 +1,24 @@
+import { Tabs } from 'expo-router/js-tabs';
+import { Text, type ColorValue } from 'react-native';
+
+// Card-suit glyphs as tab icons: no icon font to bundle.
+const icon = (glyph: string) =>
+  function TabIcon({ color }: { color: ColorValue }) {
+    return <Text style={{ color, fontSize: 20 }}>{glyph}</Text>;
+  };
+
+export default function TabsLayout() {
+  return (
+    <Tabs screenOptions={{ headerShown: true }}>
+      <Tabs.Screen name="index" options={{ title: 'Library', tabBarIcon: icon('♠') }} />
+      <Tabs.Screen name="decks" options={{ title: 'Decks', tabBarIcon: icon('♣') }} />
+      <Tabs.Screen name="duel" options={{ title: 'Duel', tabBarIcon: icon('⚔') }} />
+      <Tabs.Screen name="ledger" options={{ title: 'Ledger', tabBarIcon: icon('♦') }} />
+      <Tabs.Screen name="rules" options={{ title: 'Rules', tabBarIcon: icon('§') }} />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: 'Profile', headerShown: false, tabBarIcon: icon('♥') }}
+      />
+    </Tabs>
+  );
+}

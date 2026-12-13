@@ -1,0 +1,48 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+// Release builds are fully offline, enforced by the OS: Android never grants
+// the INTERNET permission. Development builds keep it because Metro needs it.
+// Set SAMIZDAT_RELEASE=1 when building a release.
+const isRelease = process.env.SAMIZDAT_RELEASE === '1';
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'samizdat',
+  slug: 'samizdat',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/images/icon.png',
+  scheme: 'samizdat',
+  userInterfaceStyle: 'automatic',
+  ios: {
+    icon: './assets/expo.icon',
+  },
+  android: {
+    adaptiveIcon: {
+      backgroundColor: '#E6F4FE',
+      foregroundImage: './assets/images/android-icon-foreground.png',
+      backgroundImage: './assets/images/android-icon-background.png',
+      monochromeImage: './assets/images/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+    ...(isRelease ? { blockedPermissions: ['android.permission.INTERNET'] } : {}),
+  },
+  web: {
+    favicon: './assets/images/favicon.png',
+  },
+  plugins: [
+    'expo-router',
+    [
+      'expo-splash-screen',
+      {
+        backgroundColor: '#208AEF',
+        image: './assets/images/splash-icon.png',
+        imageWidth: 76,
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+    reactCompiler: true,
+  },
+});

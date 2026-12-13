@@ -27,7 +27,7 @@ The repository has no code yet, only the game rules (`samizdat-rules.md`), app n
 - State: `zustand` holds in-memory identity state. Validation uses `zod`.
 
 ### Storage
-- **`expo-sqlite`** stores structured data. Migrations are an ordered list applied by checking `PRAGMA user_version`, so later changes just append migrations. This change creates a `profile` table with a single row: display name, public key and created time.
+- **`expo-sqlite`** stores structured data. Migrations are an ordered list applied by checking `PRAGMA user_version`, so later changes just append migrations. This change creates a `profile` table with a single row: display name, public key, created time, and when a backup was last exported (or restored from), which drives the Profile backup prompt.
 - **`expo-secure-store`** holds the 32-byte Ed25519 seed under a single key, set to `WHEN_UNLOCKED_THIS_DEVICE_ONLY`. That keeps the key out of iCloud and device-transfer backups, so the encrypted backup is the only way the key leaves the device.
 - **Orphaned key handling:** iOS Keychain items survive an app uninstall, while SQLite data does not. On launch, if SQLite has no profile, any leftover seed is deleted before onboarding. As a result, "no profile row" reliably means "no ID".
 
@@ -48,7 +48,8 @@ The repository has no code yet, only the game rules (`samizdat-rules.md`), app n
   The envelope minus `ciphertext`, encoded with deterministic CBOR, is passed to the cipher as associated data. Any edit to the KDF parameters or the version therefore fails authentication. JSON keeps the header readable, so a file can be recognized without decrypting it.
 - **KDF: scrypt from `@noble/hashes`**, run with `scryptAsync` so the UI stays responsive. It's memory-hard and fast enough in pure JS. The parameters are stored per file, so they can be raised later without a format change. Alternative considered: Argon2id. It's also in `@noble/hashes`, but much slower in pure JS on Hermes, which would push parameters below a useful level.
 - **AEAD: XChaCha20-Poly1305 from `@noble/ciphers`.** It uses a random 24-byte nonce and a random 16-byte salt for every export, which is why two exports of the same data differ.
-- **Plaintext:** `{ "sections": { "identity": {...}, ... } }`. A section registry maps each name to an exporter and an importer, all validated with `zod`. Later changes, starting with the ledger, register new sections. Import ignores sections it doesn't recognize.
+- **Plaintext:** `{ "sections": { "identity": {...}, ... } }`, encoded as deterministic CBOR so byte values such as the seed are stored natively. The identity section holds the display name, seed and created time; the public key is derived from the seed on import.
+- **Header bounds:** before deriving a key, import rejects KDF parameters outside N 2^10–2^20 (power of two), r 1–16 and p 1–4, so a crafted file can't demand unbounded memory. A section registry maps each name to an exporter and an importer, all validated with `zod`. Later changes, starting with the ledger, register new sections. Import ignores sections it doesn't recognize.
 - **All-or-nothing import:**
   1. Decrypt and validate every known section in memory.
   2. Write all SQLite changes in one transaction.
@@ -73,4 +74,4 @@ The repository has no code yet, only the game rules (`samizdat-rules.md`), app n
 
 ## Open Questions
 
-- Final scrypt parameters. This depends on the benchmark above and doesn't change the format or the specs.
+- **Final scrypt parameters (deferred to before release).** Benchmark (task 5.5): exporting with N=2^17 took about 90 s on a Pixel 9a, against 0.4 s for the same derivation in Node, so pure-JS scrypt is about 200× slower on Hermes. Dropping to N=2^16 would still take about 45 s, so the planned fallback doesn't meet the ~5 s target. Reaching it in pure JS needs about N=2^13 (8 MiB), which weakens backups considerably. The likely fix is native scrypt (for example `react-native-quick-crypto`), which ends Expo Go support and requires development builds. N=2^17 stays the default for now, because the app is not being released yet. Neither option changes the backup format: parameters are stored per file, and older backups keep importing.

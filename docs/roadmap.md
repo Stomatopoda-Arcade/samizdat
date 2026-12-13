@@ -15,7 +15,7 @@ Apply these strictly in this order. Each one depends on everything above it.
 
 | Order | Change | Delivers | Status |
 |---|---|---|---|
-| 1 | `foundation-and-identity` | Expo app scaffold, tab shell, offline guarantee, Samizdat ID (Ed25519), encrypted backup export and import | Planned |
+| 1 | `foundation-and-identity` | Expo app scaffold, tab shell, offline guarantee, Samizdat ID (Ed25519), encrypted backup export and import | Archived |
 | 2 | `set-library` | Set zip format v1, safe import, upgrade and removal, Library tab, card search, bundled demo set, set-creator docs and `set:pack` script | Planned |
 | 3 | `deck-builder-and-rules` | Singleton deck builder, at-the-table deck reference, Rules tab built from a rewritten `docs/rules.md` | Planned |
 | 4 | `duels-and-ledger` | QR duel handshake, duel session (both decks), QR settlement with unconfirmed fallback, hash-chained ledger and verification | Planned |
@@ -35,6 +35,7 @@ Planned, not yet specified. Order is provisional.
 
 Questions we've chosen to leave for later. Resolve each before the step that needs it.
 
+- **Backup key derivation speed (before first release).** Exporting or importing a backup takes about 90 s on a Pixel 9a, because scrypt runs in pure JS. Likely fix: native scrypt (`react-native-quick-crypto`), which means moving from Expo Go to development builds. No format change is needed. See `foundation-and-identity` design, Open Questions.
 - **Cards per suit in a set.** Set format v1 only requires every suit to have equal counts. A fixed number may come with reward trees (step 6).
 
 ## Decided
