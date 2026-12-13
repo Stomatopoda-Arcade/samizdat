@@ -106,8 +106,10 @@ describe('with an ID', () => {
         expect(await screen.findByText(/No decks yet/)).toBeOnTheScreen();
       } else if (section === 'Rules') {
         expect(await screen.findByText('Quick reference')).toBeOnTheScreen();
+      } else if (section === 'Duel') {
+        expect(await screen.findByText('Start a duel')).toBeOnTheScreen();
       } else {
-        expect(await screen.findByText('This section is not available yet.')).toBeOnTheScreen();
+        expect(await screen.findByText(/No duels yet/)).toBeOnTheScreen();
       }
     }
   });

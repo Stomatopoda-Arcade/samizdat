@@ -158,6 +158,68 @@ describe('migrate', () => {
     expect(await db.getFirstAsync<{ id: string }>('SELECT id FROM sets')).toEqual({ id: 's' });
   });
 
+  it('migrates a v3 database to v4, keeping decks and adding duel and ledger tables', async () => {
+    await migrate(db, MIGRATIONS.slice(0, 3));
+    await db.runAsync(
+      "INSERT INTO decks (id, name, created_at, updated_at) VALUES ('d', 'D', 0, 0)",
+    );
+
+    await expect(migrate(db, MIGRATIONS)).resolves.toBe(4);
+
+    const columns = async (table: string) =>
+      (await db.getAllAsync<{ name: string }>(`PRAGMA table_info('${table}')`)).map((c) => c.name);
+    expect(await columns('active_duel')).toEqual([
+      'id',
+      'state',
+      'role',
+      'deck_name',
+      'my_deck_json',
+      'their_deck_json',
+      'offer',
+      'accept',
+      'result',
+      'started_at',
+    ]);
+    expect(await columns('ledger_entries')).toEqual([
+      'seq',
+      'duel_id',
+      'body',
+      'hash',
+      'prev_hash',
+      'owner_sig',
+      'outcome',
+      'status',
+      'opponent_pk',
+      'opponent_name',
+      'recorded_at',
+    ]);
+    expect(await db.getAllAsync('SELECT * FROM ledger_entries')).toEqual([]);
+    expect(await db.getAllAsync('SELECT * FROM active_duel')).toEqual([]);
+    expect(await db.getFirstAsync<{ id: string }>('SELECT id FROM decks')).toEqual({ id: 'd' });
+  });
+
+  it('allows one active duel and one ledger entry per duel id', async () => {
+    await migrate(db, MIGRATIONS);
+    const duel = (id: number) =>
+      db.runAsync(
+        `INSERT INTO active_duel (id, state, role, deck_name, my_deck_json, offer, started_at)
+         VALUES (?, 'hosting', 'host', 'D', '{}', x'00', 0)`,
+        id,
+      );
+    await expect(duel(1)).resolves.toBeDefined();
+    await expect(duel(2)).rejects.toThrow();
+
+    const entry = (seq: number) =>
+      db.runAsync(
+        `INSERT INTO ledger_entries (seq, duel_id, body, hash, prev_hash, owner_sig, outcome,
+           status, opponent_pk, opponent_name, recorded_at)
+         VALUES (?, x'01', x'00', x'00', x'00', x'00', 'win', 'confirmed', x'00', 'B', 0)`,
+        seq,
+      );
+    await expect(entry(1)).resolves.toBeDefined();
+    await expect(entry(2)).rejects.toThrow();
+  });
+
   it('constrains card kinds and suits', async () => {
     await migrate(db, MIGRATIONS);
     await db.runAsync("INSERT INTO universes (id, name) VALUES ('u', 'U')");

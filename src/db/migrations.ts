@@ -88,4 +88,44 @@ export const MIGRATIONS: readonly Migration[] = [
       `);
     },
   },
+  {
+    version: 4,
+    async up(db) {
+      // The duel in progress, if any (single row). Raw payload bytes are kept so a restart
+      // never loses what is needed to re-show a code or check a scan; the deck snapshots are
+      // frozen at the handshake, as JSON card references plus set versions.
+      //
+      // Ledger entries: `body` is the canonical CBOR entry, `hash = sha256(body)` and
+      // `owner_sig` signs the hash. The other columns are a denormalized copy for listing and
+      // totals, checked against the body by the ledger verification.
+      await db.execAsync(`
+        CREATE TABLE active_duel (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          state TEXT NOT NULL
+            CHECK (state IN ('hosting', 'active', 'awaiting-countersign', 'confirming')),
+          role TEXT NOT NULL CHECK (role IN ('host', 'joiner')),
+          deck_name TEXT NOT NULL,
+          my_deck_json TEXT NOT NULL,
+          their_deck_json TEXT,
+          offer BLOB NOT NULL,
+          accept BLOB,
+          result BLOB,
+          started_at INTEGER NOT NULL
+        );
+        CREATE TABLE ledger_entries (
+          seq INTEGER PRIMARY KEY,
+          duel_id BLOB NOT NULL UNIQUE,
+          body BLOB NOT NULL,
+          hash BLOB NOT NULL,
+          prev_hash BLOB NOT NULL,
+          owner_sig BLOB NOT NULL,
+          outcome TEXT NOT NULL,
+          status TEXT NOT NULL,
+          opponent_pk BLOB NOT NULL,
+          opponent_name TEXT NOT NULL,
+          recorded_at INTEGER NOT NULL
+        );
+      `);
+    },
+  },
 ];

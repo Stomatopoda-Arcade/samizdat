@@ -6,6 +6,7 @@ import type { Db } from '@/db';
 import { decksSection } from '@/decks/backup';
 import { displayNameSchema } from '@/identity/displayName';
 import { loadSigningSeed } from '@/identity/service';
+import { ledgerSection } from '@/ledger/backup';
 
 /**
  * A named part of the backup. Later changes (starting with the ledger) register more sections;
@@ -64,4 +65,8 @@ export const identitySection: BackupSection<IdentitySection> = {
 };
 
 /** Every section this app version knows, in import order. Identity is required. */
-export const SECTIONS: readonly BackupSection<unknown>[] = [identitySection, decksSection];
+export const SECTIONS: readonly BackupSection<unknown>[] = [
+  identitySection,
+  decksSection,
+  ledgerSection,
+];

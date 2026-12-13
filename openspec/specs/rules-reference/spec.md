@@ -28,11 +28,15 @@ The Rules tab SHALL provide a quick reference summarizing the turn sequence (Rea
 - **THEN** the turn phases and their once-per-turn limits are shown on one screen
 
 ### Requirement: Agreed rules clarifications
-The bundled rules SHALL state that: playing an Ace uses that turn's Energy play; a deck is one Leader, one Character per suit and one Ace per suit with no Character repeated, Leader included; the Leader contributes only its leader ability; duels compare set content hashes; free play allows mixing universes.
+The bundled rules SHALL state that: playing an Ace uses that turn's Energy play; a deck is one Leader, one Character per suit and one Ace per suit with no Character repeated, Leader included; the Leader contributes only its leader ability; duels compare set content hashes; in free play each deck uses cards from a single set, from any universe, and the two players' sets may differ.
 
 #### Scenario: Ace timing question
 - **WHEN** a player looks up whether an Ace and an Energy card can both be played in one turn
 - **THEN** the rules state that playing an Ace uses that turn's Energy play
+
+#### Scenario: Free play deck sets
+- **WHEN** a player looks up which cards a free-play duel deck may use
+- **THEN** the rules state that all of a deck's cards come from one set, of any universe, and that the opponent may use a different set
 
 ### Requirement: Character stats and defeat
 The bundled rules SHALL state that Character base Attack/Defense is set per card and defaults to 0 Attack / 1 Defense; that a Character whose total Defense is 0 is defeated immediately; and that otherwise a Character is defeated when it takes damage greater than or equal to its total Defense in one combat.

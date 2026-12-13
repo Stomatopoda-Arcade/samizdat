@@ -84,7 +84,10 @@ describe('rules text', () => {
     ['singleton', /no Character may appear in a deck more than once, and that includes the Leader/],
     ['Leader ability only', /Leader contributes only its leader ability/],
     ['set content hashes', /compares set content hashes/],
-    ['free play mixing', /Free play allows mixing/],
+    [
+      'free play single set',
+      /each deck uses cards from a (\*\*)?single set(\*\*)?, from any universe\. You and your opponent may use different sets/,
+    ],
   ])('states the %s rule', (_, pattern) => {
     expect(text).toMatch(pattern);
   });

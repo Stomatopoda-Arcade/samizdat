@@ -22,7 +22,7 @@ Decks are **singleton**: no Character may appear in a deck more than once, and t
 
 The **Leader** contributes only its **leader ability**. Its Tier 1, Tier 2 and Tier 3 abilities and its base stats are not used.
 
-**Free play** allows mixing: a deck may combine cards from any installed sets and universes. Only a complete deck, with all nine cards installed, can be used in a duel.
+**Free play:** each deck uses cards from a **single set**, from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards installed, can be used in a duel. The Decks tab still saves decks that mix sets, but they can't be taken into a duel.
 
 ## Pre-Duel Handshake & Setup
 

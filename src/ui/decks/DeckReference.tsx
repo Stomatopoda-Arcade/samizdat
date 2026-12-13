@@ -17,6 +17,11 @@ export interface DeckReferenceProps {
   slots: ReferenceSlots;
   /** Called with a filled slot's card reference when the user taps its card. */
   onPressCard?: (ref: string, slot: SlotId) => void;
+  /**
+   * What to say about a card that isn't installed, such as the set and version an opponent's
+   * card needs. Defaults to saying the reference isn't installed.
+   */
+  missingText?: (ref: string) => string;
 }
 
 /**
@@ -24,11 +29,11 @@ export interface DeckReferenceProps {
  * suit with the Character's base stats and tier abilities and the suit's Ace. Text is never
  * truncated and follows the device's text size.
  */
-export function DeckReference({ slots, onPressCard }: DeckReferenceProps) {
+export function DeckReference({ slots, onPressCard, missingText }: DeckReferenceProps) {
   return (
     <View style={styles.root}>
       <Section title="Leader">
-        <SlotCard result={slots.leader} onPressCard={onPressCard}>
+        <SlotCard result={slots.leader} onPressCard={onPressCard} missingText={missingText}>
           {(card) =>
             card.kind === 'character' ? (
               <AbilityText label="Leader ability" ability={card.leader} />
@@ -37,7 +42,13 @@ export function DeckReference({ slots, onPressCard }: DeckReferenceProps) {
         </SlotCard>
       </Section>
       {SUITS.map((suit) => (
-        <SuitColumn key={suit} suit={suit} slots={slots} onPressCard={onPressCard} />
+        <SuitColumn
+          key={suit}
+          suit={suit}
+          slots={slots}
+          onPressCard={onPressCard}
+          missingText={missingText}
+        />
       ))}
     </View>
   );
@@ -47,10 +58,12 @@ function SuitColumn({
   suit,
   slots,
   onPressCard,
+  missingText,
 }: {
   suit: Suit;
   slots: ReferenceSlots;
   onPressCard?: DeckReferenceProps['onPressCard'];
+  missingText?: DeckReferenceProps['missingText'];
 }) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   return (
@@ -59,7 +72,11 @@ function SuitColumn({
       color={suitColor(suit, scheme)}
       testID={`reference-${suit}`}
     >
-      <SlotCard result={slots[CHARACTER_SLOT[suit]]} onPressCard={onPressCard}>
+      <SlotCard
+        result={slots[CHARACTER_SLOT[suit]]}
+        onPressCard={onPressCard}
+        missingText={missingText}
+      >
         {(card) =>
           card.kind === 'character' ? (
             <>
@@ -71,7 +88,12 @@ function SuitColumn({
           ) : null
         }
       </SlotCard>
-      <SlotCard result={slots[ACE_SLOT[suit]]} onPressCard={onPressCard} kindLabel="Ace">
+      <SlotCard
+        result={slots[ACE_SLOT[suit]]}
+        onPressCard={onPressCard}
+        missingText={missingText}
+        kindLabel="Ace"
+      >
         {(card) =>
           card.kind === 'ace' ? (
             <>
@@ -113,17 +135,22 @@ function Section({
 function SlotCard({
   result,
   onPressCard,
+  missingText,
   kindLabel,
   children,
 }: {
   result: SlotResult<{ card: Card }>;
   onPressCard?: DeckReferenceProps['onPressCard'];
+  missingText?: DeckReferenceProps['missingText'];
   kindLabel?: string;
   children: (card: Card) => ReactNode;
 }) {
   const colors = useColors();
   const card = result.resolved?.card;
-  const problem = slotProblem(result.status, result.ref);
+  const problem =
+    result.status === 'missing' && result.ref && missingText
+      ? missingText(result.ref)
+      : slotProblem(result.status, result.ref);
   const label = kindLabel ? `${kindLabel}: ` : '';
 
   const body = (

@@ -7,11 +7,12 @@ The app exists to support real-world duels: before play, both players need to lo
 ## What Changes
 
 - **Duel handshake (two scans):**
-  1. Player A picks a complete deck and shows a signed offer QR: their Samizdat ID, a nonce, the deck's nine card references and the version and content hash of each set it uses.
+  1. Player A picks a complete single-set deck and shows a signed offer QR: their Samizdat ID, a nonce, the deck's nine card references and the version and content hash of each set it uses.
   2. Player B picks a deck, scans the offer and shows a signed accept QR that commits to A's offer.
   3. A scans it. Both phones derive the same `duel_id`.
 
   Mismatched or missing sets are shown as warnings, not blockers.
+- **Single-set decks in free play:** a deck can be used in a duel only if all nine of its cards come from one set. The two players' sets may differ, and may come from different universes. The deck builder still saves decks that mix sets, but the duel deck picker shows them as unavailable and says why. This keeps every duel QR code small enough to scan reliably (see design.md). The free-play definition in the bundled rules, the set-format docs and the project context changes to match.
 - **Duel session:** while a duel is active, the Duel tab shows both decks in the deck reference layout ("You" and "Opponent"), the opponent's name and fingerprint, and any set warnings. The duel survives app restarts. One duel is active at a time, and it can be abandoned.
 - **Duel settlement (two scans):**
   1. The winner shows a signed result QR.
@@ -37,7 +38,7 @@ Depends on `foundation-and-identity`, `set-library` and `deck-builder-and-rules`
 - `duel-ledger`: The local, append-only, hash-chained record of duels, its totals, history and integrity check.
 
 ### Modified Capabilities
-None.
+- `rules-reference`: The bundled rules define free play as each deck using cards from a single set, instead of allowing a deck to mix sets and universes.
 
 ## Out of Scope
 
@@ -54,5 +55,6 @@ None.
 
 - New modules: `src/duel` (payload codecs, handshake and settlement state machines) and `src/ledger` (chain, verification). New Duel and Ledger tab screens.
 - New SQLite migration for the active duel and ledger entries. A `ledger` backup section.
+- `docs/rules.md` (and the generated `assets/rules/rules.json`), `docs/set-format/README.md` and the project context in `openspec/config.yaml` change their definition of free play.
 - New dependencies: `expo-camera` (QR scanning), `react-native-qrcode-svg` with `react-native-svg` (QR display). `@noble/*`, `cborg`, `@scure/base` and `expo-keep-awake` are reused.
 - The QR payload formats and the ledger entry format become compatibility contracts between app versions on different players' phones.

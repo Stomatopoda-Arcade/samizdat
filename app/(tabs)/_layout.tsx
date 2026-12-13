@@ -18,8 +18,14 @@ export default function TabsLayout() {
         name="decks"
         options={{ title: 'Decks', headerShown: false, tabBarIcon: icon('♣') }}
       />
-      <Tabs.Screen name="duel" options={{ title: 'Duel', tabBarIcon: icon('⚔') }} />
-      <Tabs.Screen name="ledger" options={{ title: 'Ledger', tabBarIcon: icon('♦') }} />
+      <Tabs.Screen
+        name="duel"
+        options={{ title: 'Duel', headerShown: false, tabBarIcon: icon('⚔') }}
+      />
+      <Tabs.Screen
+        name="ledger"
+        options={{ title: 'Ledger', headerShown: false, tabBarIcon: icon('♦') }}
+      />
       <Tabs.Screen
         name="rules"
         options={{ title: 'Rules', headerShown: false, tabBarIcon: icon('§') }}

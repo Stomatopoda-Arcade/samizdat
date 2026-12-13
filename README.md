@@ -8,6 +8,30 @@ Samizdat is a companion app for a physical card game played with standard playin
 - Your Samizdat ID (a display name and an Ed25519 keypair) is created on your device. The private key stays in the device's secure storage and leaves it only inside a passphrase-encrypted backup file that you export yourself.
 - Players exchange data with each other by scanning QR codes.
 
+## How a duel works in the app
+
+Both players need a Samizdat ID and a complete deck whose nine cards all come from **one set**. The two players may use different sets. Decks that mix sets can still be built and saved, but they can't be used in a duel: keeping each deck to one set keeps the duel codes small enough to scan reliably.
+
+**Start the duel (two scans):**
+
+1. One player opens the **Duel** tab, taps **Host a duel** and picks a deck. Their phone shows an offer code.
+2. The other player taps **Join a duel**, picks a deck and scans the offer. Their phone shows a code back and opens the duel.
+3. The host taps **Scan their code** and scans it. The duel opens on the host's phone too.
+
+Both phones now show the same duel id, the opponent's name and fingerprint, and a You/Opponent switch over both decks' abilities. If the two phones have different versions of a set, or one lacks a set, the duel shows a warning; it still goes ahead. The duel survives closing the app, and the screen stays on while it is open. If the host missed the joiner's code, the joiner can show it again from the duel.
+
+**Settle it (two scans):**
+
+1. The winner taps **I won**. Their phone shows a signed result code.
+2. The loser taps **I lost: scan their result**, scans it and confirms. Their phone records a confirmed loss and shows a countersignature code.
+3. The winner taps **Scan their countersignature**. Their phone records a confirmed win.
+
+If the loser missed step 3, they can show the countersignature again from that duel in their **Ledger**. If the other player can't or won't take part, either player can **Record without the other player** (as an unconfirmed win or loss), or **Abandon** the duel, which records nothing.
+
+**Ledger:** the Ledger tab shows confirmed wins, confirmed losses and unconfirmed duels, every duel's details, and a **Verify ledger** check that confirms every entry's hash chain and signatures. The ledger is included in the encrypted backup.
+
+No network is involved at any step: everything passes between the phones as QR codes.
+
 ## Development
 
 Node is managed with [nvm](https://github.com/nvm-sh/nvm) and pinned in `.nvmrc`.

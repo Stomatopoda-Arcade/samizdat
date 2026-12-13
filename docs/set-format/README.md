@@ -1,7 +1,8 @@
 # Samizdat set format, version 1
 
 A **set** is a group of Character and Ace cards that players install in the Samizdat app. Sets
-belong to a **universe**; players can mix sets from any universe in a deck. This page is for set
+belong to a **universe**. In free play, a duel deck uses cards from one set, and each player may
+choose a different set from any universe. This page is for set
 creators: it describes the file format, the rules a set must meet and how to pack and share it.
 
 The machine-readable definition is [`set.schema.json`](set.schema.json) (JSON Schema, draft
