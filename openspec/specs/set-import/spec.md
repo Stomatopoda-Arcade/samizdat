@@ -58,11 +58,15 @@ The user SHALL be able to remove an installed set after confirmation, deleting i
 - **THEN** the set and the universe disappear from the Library
 
 ### Requirement: Bundled demo set
-The app SHALL include a demo set that is installed on first launch through the same import path, can be removed, and can be reinstalled from the Library.
+The app SHALL include a demo set that is installed on first launch through the same import path, can be removed, and can be reinstalled from the Library. When the demo set is still installed and the app bundles a higher version of it, the app SHALL upgrade it at launch; a removed demo set SHALL stay removed.
 
 #### Scenario: Out of the box
 - **WHEN** a user completes identity setup on a fresh install
 - **THEN** the demo set is listed in the Library
+
+#### Scenario: Bundled demo upgraded
+- **WHEN** the demo set is installed and the app launches bundling a higher version of it
+- **THEN** the installed demo set is upgraded to the bundled version
 
 #### Scenario: Reinstall demo
 - **WHEN** the user has removed the demo set and chooses to reinstall it

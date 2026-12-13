@@ -10,7 +10,7 @@ const character: Card = {
   name: 'Typesetter',
   suit: 'hearts',
   baseAttack: 2,
-  baseDefense: 0,
+  baseDefense: 3,
   abilities: {
     tier1: { name: 'Set Type', text: 'Makes text **bold** and <b>bold</b>.' },
     tier2: { name: 'Proof', text: 'Second.' },
@@ -41,7 +41,7 @@ describe('CardView', () => {
     expect(screen.getByText('Attack')).toBeOnTheScreen();
     expect(screen.getByText('2')).toBeOnTheScreen();
     expect(screen.getByText('Defense')).toBeOnTheScreen();
-    expect(screen.getByText('0')).toBeOnTheScreen();
+    expect(screen.getByText('3')).toBeOnTheScreen();
     for (const label of ['Tier 1', 'Tier 2', 'Tier 3', 'Leader']) {
       expect(screen.getByText(new RegExp(`^${label}`))).toBeOnTheScreen();
     }

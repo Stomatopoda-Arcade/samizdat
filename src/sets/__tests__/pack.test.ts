@@ -31,12 +31,13 @@ describe('demo set', () => {
       expect(manifest.aces.filter((a) => a.suit === suit)).toHaveLength(1);
       expect(manifest.frames?.[suit]).toBeDefined();
     }
-    const stats = new Set(manifest.characters.map((c) => `${c.baseAttack}/${c.baseDefense}`));
-    expect(stats.size).toBeGreaterThan(3);
-    expect(manifest.characters.some((c) => c.baseDefense === 0)).toBe(true);
-    // At least one Character relies on the defaults.
+    // No Character starts at 0 Defense, which the rules would defeat on summoning.
+    expect(manifest.characters.every((c) => c.baseDefense >= 1)).toBe(true);
+    // Characters start at the default 0/1; base stats are a rare exception.
     const raw = JSON.parse(readFileSync(join(ROOT, 'sets/demo/set.json'), 'utf8'));
-    expect(raw.characters.some((c: object) => !('baseDefense' in c))).toBe(true);
+    const withStats = raw.characters.filter((c: object) => 'baseAttack' in c || 'baseDefense' in c);
+    expect(withStats.length).toBeGreaterThan(0);
+    expect(withStats.length).toBeLessThan(raw.characters.length / 2);
   });
 
   it('packs to byte-identical zips with the hash the app computes', () => {

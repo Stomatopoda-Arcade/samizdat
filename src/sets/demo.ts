@@ -19,14 +19,21 @@ export async function installDemoSet(
 /**
  * Installs the demo set the first time the library starts with a Samizdat ID. Once it has
  * been installed it is never added back automatically, so a user who removes it keeps it
- * removed until they reinstall it from the Library.
+ * removed until they reinstall it from the Library. If it is still installed and the app
+ * bundles a higher version, it is upgraded. Returns whether anything was installed.
  */
 export async function installDemoOnFirstRun(
   db: Db,
   storage: SetStorage,
   loadBytes: () => Promise<Uint8Array>,
 ): Promise<boolean> {
-  if (await getAppState(db, DEMO_OFFERED_KEY)) return false;
+  if (await getAppState(db, DEMO_OFFERED_KEY)) {
+    if (!(await isDemoInstalled(db))) return false;
+    const prepared = await prepareSetImport(db, await loadBytes());
+    if (prepared.decision !== 'upgrade') return false;
+    await commitSetImport(db, storage, prepared);
+    return true;
+  }
   await installDemoSet(db, storage, loadBytes);
   await setAppState(db, DEMO_OFFERED_KEY, '1');
   return true;

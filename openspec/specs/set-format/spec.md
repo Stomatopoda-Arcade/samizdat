@@ -36,15 +36,15 @@ Each manifest SHALL declare the universe it belongs to with a universe id (same 
 - **THEN** both are listed under a single universe
 
 ### Requirement: Character cards
-A Character card SHALL have an id unique within the set (lowercase letters, digits and `-`, at most 32 characters), a name, a suit (spades, hearts, diamonds or clubs), Tier 1, Tier 2 and Tier 3 abilities, and a leader ability, each ability having a name and text. It MAY have base Attack (integer 0–20, default 0) and base Defense (integer 0–20, default 1), tags, flavor text and an art image.
+A Character card SHALL have an id unique within the set (lowercase letters, digits and `-`, at most 32 characters), a name, a suit (spades, hearts, diamonds or clubs), Tier 1, Tier 2 and Tier 3 abilities, and a leader ability, each ability having a name and text. It MAY have base Attack (integer 0–20, default 0) and base Defense (integer 1–20, default 1), tags, flavor text and an art image.
 
 #### Scenario: Base stats omitted
 - **WHEN** a Character omits base Attack and base Defense
 - **THEN** it is treated as 0 Attack and 1 Defense
 
-#### Scenario: Explicit 0 Defense
+#### Scenario: Base Defense below 1 rejected
 - **WHEN** a Character sets base Defense to 0
-- **THEN** the card is valid and shows 0 Defense
+- **THEN** validation fails with an error that base Defense must be at least 1
 
 #### Scenario: Missing tier ability
 - **WHEN** a Character is missing any of its three tier abilities or its leader ability

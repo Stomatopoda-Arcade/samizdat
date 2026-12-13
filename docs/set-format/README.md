@@ -7,7 +7,8 @@ creators: it describes the file format, the rules a set must meet and how to pac
 
 The machine-readable definition is [`set.schema.json`](set.schema.json) (JSON Schema, draft
 2020-12), generated from the same schema the app uses. A complete example lives in
-[`example/`](example/).
+[`example/`](example/). For advice on designing Characters that are easy to play from memory, see
+[Writing Character cards](writing-characters.md).
 
 ## Archive layout
 
@@ -66,7 +67,7 @@ recently installed set.
 | `name` | yes | At most 48 characters, one line. |
 | `suit` | yes | `"spades"`, `"hearts"`, `"diamonds"` or `"clubs"`. |
 | `baseAttack` | no | Whole number from 0 to 20. Defaults to **0**. |
-| `baseDefense` | no | Whole number from 0 to 20. Defaults to **1**. Set it to `0` explicitly for a 0-Defense Character. |
+| `baseDefense` | no | Whole number from 1 to 20. Defaults to **1**. A Character can't start at 0 Defense: the rules would defeat it as soon as it is summoned. |
 | `abilities` | yes | `{ "tier1": ability, "tier2": ability, "tier3": ability }`, all three required. |
 | `leader` | yes | The leader ability. |
 | `tags` | no | Up to 8 tags of at most 24 characters. Players can search by tag. |
@@ -75,6 +76,9 @@ recently installed set.
 
 An **ability** is `{ "name": "...", "text": "..." }`: the name at most 48 characters, the text at
 most 600.
+
+[Writing Character cards](writing-characters.md) suggests how to choose base stats and write
+abilities so a set stays easy to learn.
 
 ### Ace cards
 
@@ -205,20 +209,18 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "id": "lamplighter",
       "name": "Lamplighter",
       "suit": "spades",
-      "baseAttack": 2,
-      "baseDefense": 0,
       "abilities": {
         "tier1": {
-          "name": "First Light",
-          "text": "The Lamplighter gets +1 Attack while it is not exhausted."
+          "name": "Lamplight",
+          "text": "The Lamplighter gets +1 Defense while it is not exhausted."
         },
         "tier2": {
-          "name": "Second Wind",
-          "text": "When this Character blocks and survives, draw a card."
+          "name": "Lamplight II",
+          "text": "The Lamplighter gets another +1 Defense while it is not exhausted (+2 in total)."
         },
         "tier3": {
-          "name": "Third Act",
-          "text": "Your other Characters get +1 Defense."
+          "name": "Lamplight III",
+          "text": "The Lamplighter gets another +1 Defense while it is not exhausted (+3 in total)."
         }
       },
       "leader": {
@@ -232,16 +234,16 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "suit": "hearts",
       "abilities": {
         "tier1": {
-          "name": "First Light",
-          "text": "The Letter Writer gets +1 Attack while it is not exhausted."
+          "name": "Dear Friend",
+          "text": "When you play an Energy card in Hearts, your Leader regains 1 HP."
         },
         "tier2": {
-          "name": "Second Wind",
-          "text": "When this Character blocks and survives, draw a card."
+          "name": "Dear Friend II",
+          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (2 in total)."
         },
         "tier3": {
-          "name": "Third Act",
-          "text": "Your other Characters get +1 Defense."
+          "name": "Dear Friend III",
+          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (3 in total)."
         }
       },
       "leader": {
@@ -259,16 +261,16 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "suit": "diamonds",
       "abilities": {
         "tier1": {
-          "name": "First Light",
-          "text": "The Pawnbroker gets +1 Attack while it is not exhausted."
+          "name": "Collateral",
+          "text": "The Pawnbroker gets +1 Attack for each Character your opponent has in play."
         },
         "tier2": {
-          "name": "Second Wind",
-          "text": "When this Character blocks and survives, draw a card."
+          "name": "Collateral II",
+          "text": "The Pawnbroker gets another +1 Attack for each Character your opponent has in play (+2 each in total)."
         },
         "tier3": {
-          "name": "Third Act",
-          "text": "Your other Characters get +1 Defense."
+          "name": "Collateral III",
+          "text": "The Pawnbroker gets another +1 Attack for each Character your opponent has in play (+3 each in total)."
         }
       },
       "leader": {
@@ -280,20 +282,20 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "id": "porter",
       "name": "Porter",
       "suit": "clubs",
-      "baseAttack": 3,
+      "baseAttack": 2,
       "baseDefense": 2,
       "abilities": {
         "tier1": {
-          "name": "First Light",
-          "text": "The Porter gets +1 Attack while it is not exhausted."
+          "name": "Heavy Load",
+          "text": "Energy cards in the Porter's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Clubs, draw a card."
         },
         "tier2": {
-          "name": "Second Wind",
-          "text": "When this Character blocks and survives, draw a card."
+          "name": "Heavy Load II",
+          "text": "When you play an Energy card in Clubs, draw another card (2 in total)."
         },
         "tier3": {
-          "name": "Third Act",
-          "text": "Your other Characters get +1 Defense."
+          "name": "Heavy Load III",
+          "text": "When you play an Energy card in Clubs, draw another card (3 in total)."
         }
       },
       "leader": {

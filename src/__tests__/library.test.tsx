@@ -32,11 +32,13 @@ const mockConfirm = jest.fn(async (..._args: unknown[]) => true);
 jest.mock('@/ui/confirm', () => ({ confirm: (...args: unknown[]) => mockConfirm(...args) }));
 
 // Stands in for the bundled demo.zip, which Metro (not Jest) loads.
+const mockDemo = { version: '1.0.0' };
 const demoZip = () =>
   zipSet(
     manifest({
       id: 'demo.underground-press',
       name: 'Underground Press',
+      version: mockDemo.version,
       universe: { id: 'demo', name: 'Demo Universe', description: 'Where it starts.' },
     }),
   );
@@ -56,7 +58,7 @@ const pressSet = (version = '1.0.0', extra: object = {}) =>
         ...character(s),
         name: `${s[0]!.toUpperCase()}${s.slice(1)} Printer`,
         baseAttack: 2,
-        baseDefense: 0,
+        baseDefense: 1,
         tags: ['Night'],
       })),
       aces: SUITS.map((s) => ({
@@ -97,6 +99,7 @@ beforeEach(async () => {
   mockDb.current = await openMigratedDb();
   mockStorage.current = new MemorySetStorage();
   mockPicked.next = null;
+  mockDemo.version = '1.0.0';
   resetLibraryStart();
   useLibraryStore.setState({ revision: 0, startError: null });
   await createIdentity(mockDb.current, 'Ada');
@@ -127,6 +130,19 @@ describe('first run', () => {
     resetLibraryStart();
     await launch();
     expect(await screen.findByText('Your library is empty.')).toBeOnTheScreen();
+  });
+
+  it('upgrades an installed demo set when the app bundles a newer version', async () => {
+    await launch();
+    await screen.findByText('Demo Universe');
+    expect((await getInstalledSet(mockDb.current!, DEMO_SET_ID))?.version).toBe('1.0.0');
+
+    mockDemo.version = '1.1.0';
+    resetLibraryStart();
+    const revision = useLibraryStore.getState().revision;
+    await launch();
+    await waitFor(() => expect(useLibraryStore.getState().revision).toBeGreaterThan(revision));
+    expect((await getInstalledSet(mockDb.current!, DEMO_SET_ID))?.version).toBe('1.1.0');
   });
 
   it('lands in the Library with the demo set after creating an ID', async () => {
@@ -204,7 +220,7 @@ describe('browsing', () => {
     for (const s of ['Spades', 'Hearts', 'Diamonds', 'Clubs']) {
       expect(screen.getByText(new RegExp(`${s}$`))).toBeOnTheScreen();
     }
-    expect(screen.getAllByText('Character · 2 Attack / 0 Defense')).toHaveLength(4);
+    expect(screen.getAllByText('Character · 2 Attack / 1 Defense')).toHaveLength(4);
   });
 
   it('filters by suit and by card type', async () => {
@@ -234,7 +250,7 @@ describe('browsing', () => {
     }
     expect(screen.getByText('Attack')).toBeOnTheScreen();
     expect(screen.getByText('Defense')).toBeOnTheScreen();
-    expect(screen.getByText('0')).toBeOnTheScreen();
+    expect(screen.getByText('1')).toBeOnTheScreen();
     expect(screen.getByText('Set · The Press')).toBeOnTheScreen();
     expect(screen.getByTestId('card-default-frame')).toBeOnTheScreen();
   });

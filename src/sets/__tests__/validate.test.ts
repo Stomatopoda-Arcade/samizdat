@@ -30,12 +30,12 @@ describe('set schema', () => {
     expect(result.manifest.characters[0]).toMatchObject({ baseAttack: 0, baseDefense: 1 });
   });
 
-  it('accepts an explicit 0 Defense and keeps it', () => {
-    const chars = manifest().characters.map((c) => ({ ...c, baseAttack: 3, baseDefense: 0 }));
+  it('accepts explicit base stats and keeps them', () => {
+    const chars = manifest().characters.map((c) => ({ ...c, baseAttack: 3, baseDefense: 2 }));
     const result = validateManifest(manifest({ characters: chars }));
     expect(result.ok && result.manifest.characters[0]).toMatchObject({
       baseAttack: 3,
-      baseDefense: 0,
+      baseDefense: 2,
     });
   });
 
@@ -138,6 +138,15 @@ describe('set schema', () => {
         withCharacter({ abilities }),
         `characters[1].abilities.${tier}`,
         /required/,
+        card,
+      );
+    });
+
+    it('rejects a base Defense of 0, which the rules would defeat on summoning', () => {
+      expectIssue(
+        withCharacter({ baseDefense: 0 }),
+        'characters[1].baseDefense',
+        /must be at least 1/,
         card,
       );
     });

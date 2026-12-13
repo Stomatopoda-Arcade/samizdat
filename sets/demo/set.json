@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "2.0.0",
+  "version": "3.4.0",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -24,8 +24,6 @@
       "id": "typesetter",
       "name": "The Typesetter",
       "suit": "spades",
-      "baseAttack": 1,
-      "baseDefense": 2,
       "tags": ["printer"],
       "flavor": "Every letter backwards, every line by candlelight.",
       "abilities": {
@@ -34,12 +32,12 @@
           "text": "The Typesetter gets +1 Defense while it is not exhausted."
         },
         "tier2": {
-          "name": "Proof Sheet",
-          "text": "When you play an Energy card in Spades, look at the top card of your deck. You may put it on the bottom."
+          "name": "Steady Hands II",
+          "text": "The Typesetter gets another +1 Defense while it is not exhausted (+2 in total)."
         },
         "tier3": {
-          "name": "Print Run",
-          "text": "Once per turn, when the Typesetter blocks and survives, draw a card."
+          "name": "Steady Hands III",
+          "text": "The Typesetter gets another +1 Defense while it is not exhausted (+3 in total)."
         }
       },
       "leader": {
@@ -51,22 +49,20 @@
       "id": "night-courier",
       "name": "Night Courier",
       "suit": "spades",
-      "baseAttack": 2,
-      "baseDefense": 0,
       "tags": ["courier", "night"],
       "flavor": "Never the same street twice.",
       "abilities": {
         "tier1": {
-          "name": "Back Alleys",
-          "text": "The Night Courier can't be blocked by Characters with 3 or more Attack."
-        },
-        "tier2": {
           "name": "Dead Drop",
           "text": "When the Night Courier deals damage to the opposing Leader, draw a card."
         },
+        "tier2": {
+          "name": "Dead Drop II",
+          "text": "When the Night Courier deals damage to the opposing Leader, draw another card (2 in total)."
+        },
         "tier3": {
-          "name": "Vanish",
-          "text": "The Night Courier doesn't exhaust when it attacks."
+          "name": "Dead Drop III",
+          "text": "When the Night Courier deals damage to the opposing Leader, draw another card (3 in total)."
         }
       },
       "leader": {
@@ -78,8 +74,6 @@
       "id": "reading-circle",
       "name": "Reading Circle",
       "suit": "hearts",
-      "baseAttack": 0,
-      "baseDefense": 3,
       "tags": ["readers"],
       "flavor": "One copy, twelve readers, one candle.",
       "abilities": {
@@ -88,12 +82,12 @@
           "text": "At the start of your turn, your Leader regains 1 HP."
         },
         "tier2": {
-          "name": "Shared Shelter",
-          "text": "The Reading Circle can block an additional attacker each combat."
+          "name": "Pass It On II",
+          "text": "At the start of your turn, your Leader regains another 1 HP (2 in total)."
         },
         "tier3": {
-          "name": "Word Spreads",
-          "text": "Your other Characters get +1 Defense."
+          "name": "Pass It On III",
+          "text": "At the start of your turn, your Leader regains another 1 HP (3 in total)."
         }
       },
       "leader": {
@@ -113,12 +107,12 @@
           "text": "When you play an Energy card in Hearts, the Kitchen Poet gets +1 Attack until end of turn."
         },
         "tier2": {
-          "name": "Memorised",
-          "text": "When the Kitchen Poet is defeated, your Leader regains 2 HP."
+          "name": "Small Verses II",
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets another +1 Attack until end of turn (+2 in total)."
         },
         "tier3": {
-          "name": "Banned Anthology",
-          "text": "Your Hearts Energy cards each give +1 Attack and +1 Defense."
+          "name": "Small Verses III",
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets another +1 Attack until end of turn (+3 in total)."
         }
       },
       "leader": {
@@ -130,8 +124,6 @@
       "id": "paper-smuggler",
       "name": "Paper Smuggler",
       "suit": "diamonds",
-      "baseAttack": 1,
-      "baseDefense": 1,
       "tags": ["courier", "supplies"],
       "flavor": "Reams hidden under a load of turnips.",
       "abilities": {
@@ -140,12 +132,12 @@
           "text": "The Paper Smuggler gets +1 Defense for each Diamonds Energy card in its column."
         },
         "tier2": {
-          "name": "Steady Supply",
-          "text": "At the start of your turn, if you have no cards in hand, draw a card."
+          "name": "False Bottom II",
+          "text": "The Paper Smuggler gets another +1 Defense for each Diamonds Energy card in its column (+2 each in total)."
         },
         "tier3": {
-          "name": "Border Run",
-          "text": "Once per turn, you may play a second Energy card if it is a Diamond."
+          "name": "False Bottom III",
+          "text": "The Paper Smuggler gets another +1 Defense for each Diamonds Energy card in its column (+3 each in total)."
         }
       },
       "leader": {
@@ -157,8 +149,6 @@
       "id": "ink-chemist",
       "name": "Ink Chemist",
       "suit": "diamonds",
-      "baseAttack": 2,
-      "baseDefense": 1,
       "tags": ["printer", "supplies"],
       "flavor": "Soot, linseed oil and patience.",
       "abilities": {
@@ -167,12 +157,12 @@
           "text": "The Ink Chemist gets +1 Attack while you have a Spades Character in play."
         },
         "tier2": {
-          "name": "Fumes",
-          "text": "When the Ink Chemist blocks, the attacker gets -1 Attack until end of combat."
+          "name": "Homemade Ink II",
+          "text": "The Ink Chemist gets another +1 Attack while you have a Spades Character in play (+2 in total)."
         },
         "tier3": {
-          "name": "Indelible",
-          "text": "When the Ink Chemist would be defeated by damage, exhaust it and remove all damage from it instead. This happens once per duel."
+          "name": "Homemade Ink III",
+          "text": "The Ink Chemist gets another +1 Attack while you have a Spades Character in play (+3 in total)."
         }
       },
       "leader": {
@@ -184,22 +174,22 @@
       "id": "dock-foreman",
       "name": "Dock Foreman",
       "suit": "clubs",
-      "baseAttack": 3,
-      "baseDefense": 2,
+      "baseAttack": 2,
+      "baseDefense": 3,
       "tags": ["workers"],
       "flavor": "Crates go where he says they go.",
       "abilities": {
         "tier1": {
-          "name": "Heavy Lifting",
-          "text": "The Dock Foreman deals +1 damage to Characters that block it."
+          "name": "Union Dues",
+          "text": "Energy cards in the Dock Foreman's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Clubs, deal 1 damage to the opposing Leader."
         },
         "tier2": {
-          "name": "Strike Call",
-          "text": "When the Dock Foreman attacks, your other attacking Characters get +1 Attack until end of combat."
+          "name": "Union Dues II",
+          "text": "When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (2 in total)."
         },
         "tier3": {
-          "name": "Hold the Line",
-          "text": "The Dock Foreman gets +2 Defense while blocking."
+          "name": "Union Dues III",
+          "text": "When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (3 in total)."
         }
       },
       "leader": {
@@ -211,22 +201,20 @@
       "id": "street-crier",
       "name": "Street Crier",
       "suit": "clubs",
-      "baseAttack": 2,
-      "baseDefense": 1,
       "tags": ["workers", "night"],
       "flavor": "Shouts the weather; means the news.",
       "abilities": {
         "tier1": {
-          "name": "Rally",
-          "text": "When the Street Crier is summoned, ready another of your Characters."
-        },
-        "tier2": {
-          "name": "Crowd Cover",
-          "text": "The Street Crier can't be blocked while you have three or more Characters in play."
-        },
-        "tier3": {
           "name": "Everyone Knows",
           "text": "When the Street Crier deals damage to the opposing Leader, it deals 1 extra damage."
+        },
+        "tier2": {
+          "name": "Everyone Knows II",
+          "text": "When the Street Crier deals damage to the opposing Leader, it deals another 1 extra damage (2 in total)."
+        },
+        "tier3": {
+          "name": "Everyone Knows III",
+          "text": "When the Street Crier deals damage to the opposing Leader, it deals another 1 extra damage (3 in total)."
         }
       },
       "leader": {

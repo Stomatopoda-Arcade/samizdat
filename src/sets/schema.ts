@@ -30,6 +30,8 @@ export const LIMITS = {
   versionLength: 64,
   imagePathLength: 128,
   minStat: 0,
+  /** A Character can't start at 0 Defense: the rules would defeat it on summoning. */
+  minDefense: 1,
   maxStat: 20,
 } as const;
 
@@ -91,11 +93,11 @@ const imagePath = z
   )
   .refine((path) => path !== MANIFEST_PATH, `must not be ${MANIFEST_PATH}`);
 
-const stat = (fallback: number) =>
+const stat = (fallback: number, min: number = LIMITS.minStat) =>
   z
     .number()
     .int('must be a whole number')
-    .min(LIMITS.minStat, `must be at least ${LIMITS.minStat}`)
+    .min(min, `must be at least ${min}`)
     .max(LIMITS.maxStat, `must be at most ${LIMITS.maxStat}`)
     .default(fallback);
 
@@ -115,7 +117,7 @@ export const characterSchema = z.strictObject({
   name,
   suit: suitSchema,
   baseAttack: stat(DEFAULT_BASE_ATTACK),
-  baseDefense: stat(DEFAULT_BASE_DEFENSE),
+  baseDefense: stat(DEFAULT_BASE_DEFENSE, LIMITS.minDefense),
   abilities: z.strictObject({
     tier1: abilitySchema,
     tier2: abilitySchema,

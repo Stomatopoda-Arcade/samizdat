@@ -1,0 +1,76 @@
+# Writing Character cards
+
+These are suggestions, not requirements. The app accepts any Character that meets the
+[set format](README.md), and you can write whatever you like. But Samizdat is played with
+ordinary playing cards, so nothing on the table reminds players what a Character does: everything
+beyond the cards themselves has to be remembered or looked up in the app. The guidance below keeps
+a set easy to learn and play from memory. The bundled demo set, Underground Press
+(`sets/demo/set.json`), follows it.
+
+## Start Characters at 0/1
+
+Leave out `baseAttack` and `baseDefense` for most Characters, so they use the default **0 Attack,
+1 Defense**. A Character's stats then come only from what players can see: the Energy cards in its
+column (even cards +1 Attack, odd cards +1 Defense, spent Aces +1/+1).
+
+- **Give base stats only as an exception,** and keep exceptions rare: at most one or two per set.
+  Players remember a few exceptions as part of a Character's identity; a different stat line on
+  every card is something they have to look up.
+- **Use base stats when a Character's ability replaces what Energy does for it** (see
+  [Replacing Energy](#replacing-energy)). Without Energy bonuses it needs stats of its own.
+- **Never start a Character at 0 Defense.** The rules defeat a Character with 0 total Defense
+  as soon as it is summoned, so the format rejects a `baseDefense` below 1.
+
+## One ability, three tiers
+
+Give each Character **one ability**, and make its three tiers the same effect at increasing
+strength, instead of three unrelated abilities. A player who knows a Character's Tier 1 then knows
+the whole card.
+
+The rules make tiers cumulative: a Character with two face cards has its Tier 1 **and** Tier 2
+abilities active. So write Tier 2 and Tier 3 as top-ups of **+1 each**, and give the running
+total in brackets so nobody has to add it up:
+
+| Tier | Text |
+| --- | --- |
+| Tier 1 | At the start of your turn, your Leader regains 1 HP. |
+| Tier 2 | At the start of your turn, your Leader regains another 1 HP (2 in total). |
+| Tier 3 | At the start of your turn, your Leader regains another 1 HP (3 in total). |
+
+- **Keep each step to +1.** Doubling per tier, or bigger jumps, makes fully upgraded Characters
+  overpowered.
+- **Name the tiers after the ability:** "Pass It On", "Pass It On II", "Pass It On III".
+- **Choose effects that scale with a number:** stat bonuses, damage, HP regained, cards drawn.
+  Effects that are on or off ("can't be blocked", "ready another Character when summoned") don't
+  have a natural Tier 2 or 3; save them for Leader abilities or Aces.
+- **Count things players can see:** Energy cards in a column, Characters in play, exhausted
+  Characters, the Leader's HP. Avoid counting cards in hand or anything hidden.
+
+## Replacing Energy
+
+A Character can be the exception whose ability changes what Energy does in its column. Make the
+replacement complete and easy to state: Energy cards in its column, odd or even, no longer change
+its Attack or Defense, and do something else instead. Give it base stats in exchange.
+
+For example, the demo set's Dock Foreman starts at **2/3**:
+
+| Tier | Text |
+| --- | --- |
+| Tier 1 | Energy cards in the Dock Foreman's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Clubs, deal 1 damage to the opposing Leader. |
+| Tier 2 | When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (2 in total). |
+| Tier 3 | When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (3 in total). |
+
+- **Trigger on playing Energy, not on the Energy already in the column.** You play at most one
+  Energy card a turn, so the effect stays bounded. An effect that counts every Energy card in the
+  column grows all duel and quickly becomes overpowered.
+- **Remember that Aces count:** playing an Ace counts as playing an Energy card of its suit, and a
+  spent Ace is an Energy card.
+
+## Checklist
+
+- Most Characters use the default 0/1; base stats are a rare exception, and Defense is never 0.
+- Each Character has one ability whose tiers add +1 each, with totals in brackets.
+- Tiers are named after the ability, with II and III.
+- Abilities count only what is visible on the table.
+- A Character that replaces Energy does so completely, has base stats, and triggers when Energy is
+  played.
