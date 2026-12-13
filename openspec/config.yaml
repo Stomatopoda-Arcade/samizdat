@@ -8,10 +8,10 @@ context: |
   - Prefer the platform/standard library and popular, well-tested npm packages over custom code,
     especially for cryptography (never hand-roll crypto primitives).
   - Node is managed with nvm and pinned in .nvmrc (latest LTS).
-  - MVP is free play mode only: each duel deck uses cards from a single set (any universe), and the
+  - Free play is the only mode: each duel deck uses cards from a single set (any universe), and the
     two players' sets may differ. Each deck belongs to one set, chosen when the deck is created,
-    and the deck builder only adds cards from that set. The ledger counts wins, losses and unconfirmed duels only. Universe ledgers, points and reward trees are planned, not built;
-    data formats should leave room for them without implementing them.
+    and the deck builder only adds cards from that set. The ledger counts wins, losses and unconfirmed duels only.
+    There are no points, rewards or card unlocks.
 
 rules:
   proposal:

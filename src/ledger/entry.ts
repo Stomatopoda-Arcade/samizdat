@@ -37,9 +37,9 @@ export const entryBodySchema = z.strictObject({
   v: z.literal(LEDGER_ENTRY_VERSION),
   seq: z.number().int().min(1),
   prev: bytesSchema(HASH_LENGTH),
-  /** Free play only, for now. Universe ledgers are planned and will use another mode. */
+  /** Always free play, the only mode. */
   mode: z.literal('free-play'),
-  /** Reserved for universe ledgers; always null in free play. */
+  /** Unused; always null. Kept so existing signed entries still verify. */
   universe: z.null(),
   duelId: bytesSchema(DUEL_ID_LENGTH),
   outcome: z.enum(OUTCOMES),

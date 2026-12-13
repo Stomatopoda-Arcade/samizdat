@@ -9,34 +9,37 @@ Each step is an [OpenSpec](../openspec/) change. To work on one:
 3. Verify and archive it, which merges its specs into `openspec/specs/`.
 4. Move on to the next step.
 
-## Phase 1: MVP (free play)
+## MVP (free play) — Complete
 
-Apply these strictly in this order. Each one depends on everything above it.
+Applied in this order. Each one depends on everything above it.
 
 | Order | Change | Delivers | Status |
 |---|---|---|---|
-| 1 | `foundation-and-identity` | Expo app scaffold, tab shell, offline guarantee, Samizdat ID (Ed25519), encrypted backup export and import | Archived |
-| 2 | `set-library` | Set zip format v1, safe import, upgrade and removal, Library tab, card search, bundled demo set, set-creator docs and `set:pack` script | Planned |
-| 3 | `deck-builder-and-rules` | Singleton deck builder, at-the-table deck reference, Rules tab built from a rewritten `docs/rules.md` | Planned |
-| 4 | `duels-and-ledger` | QR duel handshake, duel session (both decks), QR settlement with unconfirmed fallback, hash-chained ledger and verification | Planned |
+| 1 | `foundation-and-identity` | Expo app scaffold, tab shell, offline guarantee, Samizdat ID (Ed25519), encrypted backup export and import | Completed |
+| 2 | `set-library` | Set zip format v1, safe import, upgrade and removal, Library tab, card search, bundled demo set, set-creator docs and `set:pack` script | Completed |
+| 3 | `deck-builder-and-rules` | Singleton deck builder, at-the-table deck reference, Rules tab built from a rewritten `docs/rules.md` | Completed |
+| 4 | `duels-and-ledger` | QR duel handshake, duel session (both decks), QR settlement with unconfirmed fallback, hash-chained ledger and verification | Completed |
 
 The MVP is done when all four are archived and a full two-phone duel works in airplane mode, from handshake through settlement to a ledger verified after a backup restore.
 
-## Phase 2: Universe play
+## Follow-up changes — Complete
 
-Planned, not yet specified. Order is provisional.
+Applied after the MVP, from playtesting and rules review.
 
-| Order | Feature | Notes |
+| Change | Delivers | Status |
 |---|---|---|
-| 5 | Universe ledgers and points | Duels where both decks come from one universe count toward that universe's ledger and earn points. Points can only be spent in the universe that earned them. Free play stays as it is. Uses the ledger's reserved `mode` and `universe` fields. |
-| 6 | Reward trees and unlocks | Four trees per set, one per suit, with fixed tier and unlock rules shared by every set. Set creators only choose where cards sit. Needs set format v2 (tree placement) and card ownership in the deck builder for universe play. |
+| `second-main-phase` | Turn sequence Ready → Draw → Main 1 → Combat → Main 2, with each action once per turn across both Main phases | Completed |
+| `opening-hand-and-actions` | Who goes first, 7-card opening hands, mulligan, first player skips their first draw; "plays" renamed to "actions" | Completed |
+| `single-set-decks` | Each deck belongs to one set, chosen when it is created; migration for existing decks | Completed |
+| `rules-clarifications` | Rules gaps found by reviewing the demo set: HP cap, Ace timing, spent Aces as Energy, combat terms, effect durations, consistent wording | Completed |
+| `add-play-counters` | Counters screen in the Duel tab: Leader HP and per-suit Attack/Defense, saved on the device | Completed |
 
 ## Open decisions
 
 Questions we've chosen to leave for later. Resolve each before the step that needs it.
 
 - **Backup key derivation speed (before first release).** Exporting or importing a backup takes about 90 s on a Pixel 9a, because scrypt runs in pure JS. Likely fix: native scrypt (`react-native-quick-crypto`), which means moving from Expo Go to development builds. No format change is needed. See `foundation-and-identity` design, Open Questions.
-- **Cards per suit in a set.** Set format v1 only requires every suit to have equal counts. A fixed number may come with reward trees (step 6).
+- **Cards per suit in a set.** Set format v1 only requires every suit to have equal counts.
 
 ## Decided
 
@@ -54,4 +57,4 @@ Ideas deliberately left out of the MVP. Not committed to and not ordered.
 - Exporting an installed set back to a zip, to pass it on.
 - Signed set authorship.
 - Rules translations.
-- Tracking in-game state (HP, tiers) in the app.
+- Tracking Character tiers in the app. Leader HP and Attack/Defense are covered by the Counters (`add-play-counters`).
