@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "title": "Samizdat Rules",
   "sections": [
     {
@@ -459,11 +459,37 @@
             },
             {
               "type": "list_item",
-              "text": "**Opening hand:** Decide who goes first. Both players draw 6 cards.\n- **Player 1 (first turn):** May attack on turn 1, subject to summoning sickness.\n- **Player 2 (second turn):** Draws 1 additional card (7 in total) at the start of their first turn.",
+              "text": "**Decide who goes first:** Each player rolls their D20, and ties re-roll. The high roller chooses to go first or second.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Opening hand:** Decide who goes first. Both players draw 6 cards.",
+                  "text": "**Decide who goes first:** Each player rolls their D20, and ties re-roll. The high roller chooses to go first or second.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Decide who goes first:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Decide who goes first:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Each player rolls their D20, and ties re-roll. The high roller chooses to go first or second."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Opening hand:** Both players draw 7 cards.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Opening hand:** Both players draw 7 cards.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -477,66 +503,59 @@
                     },
                     {
                       "type": "text",
-                      "text": " Decide who goes first. Both players draw 6 cards."
+                      "text": " Both players draw 7 cards."
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Mulligan:** If your opening hand has no face cards (J, Q, K), you may reveal it, shuffle it into your deck and draw a new 7. You may do this once, and you keep the new hand.",
+              "tokens": [
                 {
-                  "type": "list",
-                  "ordered": false,
-                  "start": "",
-                  "items": [
+                  "type": "text",
+                  "text": "**Mulligan:** If your opening hand has no face cards (J, Q, K), you may reveal it, shuffle it into your deck and draw a new 7. You may do this once, and you keep the new hand.",
+                  "tokens": [
                     {
-                      "type": "list_item",
-                      "text": "**Player 1 (first turn):** May attack on turn 1, subject to summoning sickness.",
+                      "type": "strong",
+                      "text": "Mulligan:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "**Player 1 (first turn):** May attack on turn 1, subject to summoning sickness.",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "Player 1 (first turn):",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "Player 1 (first turn):"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " May attack on turn 1, subject to summoning sickness."
-                            }
-                          ]
+                          "text": "Mulligan:"
                         }
                       ]
                     },
                     {
-                      "type": "list_item",
-                      "text": "**Player 2 (second turn):** Draws 1 additional card (7 in total) at the start of their first turn.",
+                      "type": "text",
+                      "text": " If your opening hand has no face cards (J, Q, K), you may reveal it, shuffle it into your deck and draw a new 7. You may do this once, and you keep the new hand."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**First turn:** The player going first skips the Draw phase of their first turn. The other player draws as normal.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**First turn:** The player going first skips the Draw phase of their first turn. The other player draws as normal.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "First turn:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "**Player 2 (second turn):** Draws 1 additional card (7 in total) at the start of their first turn.",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "Player 2 (second turn):",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "Player 2 (second turn):"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " Draws 1 additional card (7 in total) at the start of their first turn."
-                            }
-                          ]
+                          "text": "First turn:"
                         }
                       ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " The player going first skips the Draw phase of their first turn. The other player draws as normal."
                     }
                   ]
                 }
@@ -979,11 +998,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
+              "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
+                  "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1011,7 +1030,7 @@
                     },
                     {
                       "type": "text",
-                      "text": ", with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives "
+                      "text": ", with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives "
                     },
                     {
                       "type": "strong",
@@ -1320,11 +1339,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Each turn you get two plays, and each is **once per turn across both Main phases**, not once per Main phase:",
+          "text": "Each turn you get two actions, and each is **once per turn across both Main phases**, not once per Main phase:",
           "tokens": [
             {
               "type": "text",
-              "text": "Each turn you get two plays, and each is "
+              "text": "Each turn you get two actions, and each is "
             },
             {
               "type": "strong",
@@ -1352,19 +1371,19 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
+              "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
+                  "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "Play 1 Energy card:",
+                      "text": "Energy action:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Play 1 Energy card:"
+                          "text": "Energy action:"
                         }
                       ]
                     },
@@ -1374,11 +1393,11 @@
                     },
                     {
                       "type": "strong",
-                      "text": "Playing an Ace uses this play:",
+                      "text": "Playing an Ace uses this action:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Playing an Ace uses this play:"
+                          "text": "Playing an Ace uses this action:"
                         }
                       ]
                     },
@@ -1392,19 +1411,19 @@
             },
             {
               "type": "list_item",
-              "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
+              "text": "**Character action:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
+                  "text": "**Character action:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "Play 1 Character or upgrade:",
+                      "text": "Character action:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Play 1 Character or upgrade:"
+                          "text": "Character action:"
                         }
                       ]
                     },
@@ -1437,11 +1456,11 @@
         },
         {
           "type": "paragraph",
-          "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase.",
+          "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still take your Character action in either Main phase.",
           "tokens": [
             {
               "type": "text",
-              "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase."
+              "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still take your Character action in either Main phase."
             }
           ]
         },
@@ -1494,11 +1513,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Draw phase:** Draw 1 card from your deck, if it still has cards.",
+              "text": "**Draw phase:** Draw 1 card from your deck, if it still has cards. The player going first skips this phase on their first turn.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Draw phase:** Draw 1 card from your deck, if it still has cards.",
+                  "text": "**Draw phase:** Draw 1 card from your deck, if it still has cards. The player going first skips this phase on their first turn.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1512,7 +1531,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Draw 1 card from your deck, if it still has cards."
+                      "text": " Draw 1 card from your deck, if it still has cards. The player going first skips this phase on their first turn."
                     }
                   ]
                 }
@@ -1520,11 +1539,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Main 1:** Make either or both of your plays, in any order.",
+              "text": "**Main 1:** Take either or both of your actions, in any order.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main 1:** Make either or both of your plays, in any order.",
+                  "text": "**Main 1:** Take either or both of your actions, in any order.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1538,7 +1557,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Make either or both of your plays, in any order."
+                      "text": " Take either or both of your actions, in any order."
                     }
                   ]
                 }
@@ -1572,11 +1591,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
+              "text": "**Main 2:** Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
+                  "text": "**Main 2:** Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1590,7 +1609,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn."
+                      "text": " Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn."
                     }
                   ]
                 }
@@ -2138,11 +2157,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Draw:** Draw 1 card.",
+              "text": "**Draw:** Draw 1 card. The first player skips this on their first turn.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Draw:** Draw 1 card.",
+                  "text": "**Draw:** Draw 1 card. The first player skips this on their first turn.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2156,7 +2175,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Draw 1 card."
+                      "text": " Draw 1 card. The first player skips this on their first turn."
                     }
                   ]
                 }
@@ -2164,11 +2183,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Main 1:** Make either or both plays.",
+              "text": "**Main 1:** Take either or both actions.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main 1:** Make either or both plays.",
+                  "text": "**Main 1:** Take either or both actions.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2182,7 +2201,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Make either or both plays."
+                      "text": " Take either or both actions."
                     }
                   ]
                 }
@@ -2216,11 +2235,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Main 2:** Make any play you didn't make in Main 1.",
+              "text": "**Main 2:** Take any action you didn't take in Main 1.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main 2:** Make any play you didn't make in Main 1.",
+                  "text": "**Main 2:** Take any action you didn't take in Main 1.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2234,7 +2253,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Make any play you didn't make in Main 1."
+                      "text": " Take any action you didn't take in Main 1."
                     }
                   ]
                 }
@@ -2247,15 +2266,15 @@
         },
         {
           "type": "paragraph",
-          "text": "**Plays, once each per turn across both Main phases:**",
+          "text": "**Actions, once each per turn across both Main phases:**",
           "tokens": [
             {
               "type": "strong",
-              "text": "Plays, once each per turn across both Main phases:",
+              "text": "Actions, once each per turn across both Main phases:",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "Plays, once each per turn across both Main phases:"
+                  "text": "Actions, once each per turn across both Main phases:"
                 }
               ]
             }
@@ -2271,19 +2290,19 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.",
+              "text": "**1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.",
+                  "text": "**1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "1 Energy play:",
+                      "text": "1 Energy action:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "1 Energy play:"
+                          "text": "1 Energy action:"
                         }
                       ]
                     },
@@ -2311,19 +2330,19 @@
             },
             {
               "type": "list_item",
-              "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
+              "text": "**1 Character action:** summon a Character or upgrade one (up to 3 face cards).",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
+                  "text": "**1 Character action:** summon a Character or upgrade one (up to 3 face cards).",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "1 Character play:",
+                      "text": "1 Character action:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "1 Character play:"
+                          "text": "1 Character action:"
                         }
                       ]
                     },

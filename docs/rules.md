@@ -1,5 +1,5 @@
 ---
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Samizdat Rules
@@ -33,9 +33,10 @@ The **Leader** contributes only its **leader ability**. Its Tier 1, Tier 2 and T
 2. **QR scan:** Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen.
 3. **Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts.
 4. **Shuffle and cut:** Each player shuffles their remaining 52-card deck, then offers it to their opponent to cut.
-5. **Opening hand:** Decide who goes first. Both players draw 6 cards.
-   - **Player 1 (first turn):** May attack on turn 1, subject to summoning sickness.
-   - **Player 2 (second turn):** Draws 1 additional card (7 in total) at the start of their first turn.
+5. **Decide who goes first:** Each player rolls their D20, and ties re-roll. The high roller chooses to go first or second.
+6. **Opening hand:** Both players draw 7 cards.
+7. **Mulligan:** If your opening hand has no face cards (J, Q, K), you may reveal it, shuffle it into your deck and draw a new 7. You may do this once, and you keep the new hand.
+8. **First turn:** The player going first skips the Draw phase of their first turn. The other player draws as normal.
 
 ## Playfield Layout & Card Roles
 
@@ -60,7 +61,7 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 
 - **Even number cards (2, 4, 6, 8, 10):** +1 Attack to that suit's Character.
 - **Odd number cards (3, 5, 7, 9):** +1 Defense to that suit's Character.
-- **Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.
+- **Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.
 
 There is no discard pile and no decking out. Every non-Character card played stays in its column's Energy row. If your draw deck runs out, keep playing with your board and hand.
 
@@ -81,20 +82,20 @@ Holds your D20, which tracks your Leader's HP (or track it on the Leader counter
 
 ## Turn Sequence
 
-Each turn you get two plays, and each is **once per turn across both Main phases**, not once per Main phase:
+Each turn you get two actions, and each is **once per turn across both Main phases**, not once per Main phase:
 
-- **Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.
-- **Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
+- **Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy.
+- **Character action:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
 
-For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase.
+For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still take your Character action in either Main phase.
 
 On your turn, first resolve any effects that happen "at the start of your turn". Then perform these steps in order:
 
 1. **Ready phase:** Ready all of your exhausted Characters.
-2. **Draw phase:** Draw 1 card from your deck, if it still has cards.
-3. **Main 1:** Make either or both of your plays, in any order.
+2. **Draw phase:** Draw 1 card from your deck, if it still has cards. The player going first skips this phase on their first turn.
+3. **Main 1:** Take either or both of your actions, in any order.
 4. **Combat phase:** Declare attacks with any of your un-exhausted Characters that don't have summoning sickness.
-5. **Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.
+5. **Main 2:** Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.
 
 An Ace whose timing is "Your Main Phase." can be played in either Main phase. Aces are never played during your opponent's turn.
 
@@ -127,15 +128,15 @@ An Ace whose timing is "Your Main Phase." can be played in either Main phase. Ac
 **Your turn, in order** (start-of-turn effects first)**:**
 
 1. **Ready:** Ready your Characters.
-2. **Draw:** Draw 1 card.
-3. **Main 1:** Make either or both plays.
+2. **Draw:** Draw 1 card. The first player skips this on their first turn.
+3. **Main 1:** Take either or both actions.
 4. **Combat:** Attack with un-exhausted Characters without summoning sickness.
-5. **Main 2:** Make any play you didn't make in Main 1.
+5. **Main 2:** Take any action you didn't take in Main 1.
 
-**Plays, once each per turn across both Main phases:**
+**Actions, once each per turn across both Main phases:**
 
-- **1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.
-- **1 Character play:** summon a Character or upgrade one (up to 3 face cards).
+- **1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.
+- **1 Character action:** summon a Character or upgrade one (up to 3 face cards).
 
 **Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.
 

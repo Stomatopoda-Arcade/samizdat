@@ -73,7 +73,7 @@ describe('Rules tab', () => {
       expect((await screen.findAllByText(phase)).length).toBeGreaterThan(0);
     }
     expect(screen.getByText(/once each per turn across both Main phases/)).toBeOnTheScreen();
-    expect(screen.getByText(/1 Energy play:/)).toBeOnTheScreen();
-    expect(screen.getByText(/1 Character play:/)).toBeOnTheScreen();
+    expect(screen.getByText(/1 Energy action:/)).toBeOnTheScreen();
+    expect(screen.getByText(/1 Character action:/)).toBeOnTheScreen();
   });
 });
