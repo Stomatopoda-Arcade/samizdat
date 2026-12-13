@@ -18,6 +18,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     icon: './assets/expo.icon',
   },
   android: {
+    package: 'io.github.stomatopoda_arcade.samizdat',
     adaptiveIcon: {
       backgroundColor: '#C8321E',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -32,6 +33,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     'expo-router',
+    './plugins/with-release-signing',
     [
       'expo-camera',
       {
