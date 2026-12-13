@@ -9,6 +9,7 @@ export default function DuelLayout() {
       <Stack.Screen name="pick" options={{ title: 'Choose a deck' }} />
       <Stack.Screen name="scan" options={{ title: 'Scan' }} />
       <Stack.Screen name="code" options={{ title: 'Your duel code' }} />
+      <Stack.Screen name="counters" options={{ title: 'Counters' }} />
       <Stack.Screen name="countersign/[seq]" options={{ title: 'Countersignature' }} />
       <Stack.Screen name="card/[setId]/[cardId]" options={{ title: 'Card' }} />
     </Stack>

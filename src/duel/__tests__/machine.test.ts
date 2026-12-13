@@ -1,3 +1,5 @@
+import { resetCounters, stepLeader, stepSuit } from '@/counters/model';
+import { loadCounters, saveCounters } from '@/counters/repository';
 import { deckSnapshot, player } from '@/test/duelFixtures';
 import type { TestDb } from '@/test/nodeSqlite';
 import { openMigratedDb } from '@/test/setDb';
@@ -225,6 +227,68 @@ describe('duel state machine', () => {
     it('does not record an unconfirmed result while hosting', async () => {
       await hostDuel(db, me, 'D', mine);
       await expect(recordUnconfirmed(db, me.seed, 'win')).rejects.toThrow(DuelStateError);
+    });
+  });
+
+  describe('play counters', () => {
+    const used = stepSuit(stepLeader(resetCounters(), -7), 'spades', 'attack', 2);
+
+    beforeEach(async () => {
+      await saveCounters(db, used);
+    });
+
+    it('resets when joining a duel', async () => {
+      await startAsJoiner();
+      expect(await loadCounters(db)).toEqual(resetCounters());
+    });
+
+    it('stays while hosting and resets when the host completes the handshake', async () => {
+      const hosting = await hostDuel(db, me, 'My deck', mine);
+      expect(await loadCounters(db)).toEqual(used);
+      await completeHandshake(
+        db,
+        me.publicKey,
+        envelopeToText(buildAccept(bob, theirs, hosting.offer)),
+      );
+      expect(await loadCounters(db)).toEqual(resetCounters());
+    });
+
+    it('is unchanged by cancelling hosting', async () => {
+      await hostDuel(db, me, 'My deck', mine);
+      await cancelHosting(db);
+      expect(await loadCounters(db)).toEqual(used);
+    });
+
+    it('is unchanged by abandoning or settling a duel', async () => {
+      await startAsHost();
+      await saveCounters(db, used);
+      await abandonDuel(db);
+      expect(await loadCounters(db)).toEqual(used);
+
+      await startAsHost();
+      await saveCounters(db, used);
+      const waiting = await declareWin(db, me.seed, 42);
+      await scanCountersign(
+        db,
+        me.seed,
+        envelopeToText(buildCountersign(bob.seed, waiting.result!)),
+      );
+      expect(await loadCounters(db)).toEqual(used);
+
+      const duel = await startAsHost();
+      await saveCounters(db, used);
+      await scanResult(
+        db,
+        me.publicKey,
+        envelopeToText(buildResult(bob.seed, duel.duelId, me.publicKey, 42)),
+      );
+      await confirmLoss(db, me.seed, 60);
+      expect(await loadCounters(db)).toEqual(used);
+
+      await startAsHost();
+      await saveCounters(db, used);
+      await recordUnconfirmed(db, me.seed, 'loss');
+      expect(await loadCounters(db)).toEqual(used);
     });
   });
 });

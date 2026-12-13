@@ -1,6 +1,10 @@
+import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { Alert, Linking } from 'react-native';
 
+import { resetCounters, stepLeader } from '@/counters/model';
+import { loadCounters, saveCounters } from '@/counters/repository';
+import { useCountersStore } from '@/counters/store';
 import { getInstalledSet, setAppState } from '@/sets/repository';
 import { createDeck, getDeck, insertDeck, updateSlot } from '@/decks/repository';
 import { ACE_SLOT, CHARACTER_SLOT, emptySlots, inferDeckSet } from '@/decks/slots';
@@ -157,6 +161,13 @@ async function scan(text: string) {
   });
 }
 
+/** Counters left over from an earlier game, saved and shown, so a duel start must reset them. */
+async function useCounters() {
+  const used = stepLeader(resetCounters(), -9);
+  await saveCounters(mockDb.current!, used);
+  useCountersStore.setState({ status: 'ready', counters: used, error: null });
+}
+
 const qrText = async () => (await screen.findByTestId(/qr-value/)).props.children as string;
 
 let me: Identity;
@@ -176,6 +187,7 @@ beforeEach(async () => {
   useDecksStore.setState({ revision: 0 });
   useLedgerStore.setState({ revision: 0 });
   useDuelStore.setState({ status: 'loading', duel: null, error: null, notice: null });
+  useCountersStore.setState({ status: 'loading', counters: resetCounters(), error: null });
   me = await createIdentity(mockDb.current, 'Ada');
   await setAppState(mockDb.current, 'demo_set_offered', '1');
   await install('press.core', 'press');
@@ -188,6 +200,7 @@ describe('Duel tab', () => {
   it('hosts, completes the handshake and records a confirmed win', async () => {
     await deck('Press deck', 'press.core');
     await deck('Mixed deck', 'radio.core');
+    await useCounters();
     await launch();
 
     await fireEvent.press(await screen.findByText('Host a duel'));
@@ -212,6 +225,8 @@ describe('Duel tab', () => {
     const duel = useDuelStore.getState().duel!;
     expect(duel.state).toBe('active');
     expect(mockKeepAwake.active.has('duel-session')).toBe(true);
+    // Completing the handshake starts the duel with fresh counters.
+    expect(useCountersStore.getState().counters).toEqual(resetCounters());
     if (duel.state === 'hosting') throw new Error('unreachable');
     expect(screen.getByText(formatDuelId(duel.duelId))).toBeOnTheScreen();
     // The opponent view shows Bob's cards, resolved from the installed radio set.
@@ -244,6 +259,7 @@ describe('Duel tab', () => {
 
   it('joins, rejects bad codes inline, and confirms a loss with a countersignature', async () => {
     await deck('Press deck', 'press.core');
+    await useCounters();
     await launch();
 
     await fireEvent.press(await screen.findByText('Join a duel'));
@@ -260,6 +276,8 @@ describe('Duel tab', () => {
     await scan(envelopeToText(offerBytes));
     expect(await screen.findByText('Have Bob scan this')).toBeOnTheScreen();
     const accept = await qrText();
+    // Joining starts the duel with fresh counters.
+    expect(useCountersStore.getState().counters).toEqual(resetCounters());
     expect(decodeBytes(accept).length).toBeGreaterThan(0);
 
     await fireEvent.press(screen.getByText('Go to the duel'));
@@ -443,3 +461,102 @@ function decodeBytes(text: string): Uint8Array {
 function loadSeed(): Promise<Uint8Array> {
   return loadSigningSeed(mockDb.current!);
 }
+
+describe('Counters', () => {
+  const press = (label: string) => fireEvent.press(screen.getByLabelText(label));
+  const shown = (label: string) => screen.getByLabelText(label);
+
+  it('opens without a duel, counts, saves, and resets only when confirmed', async () => {
+    await launch();
+    await fireEvent.press(await screen.findByText('Counters'));
+    expect(await screen.findByLabelText('Leader 20 HP')).toBeOnTheScreen();
+    for (const name of ['Spades', 'Hearts', 'Diamonds', 'Clubs']) {
+      expect(shown(`${name} 0 Attack, 1 Defense`)).toBeOnTheScreen();
+    }
+    expect(mockKeepAwake.active.has('counters')).toBe(true);
+
+    // Suits count up with the main control and correct down with the other.
+    await press('Hearts Attack, add 1');
+    expect(shown('Hearts 1 Attack, 1 Defense')).toBeOnTheScreen();
+    expect(screen.getByText('1/1')).toBeOnTheScreen();
+    await press('Clubs Attack, add 1');
+    await press('Clubs Attack, add 1');
+    await press('Clubs Defense, add 1');
+    await press('Clubs Attack, subtract 1');
+    expect(shown('Clubs 1 Attack, 2 Defense')).toBeOnTheScreen();
+    await press('Diamonds Defense, subtract 1');
+    await press('Diamonds Defense, subtract 1');
+    expect(shown('Diamonds 0 Attack, 0 Defense')).toBeOnTheScreen();
+
+    // The Leader counts down, and never goes above 20.
+    await press('Leader HP, add 1');
+    expect(shown('Leader 20 HP')).toBeOnTheScreen();
+    for (let i = 0; i < 3; i++) await press('Leader HP, subtract 1');
+    expect(shown('Leader 17 HP')).toBeOnTheScreen();
+
+    await useCountersStore.getState().flush();
+    const saved = await loadCounters(mockDb.current!);
+    expect(saved.leader).toBe(17);
+    expect(saved.suits.hearts).toEqual({ attack: 1, defense: 1 });
+
+    // Cancelled reset keeps the values.
+    mockConfirm.mockImplementationOnce(async () => false);
+    await fireEvent.press(screen.getByText('Reset counters'));
+    expect(shown('Leader 17 HP')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Reset counters'));
+    expect(await screen.findByLabelText('Leader 20 HP')).toBeOnTheScreen();
+    expect(shown('Hearts 0 Attack, 1 Defense')).toBeOnTheScreen();
+    expect(shown('Clubs 0 Attack, 1 Defense')).toBeOnTheScreen();
+    expect(shown('Diamonds 0 Attack, 1 Defense')).toBeOnTheScreen();
+  });
+
+  it('shows saved values after a restart, and a defeated Leader at 0', async () => {
+    let used = resetCounters();
+    used = { ...used, leader: 1, suits: { ...used.suits, spades: { attack: 2, defense: 1 } } };
+    await saveCounters(mockDb.current!, used);
+    await launch('/duel/counters');
+    expect(await screen.findByLabelText('Leader 1 HP')).toBeOnTheScreen();
+    expect(shown('Spades 2 Attack, 1 Defense')).toBeOnTheScreen();
+    expect(screen.queryByText('Leader defeated')).toBeNull();
+
+    await press('Leader HP, subtract 1');
+    await press('Leader HP, subtract 1');
+    expect(shown('Leader 0 HP')).toBeOnTheScreen();
+    expect(screen.getByText('Leader defeated')).toBeOnTheScreen();
+  });
+
+  it('opens from an active duel and goes back to it, leaving the duel active', async () => {
+    const db = mockDb.current!;
+    const pressSet = await getInstalledSet(db, 'press.core');
+    const stored = await deck('Press deck', 'press.core');
+    await joinDuel(
+      db,
+      { seed: await loadSeed(), displayName: 'Ada' },
+      'Press deck',
+      snapshotDeck((await getDeck(db, stored.id))!.slots, () => pressSet),
+      envelopeToText(buildOffer(bob, await bobDeck())),
+    );
+    await launch();
+    expect(await screen.findByText('vs Bob')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Counters'));
+    expect(await screen.findByLabelText('Leader 20 HP')).toBeOnTheScreen();
+    for (let i = 0; i < 20; i++) await press('Leader HP, subtract 1');
+    expect(screen.getByText('Leader defeated')).toBeOnTheScreen();
+
+    await act(() => router.back());
+    expect(await screen.findByText('vs Bob')).toBeOnTheScreen();
+    expect(useDuelStore.getState().duel?.state).toBe('active');
+    expect(await listRows(db)).toEqual([]);
+  });
+
+  it('is not offered while hosting', async () => {
+    await deck('Press deck', 'press.core');
+    await launch();
+    await fireEvent.press(await screen.findByText('Host a duel'));
+    await fireEvent.press(await screen.findByText('Press deck'));
+    expect(await screen.findByText('Have your opponent scan this')).toBeOnTheScreen();
+    expect(screen.queryByText('Counters')).toBeNull();
+  });
+});

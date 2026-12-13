@@ -160,4 +160,24 @@ export const MIGRATIONS: readonly Migration[] = [
       }
     },
   },
+  {
+    version: 6,
+    async up(db) {
+      // Single-row table for the manual play counters. No row means fresh counters.
+      await db.execAsync(`
+        CREATE TABLE counters (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          leader INTEGER NOT NULL CHECK (leader BETWEEN 0 AND 20),
+          spades_attack INTEGER NOT NULL CHECK (spades_attack >= 0),
+          spades_defense INTEGER NOT NULL CHECK (spades_defense >= 0),
+          hearts_attack INTEGER NOT NULL CHECK (hearts_attack >= 0),
+          hearts_defense INTEGER NOT NULL CHECK (hearts_defense >= 0),
+          diamonds_attack INTEGER NOT NULL CHECK (diamonds_attack >= 0),
+          diamonds_defense INTEGER NOT NULL CHECK (diamonds_defense >= 0),
+          clubs_attack INTEGER NOT NULL CHECK (clubs_attack >= 0),
+          clubs_defense INTEGER NOT NULL CHECK (clubs_defense >= 0)
+        );
+      `);
+    },
+  },
 ];

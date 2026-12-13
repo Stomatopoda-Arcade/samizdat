@@ -25,6 +25,13 @@ describe('rules build', () => {
     expect(BUNDLED.sections.at(-1).slug).toBe(QUICK_REFERENCE_SLUG);
   });
 
+  it('lists dice for HP and Character stats, with the app counters as an alternative', () => {
+    const supplies = SOURCE.split(/^## /m).find((part) => part.startsWith('Required Supplies'))!;
+    expect(supplies).toMatch(/twenty-sided dice \(D20\), 1 per player/);
+    expect(supplies).toMatch(/8 six-sided dice \(D6\) per player, 2 for each of your Characters/);
+    expect(supplies).toMatch(/Instead of dice, you can use the \*\*Counters\*\*/);
+  });
+
   it('reads the version and title', () => {
     const rules = buildRules(doc('# Title\n\n## One\n\nText.\n\n## Quick Reference\n\nShort.'));
     expect(rules.version).toBe('2.1.0');

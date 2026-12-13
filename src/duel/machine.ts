@@ -1,6 +1,8 @@
 import { publicKeyFromSeed } from '@/crypto/sign';
 import type { Db } from '@/db/types';
 import type { Outcome } from '@/ledger/entry';
+import { FRESH_COUNTERS } from '@/counters/model';
+import { saveCounters } from '@/counters/repository';
 import { appendEntry, type StoredEntry } from '@/ledger/repository';
 
 import type { DeckSnapshot } from './deck';
@@ -228,6 +230,8 @@ export async function joinDuel(
     startedAt: now,
   };
   await insertDuel(db, duel);
+  // A new duel starts with fresh play counters.
+  await saveCounters(db, FRESH_COUNTERS);
   return duel;
 }
 
@@ -240,6 +244,8 @@ export async function completeHandshake(
   const duel = await expectState(db, ['hosting']);
   const accept = parseAccept(acceptText, duel.offer, myPublicKey);
   await setState(db, 'active', { accept: accept.envelope.bytes, theirDeck: accept.party.deck });
+  // A new duel starts with fresh play counters.
+  await saveCounters(db, FRESH_COUNTERS);
   return (await loadDuel(db)) as StartedDuel;
 }
 

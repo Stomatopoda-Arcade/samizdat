@@ -49,6 +49,49 @@ describe('migrate', () => {
     ).rejects.toThrow();
   });
 
+  describe('counters table', () => {
+    const insert = (id: number, leader: number, spadesAttack = 0) =>
+      db.runAsync(
+        `INSERT INTO counters (id, leader, spades_attack, spades_defense, hearts_attack,
+           hearts_defense, diamonds_attack, diamonds_defense, clubs_attack, clubs_defense)
+         VALUES (?, ?, ?, 0, 0, 0, 0, 0, 0, 0)`,
+        id,
+        leader,
+        spadesAttack,
+      );
+
+    it('exists after migrating and starts empty', async () => {
+      await migrate(db, MIGRATIONS);
+      const columns = await db.getAllAsync<{ name: string }>("PRAGMA table_info('counters')");
+      expect(columns.map((c) => c.name)).toEqual([
+        'id',
+        'leader',
+        'spades_attack',
+        'spades_defense',
+        'hearts_attack',
+        'hearts_defense',
+        'diamonds_attack',
+        'diamonds_defense',
+        'clubs_attack',
+        'clubs_defense',
+      ]);
+      expect(await db.getFirstAsync('SELECT * FROM counters')).toBeNull();
+    });
+
+    it('allows only a single row', async () => {
+      await migrate(db, MIGRATIONS);
+      await insert(1, 20);
+      await expect(insert(2, 20)).rejects.toThrow();
+    });
+
+    it('rejects out-of-range values', async () => {
+      await migrate(db, MIGRATIONS);
+      await expect(insert(1, 21)).rejects.toThrow();
+      await expect(insert(1, -1)).rejects.toThrow();
+      await expect(insert(1, 20, -1)).rejects.toThrow();
+    });
+  });
+
   it('is a no-op when re-run', async () => {
     await migrate(db, MIGRATIONS);
     await db.runAsync(
@@ -221,7 +264,7 @@ describe('migrate', () => {
     await insert('tied', { spades_ref: 'demo.core/b', leader_ref: 'demo.extra/a' });
     await insert('empty', {});
 
-    await expect(migrate(db, MIGRATIONS)).resolves.toBe(5);
+    await expect(migrate(db, MIGRATIONS.slice(0, 5))).resolves.toBe(5);
 
     const setOf = async (id: string) =>
       (

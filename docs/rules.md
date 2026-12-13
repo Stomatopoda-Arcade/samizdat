@@ -1,5 +1,5 @@
 ---
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Samizdat Rules
@@ -7,8 +7,11 @@ version: 1.2.0
 ## Required Supplies
 
 - 2 standard 54-card decks: 52 standard cards plus at least 1 Joker per player.
-- 2 twenty-sided dice (D20), for tracking Leader HP.
+- 2 twenty-sided dice (D20), 1 per player, for tracking Leader HP.
+- 8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense.
 - The Samizdat app installed on both players' phones.
+
+Instead of dice, you can use the **Counters** in the app's Duel tab, with or without a duel in progress. They have a Leader HP counter that starts at 20, and an Attack/Defense counter for each suit that starts at 0/1. Each player uses the counters on their own phone.
 
 ## Decks
 
@@ -28,7 +31,7 @@ The **Leader** contributes only its **leader ability**. Its Tier 1, Tier 2 and T
 
 1. **Loadout selection:** In the app, each player chooses the deck they will play.
 2. **QR scan:** Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen.
-3. **Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside.
+3. **Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts.
 4. **Shuffle and cut:** Each player shuffles their remaining 52-card deck, then offers it to their opponent to cut.
 5. **Opening hand:** Decide who goes first. Both players draw 6 cards.
    - **Player 1 (first turn):** May attack on turn 1, subject to summoning sickness.
@@ -50,6 +53,7 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 
 - Each Character has a **base Attack** and **base Defense**, set on its card. A card that gives no stats has **0 Attack and 1 Defense**.
 - A Character's **total Attack** and **total Defense** are its base stats plus the Energy in its column.
+- **Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. Or use that suit's Attack/Defense counter in the app's Counters.
 - A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.
 
 ### Bottom Row: Energy (2–10 and Aces)
@@ -62,7 +66,7 @@ There is no discard pile and no decking out. Every non-Character card played sta
 
 ### Leader Zone (Joker)
 
-Holds your D20, which tracks your Leader's HP, and applies your Leader's **leader ability** throughout the duel.
+Holds your D20, which tracks your Leader's HP (or track it on the Leader counter in the app's Counters), and applies your Leader's **leader ability** throughout the duel.
 
 - Your Leader starts at 20 HP and **can't go above 20 HP**. Any HP it would regain beyond 20 is lost.
 - Your Leader is **not one of your Characters**. When a card or rule refers to or counts "your Characters", it doesn't include your Leader.
@@ -72,7 +76,7 @@ Holds your D20, which tracks your Leader's HP, and applies your Leader's **leade
 - **Exhaust:** turn a Character sideways (tap it). An exhausted Character can't attack or block.
 - **Ready:** turn an exhausted Character upright again (untap it).
 - **In play:** on your board.
-- **HP:** your Leader's hit points, tracked on its D20.
+- **HP:** your Leader's hit points, tracked on its D20 or the app's Leader counter.
 - **Energy card:** any card in an Energy row: number cards and spent Aces.
 
 ## Turn Sequence

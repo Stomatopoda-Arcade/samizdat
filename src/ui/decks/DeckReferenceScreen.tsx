@@ -1,29 +1,15 @@
-import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback } from 'react';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { getDeck } from '@/decks/repository';
 import { evaluateStoredDeck } from '@/decks/resolve';
 import { parseCardRef } from '@/sets/schema';
 
 import { Body, ErrorText, Screen } from '../kit';
+import { useKeepAwakeWhileFocused } from '../useKeepAwake';
 import { DeckReference } from './DeckReference';
 import { useDeckData } from './useDeckData';
 
 const KEEP_AWAKE_TAG = 'deck-reference';
-
-/** Keeps the screen on while the calling screen is focused, for reading at the table. */
-export function useKeepAwakeWhileFocused(tag: string) {
-  useFocusEffect(
-    useCallback(() => {
-      // Not every device can keep the screen on; the reference still works without it.
-      activateKeepAwakeAsync(tag).catch(() => {});
-      return () => {
-        deactivateKeepAwake(tag).catch(() => {});
-      };
-    }, [tag]),
-  );
-}
 
 export function DeckReferenceScreen() {
   const router = useRouter();

@@ -1,3 +1,4 @@
+import { useCountersStore } from '@/counters/store';
 import { getDb, type Db } from '@/db';
 import { getDeck } from '@/decks/repository';
 import { evaluateStoredDeck } from '@/decks/resolve';
@@ -88,6 +89,8 @@ export async function joinWithOffer(deckId: string, offerText: string): Promise<
   const { name, snapshot } = await snapshotStoredDeck(db, deckId);
   await joinDuel(db, await signer(db), name, snapshot, offerText);
   await refresh(db);
+  // Joining reset the counters.
+  await useCountersStore.getState().load();
 }
 
 /** The host's scan of the joiner's accept. */
@@ -95,6 +98,8 @@ export async function scanAccept(acceptText: string): Promise<void> {
   const db = await getDb();
   await completeHandshake(db, me().publicKey, acceptText);
   await refresh(db);
+  // Completing the handshake reset the counters.
+  await useCountersStore.getState().load();
 }
 
 export async function declareMyWin(): Promise<void> {

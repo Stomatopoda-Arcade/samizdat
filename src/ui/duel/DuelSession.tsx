@@ -18,12 +18,12 @@ import type { Outcome } from '@/ledger/entry';
 import { parseCardRef } from '@/sets/schema';
 
 import { confirm } from '../confirm';
-import { useKeepAwakeWhileFocused } from '../decks/DeckReferenceScreen';
 import { DeckReference } from '../decks/DeckReference';
 import { useDeckData } from '../decks/useDeckData';
 import { Body, Button, Card, ErrorText, FingerprintText, Screen, Title, useColors } from '../kit';
 import { SectionHeading } from '../library/parts';
 import { Spacing } from '../theme';
+import { useKeepAwakeWhileFocused } from '../useKeepAwake';
 import { QrCode } from './QrCode';
 import { useAction } from './useAction';
 
@@ -99,6 +99,12 @@ export function DuelSession({ duel }: { duel: StartedDuel }) {
         </Text>
         <Body muted>Compare the duel id on both phones: it should be the same.</Body>
       </Card>
+
+      <Button
+        title="Counters"
+        variant={duel.state === 'active' ? 'primary' : 'secondary'}
+        onPress={() => router.push('/duel/counters')}
+      />
 
       {duel.state === 'awaiting-countersign' && duel.result ? (
         <Card>

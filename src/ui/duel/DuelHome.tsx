@@ -65,6 +65,10 @@ function IdleDuel() {
           router.push({ pathname: '/duel/pick', params: { mode: 'join' } });
         }}
       />
+      <Body muted>
+        Track your Leader&apos;s HP and each suit&apos;s Attack/Defense, with or without a duel.
+      </Body>
+      <Button title="Counters" variant="secondary" onPress={() => router.push('/duel/counters')} />
     </Screen>
   );
 }
