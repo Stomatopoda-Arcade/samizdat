@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -71,7 +71,7 @@
       },
       "leader": {
         "name": "Network of Runners",
-        "text": "Your newly summoned Characters with 0 Defense can attack the turn they are summoned."
+        "text": "Once per turn, one of your Characters can attack the turn it is summoned."
       }
     },
     {
@@ -85,7 +85,7 @@
       "abilities": {
         "tier1": {
           "name": "Pass It On",
-          "text": "At the start of your turn, your Leader regains 1 Health."
+          "text": "At the start of your turn, your Leader regains 1 HP."
         },
         "tier2": {
           "name": "Shared Shelter",
@@ -114,7 +114,7 @@
         },
         "tier2": {
           "name": "Memorised",
-          "text": "When the Kitchen Poet is defeated, your Leader regains 2 Health."
+          "text": "When the Kitchen Poet is defeated, your Leader regains 2 HP."
         },
         "tier3": {
           "name": "Banned Anthology",
@@ -123,7 +123,7 @@
       },
       "leader": {
         "name": "Voice of the Movement",
-        "text": "Your Characters get +1 Attack while your Leader has 10 or less Health."
+        "text": "Your Characters get +1 Attack while your Leader has 10 or less HP."
       }
     },
     {
@@ -137,7 +137,7 @@
       "abilities": {
         "tier1": {
           "name": "False Bottom",
-          "text": "The Paper Smuggler gets +1 Defense for each Diamonds Energy card under it."
+          "text": "The Paper Smuggler gets +1 Defense for each Diamonds Energy card in its column."
         },
         "tier2": {
           "name": "Steady Supply",
@@ -164,7 +164,7 @@
       "abilities": {
         "tier1": {
           "name": "Homemade Ink",
-          "text": "The Ink Chemist gets +1 Attack while you control a Spades Character."
+          "text": "The Ink Chemist gets +1 Attack while you have a Spades Character in play."
         },
         "tier2": {
           "name": "Fumes",
@@ -172,7 +172,7 @@
         },
         "tier3": {
           "name": "Indelible",
-          "text": "When the Ink Chemist would be defeated, exhaust it instead. This happens once per duel."
+          "text": "When the Ink Chemist would be defeated by damage, exhaust it and remove all damage from it instead. This happens once per duel."
         }
       },
       "leader": {
@@ -222,7 +222,7 @@
         },
         "tier2": {
           "name": "Crowd Cover",
-          "text": "The Street Crier can't be blocked while you control three or more Characters."
+          "text": "The Street Crier can't be blocked while you have three or more Characters in play."
         },
         "tier3": {
           "name": "Everyone Knows",
@@ -252,10 +252,10 @@
       "id": "hidden-shelter",
       "name": "Hidden Shelter",
       "suit": "hearts",
-      "timing": "When an opposing Character attacks.",
+      "timing": "Your Main Phase.",
       "effect": {
         "name": "Behind the Bookcase",
-        "text": "Prevent all damage that attacking Character would deal this combat."
+        "text": "Choose an opposing Character. Until your next turn, prevent all damage it would deal."
       },
       "tags": ["readers"],
       "flavor": "Mind the third step; it creaks."
@@ -275,9 +275,9 @@
       "id": "barricade",
       "name": "Barricade",
       "suit": "clubs",
-      "timing": "When blockers are declared.",
+      "timing": "Your Main Phase.",
       "effect": {
-        "text": "Each of your blocking Characters gets +2 Defense until end of combat."
+        "text": "Until your next turn, your Characters get +2 Defense while blocking."
       },
       "tags": ["workers"],
       "flavor": "Cobblestones make poor reading but fine walls."

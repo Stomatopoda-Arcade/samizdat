@@ -1,5 +1,5 @@
 ---
-version: 1.0.0
+version: 1.2.0
 ---
 
 # Samizdat Rules
@@ -7,7 +7,7 @@ version: 1.0.0
 ## Required Supplies
 
 - 2 standard 54-card decks: 52 standard cards plus at least 1 Joker per player.
-- 2 twenty-sided dice (D20), for tracking Leader health.
+- 2 twenty-sided dice (D20), for tracking Leader HP.
 - The Samizdat app installed on both players' phones.
 
 ## Decks
@@ -50,41 +50,67 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 
 - Each Character has a **base Attack** and **base Defense**, set on its card. A card that gives no stats has **0 Attack and 1 Defense**.
 - A Character's **total Attack** and **total Defense** are its base stats plus the Energy in its column.
-- A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy.
+- A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.
 
 ### Bottom Row: Energy (2–10 and Aces)
 
 - **Even number cards (2, 4, 6, 8, 10):** +1 Attack to that suit's Character.
 - **Odd number cards (3, 5, 7, 9):** +1 Defense to that suit's Character.
-- **Aces (A):** Played from hand as a single-use event, with the effect and timing shown on that suit's Ace in your deck. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel.
+- **Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.
 
 There is no discard pile and no decking out. Every non-Character card played stays in its column's Energy row. If your draw deck runs out, keep playing with your board and hand.
 
 ### Leader Zone (Joker)
 
-Holds your 20-HP die, and applies your Leader's **leader ability** throughout the duel.
+Holds your D20, which tracks your Leader's HP, and applies your Leader's **leader ability** throughout the duel.
+
+- Your Leader starts at 20 HP and **can't go above 20 HP**. Any HP it would regain beyond 20 is lost.
+- Your Leader is **not one of your Characters**. When a card or rule refers to or counts "your Characters", it doesn't include your Leader.
+
+## Key Terms
+
+- **Exhaust:** turn a Character sideways (tap it). An exhausted Character can't attack or block.
+- **Ready:** turn an exhausted Character upright again (untap it).
+- **In play:** on your board.
+- **HP:** your Leader's hit points, tracked on its D20.
+- **Energy card:** any card in an Energy row: number cards and spent Aces.
 
 ## Turn Sequence
 
-On your turn, perform these steps in order:
+Each turn you get two plays, and each is **once per turn across both Main phases**, not once per Main phase:
 
-1. **Ready phase:** Un-exhaust (untap) all of your exhausted Characters.
+- **Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.
+- **Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
+
+For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase.
+
+On your turn, first resolve any effects that happen "at the start of your turn". Then perform these steps in order:
+
+1. **Ready phase:** Ready all of your exhausted Characters.
 2. **Draw phase:** Draw 1 card from your deck, if it still has cards.
-3. **Main phase:** You may do each of the following once per turn, in any order:
-   - **Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.
-   - **Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
+3. **Main 1:** Make either or both of your plays, in any order.
 4. **Combat phase:** Declare attacks with any of your un-exhausted Characters that don't have summoning sickness.
+5. **Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.
+
+An Ace whose timing is "Your Main Phase." can be played in either Main phase. Aces are never played during your opponent's turn.
 
 ## Combat Rules
 
-Combat uses attacker and blocker resolution:
+**Combat** means your Combat phase. It uses attacker and blocker resolution:
 
-1. **Declare attackers:** Exhaust (tap) the Characters you are attacking with. Every attack is aimed at the opposing Leader.
-2. **Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers, one-on-one or several blockers on one attacker. Blocking doesn't exhaust a Character.
-3. **Resolve damage:**
-   - **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's D20.
-   - **Blocked attackers** and their blockers deal damage equal to their total Attack to each other at the same time.
-4. **Defeat:** A Character is defeated when it takes damage greater than or equal to its total Defense in a single combat. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.
+1. **Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.
+2. **Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.
+3. **Resolve damage:** All combat damage is dealt at the same time.
+   - **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.
+   - **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.
+   - **Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.
+4. **Defeat:** Damage stays on a Character until end of turn. A Character is defeated as soon as it has taken damage greater than or equal to its total Defense this turn. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.
+
+**How long effects last:**
+
+- **Until end of combat:** until the current Combat phase ends.
+- **Until end of turn:** until the current turn ends.
+- **Until your next turn:** through your opponent's next turn, ending at the start of your next turn.
 
 ## Winning & Post-Duel Ledger Sync
 
@@ -94,14 +120,18 @@ Combat uses attacker and blocker resolution:
 
 ## Quick Reference
 
-**Your turn, in order:**
+**Your turn, in order** (start-of-turn effects first)**:**
 
-1. **Ready:** Un-exhaust your Characters.
+1. **Ready:** Ready your Characters.
 2. **Draw:** Draw 1 card.
-3. **Main:** Once each per turn, in any order:
-   - **1 Energy play:** a number card, *or* an Ace.
-   - **1 Character play:** summon a Character or upgrade one (up to 3 face cards).
+3. **Main 1:** Make either or both plays.
 4. **Combat:** Attack with un-exhausted Characters without summoning sickness.
+5. **Main 2:** Make any play you didn't make in Main 1.
+
+**Plays, once each per turn across both Main phases:**
+
+- **1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.
+- **1 Character play:** summon a Character or upgrade one (up to 3 face cards).
 
 **Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.
 
@@ -110,7 +140,10 @@ Combat uses attacker and blocker resolution:
 **Combat:**
 
 - Unblocked: total Attack goes to the opposing Leader.
-- Blocked: attacker and blockers trade total Attack at the same time.
-- Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.
+- Blocked: attacker and blockers trade total Attack at the same time. A blocked attacker never hits the Leader.
+- Several blockers, or one blocker on several attackers: its player divides the damage.
+- Damage lasts until end of turn. Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.
+
+**Leader:** Starts at 20 HP, never above 20. Not one of your Characters.
 
 **Win:** Reduce the opposing Leader to 0 HP.

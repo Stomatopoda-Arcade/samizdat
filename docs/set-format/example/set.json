@@ -148,10 +148,10 @@
       "id": "shoulder-to-shoulder",
       "name": "Shoulder to Shoulder",
       "suit": "clubs",
-      "timing": "When blockers are declared.",
+      "timing": "Your Main Phase.",
       "effect": {
         "name": "Brace",
-        "text": "Your blocking Characters get +1 Defense until end of combat."
+        "text": "Until your next turn, your Characters get +1 Defense while blocking."
       }
     }
   ]

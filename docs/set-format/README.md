@@ -84,7 +84,7 @@ most 600.
 | `name` | yes | At most 48 characters. |
 | `suit` | yes | As for Characters. |
 | `effect` | yes | `{ "text": "..." }` with an optional `"name"`; text at most 600 characters. |
-| `timing` | no | When the Ace can be played, at most 600 characters. |
+| `timing` | no | When the Ace can be played, at most 600 characters. Under the current rules Aces are played only in your own Main phase, so write "Your Main Phase.". |
 | `tags`, `flavor`, `image` | no | As for Characters. |
 
 ### Text
@@ -334,10 +334,10 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "id": "shoulder-to-shoulder",
       "name": "Shoulder to Shoulder",
       "suit": "clubs",
-      "timing": "When blockers are declared.",
+      "timing": "Your Main Phase.",
       "effect": {
         "name": "Brace",
-        "text": "Your blocking Characters get +1 Defense until end of combat."
+        "text": "Until your next turn, your Characters get +1 Defense while blocking."
       }
     }
   ]

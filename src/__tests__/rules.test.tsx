@@ -69,9 +69,10 @@ describe('Rules tab', () => {
   it('shows the quick reference on one screen', async () => {
     await launch();
     await fireEvent.press(screen.getByText('Quick reference'));
-    for (const phase of [/^Ready:/, /^Draw:/, /^Main:/, /^Combat:/]) {
+    for (const phase of [/^Ready:/, /^Draw:/, /^Main 1:/, /^Combat:/, /^Main 2:/]) {
       expect((await screen.findAllByText(phase)).length).toBeGreaterThan(0);
     }
+    expect(screen.getByText(/once each per turn across both Main phases/)).toBeOnTheScreen();
     expect(screen.getByText(/1 Energy play:/)).toBeOnTheScreen();
     expect(screen.getByText(/1 Character play:/)).toBeOnTheScreen();
   });

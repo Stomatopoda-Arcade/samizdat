@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "title": "Samizdat Rules",
   "sections": [
     {
@@ -32,15 +32,15 @@
             },
             {
               "type": "list_item",
-              "text": "2 twenty-sided dice (D20), for tracking Leader health.",
+              "text": "2 twenty-sided dice (D20), for tracking Leader HP.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "2 twenty-sided dice (D20), for tracking Leader health.",
+                  "text": "2 twenty-sided dice (D20), for tracking Leader HP.",
                   "tokens": [
                     {
                       "type": "text",
-                      "text": "2 twenty-sided dice (D20), for tracking Leader health."
+                      "text": "2 twenty-sided dice (D20), for tracking Leader HP."
                     }
                   ]
                 }
@@ -804,11 +804,11 @@
             },
             {
               "type": "list_item",
-              "text": "A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy.",
+              "text": "A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy.",
+                  "text": "A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.",
                   "tokens": [
                     {
                       "type": "text",
@@ -826,7 +826,7 @@
                     },
                     {
                       "type": "text",
-                      "text": ", for example when it is summoned with 0 Defense and no Energy."
+                      "text": ", for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat."
                     }
                   ]
                 }
@@ -910,11 +910,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Aces (A):** Played from hand as a single-use event, with the effect and timing shown on that suit's Ace in your deck. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel.",
+              "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Aces (A):** Played from hand as a single-use event, with the effect and timing shown on that suit's Ace in your deck. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel.",
+                  "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -928,7 +928,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " Played from hand as a single-use event, with the effect and timing shown on that suit's Ace in your deck. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives "
+                      "text": " Played from hand as a single-use event, "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "only during your own Main phases",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "only during your own Main phases"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": ", with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy play and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives "
                     },
                     {
                       "type": "strong",
@@ -942,7 +956,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " for the rest of the duel."
+                      "text": " for the rest of the duel. A spent Ace counts as an Energy card of its suit."
                     }
                   ]
                 }
@@ -982,11 +996,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Holds your 20-HP die, and applies your Leader's **leader ability** throughout the duel.",
+          "text": "Holds your D20, which tracks your Leader's HP, and applies your Leader's **leader ability** throughout the duel.",
           "tokens": [
             {
               "type": "text",
-              "text": "Holds your 20-HP die, and applies your Leader's "
+              "text": "Holds your D20, which tracks your Leader's HP, and applies your Leader's "
             },
             {
               "type": "strong",
@@ -1006,6 +1020,225 @@
         },
         {
           "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "Your Leader starts at 20 HP and **can't go above 20 HP**. Any HP it would regain beyond 20 is lost.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Your Leader starts at 20 HP and **can't go above 20 HP**. Any HP it would regain beyond 20 is lost.",
+                  "tokens": [
+                    {
+                      "type": "text",
+                      "text": "Your Leader starts at 20 HP and "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "can't go above 20 HP",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "can't go above 20 HP"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": ". Any HP it would regain beyond 20 is lost."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "Your Leader is **not one of your Characters**. When a card or rule refers to or counts \"your Characters\", it doesn't include your Leader.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Your Leader is **not one of your Characters**. When a card or rule refers to or counts \"your Characters\", it doesn't include your Leader.",
+                  "tokens": [
+                    {
+                      "type": "text",
+                      "text": "Your Leader is "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "not one of your Characters",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "not one of your Characters"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": ". When a card or rule refers to or counts \"your Characters\", it doesn't include your Leader."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        }
+      ]
+    },
+    {
+      "slug": "key-terms",
+      "title": "Key Terms",
+      "tokens": [
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**Exhaust:** turn a Character sideways (tap it). An exhausted Character can't attack or block.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Exhaust:** turn a Character sideways (tap it). An exhausted Character can't attack or block.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Exhaust:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Exhaust:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " turn a Character sideways (tap it). An exhausted Character can't attack or block."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Ready:** turn an exhausted Character upright again (untap it).",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Ready:** turn an exhausted Character upright again (untap it).",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Ready:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Ready:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " turn an exhausted Character upright again (untap it)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**In play:** on your board.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**In play:** on your board.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "In play:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "In play:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " on your board."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**HP:** your Leader's hit points, tracked on its D20.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**HP:** your Leader's hit points, tracked on its D20.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "HP:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "HP:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " your Leader's hit points, tracked on its D20."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Energy card:** any card in an Energy row: number cards and spent Aces.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Energy card:** any card in an Energy row: number cards and spent Aces.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Energy card:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Energy card:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " any card in an Energy row: number cards and spent Aces."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
         }
       ]
     },
@@ -1018,11 +1251,141 @@
         },
         {
           "type": "paragraph",
-          "text": "On your turn, perform these steps in order:",
+          "text": "Each turn you get two plays, and each is **once per turn across both Main phases**, not once per Main phase:",
           "tokens": [
             {
               "type": "text",
-              "text": "On your turn, perform these steps in order:"
+              "text": "Each turn you get two plays, and each is "
+            },
+            {
+              "type": "strong",
+              "text": "once per turn across both Main phases",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "once per turn across both Main phases"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ", not once per Main phase:"
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Play 1 Energy card:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Play 1 Energy card:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Place a number card from your hand in the Energy row of its suit's column. "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "Playing an Ace uses this play:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Playing an Ace uses this play:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " in a turn where you play an Ace, you can't also play a number card as Energy."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Play 1 Character or upgrade:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Play 1 Character or upgrade:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "summoning sickness",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "summoning sickness"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase.",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still make your Character play in either Main phase."
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "On your turn, first resolve any effects that happen \"at the start of your turn\". Then perform these steps in order:",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "On your turn, first resolve any effects that happen \"at the start of your turn\". Then perform these steps in order:"
             }
           ]
         },
@@ -1036,11 +1399,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Ready phase:** Un-exhaust (untap) all of your exhausted Characters.",
+              "text": "**Ready phase:** Ready all of your exhausted Characters.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Ready phase:** Un-exhaust (untap) all of your exhausted Characters.",
+                  "text": "**Ready phase:** Ready all of your exhausted Characters.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1054,7 +1417,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Un-exhaust (untap) all of your exhausted Characters."
+                      "text": " Ready all of your exhausted Characters."
                     }
                   ]
                 }
@@ -1088,112 +1451,25 @@
             },
             {
               "type": "list_item",
-              "text": "**Main phase:** You may do each of the following once per turn, in any order:\n- **Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.\n- **Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
+              "text": "**Main 1:** Make either or both of your plays, in any order.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main phase:** You may do each of the following once per turn, in any order:",
+                  "text": "**Main 1:** Make either or both of your plays, in any order.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "Main phase:",
+                      "text": "Main 1:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Main phase:"
+                          "text": "Main 1:"
                         }
                       ]
                     },
                     {
                       "type": "text",
-                      "text": " You may do each of the following once per turn, in any order:"
-                    }
-                  ]
-                },
-                {
-                  "type": "list",
-                  "ordered": false,
-                  "start": "",
-                  "items": [
-                    {
-                      "type": "list_item",
-                      "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
-                      "tokens": [
-                        {
-                          "type": "text",
-                          "text": "**Play 1 Energy card:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this play:** in a turn where you play an Ace, you can't also play a number card as Energy.",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "Play 1 Energy card:",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "Play 1 Energy card:"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " Place a number card from your hand in the Energy row of its suit's column. "
-                            },
-                            {
-                              "type": "strong",
-                              "text": "Playing an Ace uses this play:",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "Playing an Ace uses this play:"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " in a turn where you play an Ace, you can't also play a number card as Energy."
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "list_item",
-                      "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
-                      "tokens": [
-                        {
-                          "type": "text",
-                          "text": "**Play 1 Character or upgrade:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "Play 1 Character or upgrade:",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "Play 1 Character or upgrade:"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has "
-                            },
-                            {
-                              "type": "strong",
-                              "text": "summoning sickness",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "summoning sickness"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again."
-                            }
-                          ]
-                        }
-                      ]
+                      "text": " Make either or both of your plays, in any order."
                     }
                   ]
                 }
@@ -1224,6 +1500,45 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Main 2:** Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Main 2:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Main 2:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Make whichever of your plays you didn't make in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Aces are never played during your opponent's turn.",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Aces are never played during your opponent's turn."
             }
           ]
         },
@@ -1241,11 +1556,21 @@
         },
         {
           "type": "paragraph",
-          "text": "Combat uses attacker and blocker resolution:",
+          "text": "**Combat** means your Combat phase. It uses attacker and blocker resolution:",
           "tokens": [
             {
+              "type": "strong",
+              "text": "Combat",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Combat"
+                }
+              ]
+            },
+            {
               "type": "text",
-              "text": "Combat uses attacker and blocker resolution:"
+              "text": " means your Combat phase. It uses attacker and blocker resolution:"
             }
           ]
         },
@@ -1259,11 +1584,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Declare attackers:** Exhaust (tap) the Characters you are attacking with. Every attack is aimed at the opposing Leader.",
+              "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Declare attackers:** Exhaust (tap) the Characters you are attacking with. Every attack is aimed at the opposing Leader.",
+                  "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1277,7 +1602,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Exhaust (tap) the Characters you are attacking with. Every attack is aimed at the opposing Leader."
+                      "text": " Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now."
                     }
                   ]
                 }
@@ -1285,11 +1610,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers, one-on-one or several blockers on one attacker. Blocking doesn't exhaust a Character.",
+              "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers, one-on-one or several blockers on one attacker. Blocking doesn't exhaust a Character.",
+                  "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1303,7 +1628,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " The defending player may assign any of their un-exhausted Characters to block attackers, one-on-one or several blockers on one attacker. Blocking doesn't exhaust a Character."
+                      "text": " The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "blocked",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "blocked"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " for the rest of combat, even if all its blockers leave combat."
                     }
                   ]
                 }
@@ -1311,11 +1650,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Resolve damage:**\n- **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's D20.\n- **Blocked attackers** and their blockers deal damage equal to their total Attack to each other at the same time.",
+              "text": "**Resolve damage:** All combat damage is dealt at the same time.\n- **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.\n- **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.\n- **Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Resolve damage:**",
+                  "text": "**Resolve damage:** All combat damage is dealt at the same time.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1326,6 +1665,10 @@
                           "text": "Resolve damage:"
                         }
                       ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " All combat damage is dealt at the same time."
                     }
                   ]
                 },
@@ -1336,11 +1679,11 @@
                   "items": [
                     {
                       "type": "list_item",
-                      "text": "**Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's D20.",
+                      "text": "**Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "**Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's D20.",
+                          "text": "**Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.",
                           "tokens": [
                             {
                               "type": "strong",
@@ -1354,7 +1697,7 @@
                             },
                             {
                               "type": "text",
-                              "text": " deal damage equal to their total Attack to the opposing Leader's D20."
+                              "text": " deal damage equal to their total Attack to the opposing Leader's HP."
                             }
                           ]
                         }
@@ -1362,11 +1705,11 @@
                     },
                     {
                       "type": "list_item",
-                      "text": "**Blocked attackers** and their blockers deal damage equal to their total Attack to each other at the same time.",
+                      "text": "**Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "**Blocked attackers** and their blockers deal damage equal to their total Attack to each other at the same time.",
+                          "text": "**Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.",
                           "tokens": [
                             {
                               "type": "strong",
@@ -1380,7 +1723,33 @@
                             },
                             {
                               "type": "text",
-                              "text": " and their blockers deal damage equal to their total Attack to each other at the same time."
+                              "text": " deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "text": "**Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "**Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.",
+                          "tokens": [
+                            {
+                              "type": "strong",
+                              "text": "Dividing damage:",
+                              "tokens": [
+                                {
+                                  "type": "text",
+                                  "text": "Dividing damage:"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "text": " An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way."
                             }
                           ]
                         }
@@ -1392,11 +1761,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Defeat:** A Character is defeated when it takes damage greater than or equal to its total Defense in a single combat. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.",
+              "text": "**Defeat:** Damage stays on a Character until end of turn. A Character is defeated as soon as it has taken damage greater than or equal to its total Defense this turn. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Defeat:** A Character is defeated when it takes damage greater than or equal to its total Defense in a single combat. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.",
+                  "text": "**Defeat:** Damage stays on a Character until end of turn. A Character is defeated as soon as it has taken damage greater than or equal to its total Defense this turn. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1410,7 +1779,114 @@
                     },
                     {
                       "type": "text",
-                      "text": " A Character is defeated when it takes damage greater than or equal to its total Defense in a single combat. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit."
+                      "text": " Damage stays on a Character until end of turn. A Character is defeated as soon as it has taken damage greater than or equal to its total Defense this turn. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "**How long effects last:**",
+          "tokens": [
+            {
+              "type": "strong",
+              "text": "How long effects last:",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "How long effects last:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**Until end of combat:** until the current Combat phase ends.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Until end of combat:** until the current Combat phase ends.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Until end of combat:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Until end of combat:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " until the current Combat phase ends."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Until end of turn:** until the current turn ends.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Until end of turn:** until the current turn ends.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Until end of turn:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Until end of turn:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " until the current turn ends."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Until your next turn:** through your opponent's next turn, ending at the start of your next turn.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Until your next turn:** through your opponent's next turn, ending at the start of your next turn.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Until your next turn:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Until your next turn:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " through your opponent's next turn, ending at the start of your next turn."
                     }
                   ]
                 }
@@ -1529,15 +2005,29 @@
         },
         {
           "type": "paragraph",
-          "text": "**Your turn, in order:**",
+          "text": "**Your turn, in order** (start-of-turn effects first)**:**",
           "tokens": [
             {
               "type": "strong",
-              "text": "Your turn, in order:",
+              "text": "Your turn, in order",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "Your turn, in order:"
+                  "text": "Your turn, in order"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " (start-of-turn effects first)"
+            },
+            {
+              "type": "strong",
+              "text": ":",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": ":"
                 }
               ]
             }
@@ -1553,11 +2043,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Ready:** Un-exhaust your Characters.",
+              "text": "**Ready:** Ready your Characters.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Ready:** Un-exhaust your Characters.",
+                  "text": "**Ready:** Ready your Characters.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1571,7 +2061,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Un-exhaust your Characters."
+                      "text": " Ready your Characters."
                     }
                   ]
                 }
@@ -1605,98 +2095,25 @@
             },
             {
               "type": "list_item",
-              "text": "**Main:** Once each per turn, in any order:\n- **1 Energy play:** a number card, *or* an Ace.\n- **1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
+              "text": "**Main 1:** Make either or both plays.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Main:** Once each per turn, in any order:",
+                  "text": "**Main 1:** Make either or both plays.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "Main:",
+                      "text": "Main 1:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Main:"
+                          "text": "Main 1:"
                         }
                       ]
                     },
                     {
                       "type": "text",
-                      "text": " Once each per turn, in any order:"
-                    }
-                  ]
-                },
-                {
-                  "type": "list",
-                  "ordered": false,
-                  "start": "",
-                  "items": [
-                    {
-                      "type": "list_item",
-                      "text": "**1 Energy play:** a number card, *or* an Ace.",
-                      "tokens": [
-                        {
-                          "type": "text",
-                          "text": "**1 Energy play:** a number card, *or* an Ace.",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "1 Energy play:",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "1 Energy play:"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " a number card, "
-                            },
-                            {
-                              "type": "em",
-                              "text": "or",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "or"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " an Ace."
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "list_item",
-                      "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
-                      "tokens": [
-                        {
-                          "type": "text",
-                          "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
-                          "tokens": [
-                            {
-                              "type": "strong",
-                              "text": "1 Character play:",
-                              "tokens": [
-                                {
-                                  "type": "text",
-                                  "text": "1 Character play:"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "text": " summon a Character or upgrade one (up to 3 face cards)."
-                            }
-                          ]
-                        }
-                      ]
+                      "text": " Make either or both plays."
                     }
                   ]
                 }
@@ -1723,6 +2140,127 @@
                     {
                       "type": "text",
                       "text": " Attack with un-exhausted Characters without summoning sickness."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Main 2:** Make any play you didn't make in Main 1.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Main 2:** Make any play you didn't make in Main 1.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Main 2:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Main 2:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Make any play you didn't make in Main 1."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Plays, once each per turn across both Main phases:**",
+          "tokens": [
+            {
+              "type": "strong",
+              "text": "Plays, once each per turn across both Main phases:",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Plays, once each per turn across both Main phases:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**1 Energy play:** a number card, *or* an Ace. Aces only in your own Main phases.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "1 Energy play:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "1 Energy play:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a number card, "
+                    },
+                    {
+                      "type": "em",
+                      "text": "or",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "or"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " an Ace. Aces only in your own Main phases."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**1 Character play:** summon a Character or upgrade one (up to 3 face cards).",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "1 Character play:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "1 Character play:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " summon a Character or upgrade one (up to 3 face cards)."
                     }
                   ]
                 }
@@ -1821,15 +2359,15 @@
             },
             {
               "type": "list_item",
-              "text": "Blocked: attacker and blockers trade total Attack at the same time.",
+              "text": "Blocked: attacker and blockers trade total Attack at the same time. A blocked attacker never hits the Leader.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "Blocked: attacker and blockers trade total Attack at the same time.",
+                  "text": "Blocked: attacker and blockers trade total Attack at the same time. A blocked attacker never hits the Leader.",
                   "tokens": [
                     {
                       "type": "text",
-                      "text": "Blocked: attacker and blockers trade total Attack at the same time."
+                      "text": "Blocked: attacker and blockers trade total Attack at the same time. A blocked attacker never hits the Leader."
                     }
                   ]
                 }
@@ -1837,19 +2375,58 @@
             },
             {
               "type": "list_item",
-              "text": "Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.",
+              "text": "Several blockers, or one blocker on several attackers: its player divides the damage.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.",
+                  "text": "Several blockers, or one blocker on several attackers: its player divides the damage.",
                   "tokens": [
                     {
                       "type": "text",
-                      "text": "Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays."
+                      "text": "Several blockers, or one blocker on several attackers: its player divides the damage."
                     }
                   ]
                 }
               ]
+            },
+            {
+              "type": "list_item",
+              "text": "Damage lasts until end of turn. Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Damage lasts until end of turn. Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.",
+                  "tokens": [
+                    {
+                      "type": "text",
+                      "text": "Damage lasts until end of turn. Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Leader:** Starts at 20 HP, never above 20. Not one of your Characters.",
+          "tokens": [
+            {
+              "type": "strong",
+              "text": "Leader:",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Leader:"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " Starts at 20 HP, never above 20. Not one of your Characters."
             }
           ]
         },
