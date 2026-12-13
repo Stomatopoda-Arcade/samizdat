@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { useIdentityStore } from '@/identity/store';
+import { startLibrary } from '@/sets/library';
 import { Body, Button, Screen, Title } from '@/ui/kit';
 
 SplashScreen.preventAutoHideAsync();
@@ -22,6 +23,12 @@ export default function RootLayout() {
   useEffect(() => {
     if (status !== 'loading') SplashScreen.hideAsync();
   }, [status]);
+
+  // Once a Samizdat ID exists (at launch, or right after setup): tidy set storage and
+  // install the demo set on first run.
+  useEffect(() => {
+    if (hasIdentity) startLibrary();
+  }, [hasIdentity]);
 
   if (status === 'loading') return null;
 

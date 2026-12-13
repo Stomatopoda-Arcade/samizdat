@@ -1,0 +1,286 @@
+{
+  "$schema": "../../docs/set-format/set.schema.json",
+  "format": "samizdat-set",
+  "formatVersion": 1,
+  "id": "demo.underground-press",
+  "version": "1.0.0",
+  "name": "Underground Press",
+  "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
+  "authors": ["Samizdat contributors"],
+  "license": "CC-BY-SA-4.0",
+  "universe": {
+    "id": "demo",
+    "name": "The Underground",
+    "description": "The demo universe. Everything here is printed at night, copied by hand and passed on."
+  },
+  "frames": {
+    "spades": "frames/spades.png",
+    "hearts": "frames/hearts.png",
+    "diamonds": "frames/diamonds.png",
+    "clubs": "frames/clubs.png"
+  },
+  "characters": [
+    {
+      "id": "typesetter",
+      "name": "The Typesetter",
+      "suit": "spades",
+      "baseAttack": 1,
+      "baseDefense": 2,
+      "tags": ["printer"],
+      "flavor": "Every letter backwards, every line by candlelight.",
+      "abilities": {
+        "tier1": {
+          "name": "Steady Hands",
+          "text": "The Typesetter gets +1 Defense while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Proof Sheet",
+          "text": "When you play an Energy card in Spades, look at the top card of your deck. You may put it on the bottom."
+        },
+        "tier3": {
+          "name": "Print Run",
+          "text": "Once per turn, when the Typesetter blocks and survives, draw a card."
+        }
+      },
+      "leader": {
+        "name": "Editor in Chief",
+        "text": "Your Spades Characters get +1 Defense."
+      }
+    },
+    {
+      "id": "night-courier",
+      "name": "Night Courier",
+      "suit": "spades",
+      "baseAttack": 2,
+      "baseDefense": 0,
+      "tags": ["courier", "night"],
+      "flavor": "Never the same street twice.",
+      "abilities": {
+        "tier1": {
+          "name": "Back Alleys",
+          "text": "The Night Courier can't be blocked by Characters with 3 or more Attack."
+        },
+        "tier2": {
+          "name": "Dead Drop",
+          "text": "When the Night Courier deals damage to the opposing Leader, draw a card."
+        },
+        "tier3": {
+          "name": "Vanish",
+          "text": "The Night Courier doesn't exhaust when it attacks."
+        }
+      },
+      "leader": {
+        "name": "Network of Runners",
+        "text": "Your newly summoned Characters with 0 Defense can attack the turn they are summoned."
+      }
+    },
+    {
+      "id": "reading-circle",
+      "name": "Reading Circle",
+      "suit": "hearts",
+      "baseAttack": 0,
+      "baseDefense": 3,
+      "tags": ["readers"],
+      "flavor": "One copy, twelve readers, one candle.",
+      "abilities": {
+        "tier1": {
+          "name": "Pass It On",
+          "text": "At the start of your turn, your Leader regains 1 Health."
+        },
+        "tier2": {
+          "name": "Shared Shelter",
+          "text": "The Reading Circle can block an additional attacker each combat."
+        },
+        "tier3": {
+          "name": "Word Spreads",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "Safe House",
+        "text": "Once per turn, prevent the first 1 damage dealt to your Leader."
+      }
+    },
+    {
+      "id": "kitchen-poet",
+      "name": "Kitchen Poet",
+      "suit": "hearts",
+      "tags": ["writer", "night"],
+      "flavor": "Her verses fit on a cigarette paper.",
+      "abilities": {
+        "tier1": {
+          "name": "Small Verses",
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets +1 Attack until end of turn."
+        },
+        "tier2": {
+          "name": "Memorised",
+          "text": "When the Kitchen Poet is defeated, your Leader regains 2 Health."
+        },
+        "tier3": {
+          "name": "Banned Anthology",
+          "text": "Your Hearts Energy cards each give +1 Attack and +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "Voice of the Movement",
+        "text": "Your Characters get +1 Attack while your Leader has 10 or less Health."
+      }
+    },
+    {
+      "id": "paper-smuggler",
+      "name": "Paper Smuggler",
+      "suit": "diamonds",
+      "baseAttack": 1,
+      "baseDefense": 1,
+      "tags": ["courier", "supplies"],
+      "flavor": "Reams hidden under a load of turnips.",
+      "abilities": {
+        "tier1": {
+          "name": "False Bottom",
+          "text": "The Paper Smuggler gets +1 Defense for each Diamonds Energy card under it."
+        },
+        "tier2": {
+          "name": "Steady Supply",
+          "text": "At the start of your turn, if you have no cards in hand, draw a card."
+        },
+        "tier3": {
+          "name": "Border Run",
+          "text": "Once per turn, you may play a second Energy card if it is a Diamond."
+        }
+      },
+      "leader": {
+        "name": "Quartermaster",
+        "text": "Your Diamonds Characters get +1 Attack."
+      }
+    },
+    {
+      "id": "ink-chemist",
+      "name": "Ink Chemist",
+      "suit": "diamonds",
+      "baseAttack": 2,
+      "baseDefense": 1,
+      "tags": ["printer", "supplies"],
+      "flavor": "Soot, linseed oil and patience.",
+      "abilities": {
+        "tier1": {
+          "name": "Homemade Ink",
+          "text": "The Ink Chemist gets +1 Attack while you control a Spades Character."
+        },
+        "tier2": {
+          "name": "Fumes",
+          "text": "When the Ink Chemist blocks, the attacker gets -1 Attack until end of combat."
+        },
+        "tier3": {
+          "name": "Indelible",
+          "text": "When the Ink Chemist would be defeated, exhaust it instead. This happens once per duel."
+        }
+      },
+      "leader": {
+        "name": "The Workshop",
+        "text": "Upgrading a Character also readies it."
+      }
+    },
+    {
+      "id": "dock-foreman",
+      "name": "Dock Foreman",
+      "suit": "clubs",
+      "baseAttack": 3,
+      "baseDefense": 2,
+      "tags": ["workers"],
+      "flavor": "Crates go where he says they go.",
+      "abilities": {
+        "tier1": {
+          "name": "Heavy Lifting",
+          "text": "The Dock Foreman deals +1 damage to Characters that block it."
+        },
+        "tier2": {
+          "name": "Strike Call",
+          "text": "When the Dock Foreman attacks, your other attacking Characters get +1 Attack until end of combat."
+        },
+        "tier3": {
+          "name": "Hold the Line",
+          "text": "The Dock Foreman gets +2 Defense while blocking."
+        }
+      },
+      "leader": {
+        "name": "Union Hall",
+        "text": "Your Clubs Characters get +1 Defense."
+      }
+    },
+    {
+      "id": "street-crier",
+      "name": "Street Crier",
+      "suit": "clubs",
+      "baseAttack": 2,
+      "baseDefense": 1,
+      "tags": ["workers", "night"],
+      "flavor": "Shouts the weather; means the news.",
+      "abilities": {
+        "tier1": {
+          "name": "Rally",
+          "text": "When the Street Crier is summoned, ready another of your Characters."
+        },
+        "tier2": {
+          "name": "Crowd Cover",
+          "text": "The Street Crier can't be blocked while you control three or more Characters."
+        },
+        "tier3": {
+          "name": "Everyone Knows",
+          "text": "When the Street Crier deals damage to the opposing Leader, it deals 1 extra damage."
+        }
+      },
+      "leader": {
+        "name": "Word on the Street",
+        "text": "At the start of your turn, if you have fewer Characters than your opponent, draw a card."
+      }
+    }
+  ],
+  "aces": [
+    {
+      "id": "midnight-edition",
+      "name": "Midnight Edition",
+      "suit": "spades",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "name": "Hot off the Press",
+        "text": "Draw two cards."
+      },
+      "tags": ["printer", "night"],
+      "flavor": "Still wet at dawn."
+    },
+    {
+      "id": "hidden-shelter",
+      "name": "Hidden Shelter",
+      "suit": "hearts",
+      "timing": "When an opposing Character attacks.",
+      "effect": {
+        "name": "Behind the Bookcase",
+        "text": "Prevent all damage that attacking Character would deal this combat."
+      },
+      "tags": ["readers"],
+      "flavor": "Mind the third step; it creaks."
+    },
+    {
+      "id": "paper-stockpile",
+      "name": "Paper Stockpile",
+      "suit": "diamonds",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "name": "Ream by Ream",
+        "text": "Play up to two additional Energy cards this turn."
+      },
+      "tags": ["supplies"]
+    },
+    {
+      "id": "barricade",
+      "name": "Barricade",
+      "suit": "clubs",
+      "timing": "When blockers are declared.",
+      "effect": {
+        "text": "Each of your blocking Characters gets +2 Defense until end of combat."
+      },
+      "tags": ["workers"],
+      "flavor": "Cobblestones make poor reading but fine walls."
+    }
+  ]
+}

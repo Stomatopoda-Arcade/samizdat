@@ -1,0 +1,344 @@
+# Samizdat set format, version 1
+
+A **set** is a group of Character and Ace cards that players install in the Samizdat app. Sets
+belong to a **universe**; players can mix sets from any universe in a deck. This page is for set
+creators: it describes the file format, the rules a set must meet and how to pack and share it.
+
+The machine-readable definition is [`set.schema.json`](set.schema.json) (JSON Schema, draft
+2020-12), generated from the same schema the app uses. A complete example lives in
+[`example/`](example/).
+
+## Archive layout
+
+A set is a `.zip` file:
+
+```
+my-set.zip
+├── set.json            required, at the root of the archive
+├── frames/spades.png   optional: any paths you like, as long as set.json references them
+└── art/lamplighter.webp
+```
+
+- `set.json` must be at the root of the archive, not inside a folder.
+- Images are included at exactly the paths `set.json` gives (paths are case-sensitive).
+- Files `set.json` doesn't reference are ignored.
+
+## `set.json`
+
+Unknown fields are rejected, so a typo such as `"basedefense"` is reported instead of silently
+ignored. New fields will arrive with a new `formatVersion`.
+
+### Set
+
+| Field | Required | Rules |
+| --- | --- | --- |
+| `format` | yes | Always `"samizdat-set"`. |
+| `formatVersion` | yes | Always `1` for this version of the format. Apps reject versions newer than they support. |
+| `id` | yes | Lowercase letters, digits, `.` and `-`; at most 64 characters. Never change it: it identifies the set on every device. Prefix it with your universe, such as `myuniverse.core`. |
+| `version` | yes | A [semantic version](https://semver.org) such as `1.0.0`. Raise it for every release. |
+| `name` | yes | At most 48 characters, one line. |
+| `description` | no | At most 1000 characters. |
+| `authors` | no | Up to 16 names of at most 64 characters each. |
+| `license` | no | At most 64 characters, for example an [SPDX identifier](https://spdx.org/licenses/) such as `CC-BY-SA-4.0`. |
+| `universe` | yes | The universe the set belongs to (below). |
+| `frames` | no | One frame image per suit: `{ "spades": "...", "hearts": "...", "diamonds": "...", "clubs": "..." }`, each optional. |
+| `characters` | yes | The set's Character cards (below). |
+| `aces` | yes | The set's Ace cards (below). |
+| `$schema` | no | A hint for editors, such as `"./set.schema.json"`. Ignored by the app. |
+
+### Universe
+
+| Field | Required | Rules |
+| --- | --- | --- |
+| `id` | yes | Same rules as a set id. Every set that declares the same universe id is listed under that universe. |
+| `name` | yes | At most 48 characters. |
+| `description` | no | At most 1000 characters. |
+
+When sets disagree about a universe's name or description, the app shows the one from the most
+recently installed set.
+
+### Character cards
+
+| Field | Required | Rules |
+| --- | --- | --- |
+| `id` | yes | Lowercase letters, digits and `-`; at most 32 characters; unique within the set, across Characters and Aces. |
+| `name` | yes | At most 48 characters, one line. |
+| `suit` | yes | `"spades"`, `"hearts"`, `"diamonds"` or `"clubs"`. |
+| `baseAttack` | no | Whole number from 0 to 20. Defaults to **0**. |
+| `baseDefense` | no | Whole number from 0 to 20. Defaults to **1**. Set it to `0` explicitly for a 0-Defense Character. |
+| `abilities` | yes | `{ "tier1": ability, "tier2": ability, "tier3": ability }`, all three required. |
+| `leader` | yes | The leader ability. |
+| `tags` | no | Up to 8 tags of at most 24 characters. Players can search by tag. |
+| `flavor` | no | At most 300 characters. |
+| `image` | no | Path of the card's art in the archive. |
+
+An **ability** is `{ "name": "...", "text": "..." }`: the name at most 48 characters, the text at
+most 600.
+
+### Ace cards
+
+| Field | Required | Rules |
+| --- | --- | --- |
+| `id` | yes | As for Characters; shares the same namespace. |
+| `name` | yes | At most 48 characters. |
+| `suit` | yes | As for Characters. |
+| `effect` | yes | `{ "text": "..." }` with an optional `"name"`; text at most 600 characters. |
+| `timing` | no | When the Ace can be played, at most 600 characters. |
+| `tags`, `flavor`, `image` | no | As for Characters. |
+
+### Text
+
+All text is plain text. Markup such as `**bold**` or `<b>bold</b>` is shown exactly as written.
+Descriptions, ability, effect, timing and flavor texts may contain line breaks (`\n`); names,
+tags and authors are single lines. Control characters other than line breaks and tabs aren't
+allowed. Lengths count UTF-16 code units, so an emoji may count as two characters.
+
+## Rules beyond single fields
+
+`set.json` can pass the JSON Schema and still be rejected for these:
+
+- **Unique card ids**: no two cards in a set, Character or Ace, may share an id.
+- **Suit balance**: a set has at least one Character and at least one Ace; every suit has the
+  same number of Characters as every other suit, and the same number of Aces. For example,
+  2 Characters and 1 Ace in each suit.
+- **Images exist**: every referenced image must be in the archive.
+
+`npm run set:pack` and the app check all of these and list every problem at once.
+
+## Images
+
+- PNG, JPEG or WebP, identified by content: a text file renamed `.png` is rejected.
+- At most 5 MiB each. Card images are shown portrait at 5:7; 750 × 1050 pixels is a good size.
+- **Frames** are drawn behind the whole card. Leave the middle transparent so text stays
+  readable in light and dark mode. Without a frame, the app draws a default frame in the
+  suit's colour.
+- **Art** is cropped to fill a 5:7 window. Without art, the app shows the suit symbol.
+- Keep the whole set small: players share sets over AirDrop, Nearby Share and messaging apps.
+
+## Limits
+
+The app rejects archives that are larger than 50 MiB, contain more than 500 entries, expand to
+more than 100 MiB in total, or contain any absolute path, `..` path segment or link.
+
+## Card references
+
+Decks and duels refer to a card as `<setId>/<cardId>`, such as `example.first-set/lamplighter`.
+The reference doesn't include the set version, so **keep card ids stable** across releases:
+renaming a card's id breaks every deck that uses it. You can change everything else about a
+card in a new version.
+
+## Content hash
+
+Each set has a content hash, so two players can confirm they have exactly the same set. It is
+computed from `set.json` and the referenced files only:
+
+```
+content hash = sha256( cbor( [ [path, sha256(file bytes)], ... ] ) )
+```
+
+The list holds one `[path, digest]` pair per file (`set.json` plus every referenced image),
+sorted by path, with each digest as a 32-byte CBOR byte string. It is encoded as deterministic
+CBOR ([RFC 8949 §4.2.1](https://www.rfc-editor.org/rfc/rfc8949#section-4.2.1)). The hash is
+written in lowercase hex; the app shows its first 12 characters.
+
+The hash doesn't depend on zip compression, file order or unreferenced files, but any change to
+`set.json`, even whitespace, or to an image changes it.
+
+## Installing over an existing set
+
+Only one version of a set id is installed at a time. When a player imports a set they already
+have:
+
+- the same content hash: nothing to do;
+- a higher `version`: offered as an upgrade;
+- a lower `version`, or the same version with different content: the app warns and replaces only
+  after the player confirms.
+
+So **raise `version` whenever you change anything**; otherwise players who already have the set
+are warned that its contents differ.
+
+## Packing a set
+
+From a checkout of the Samizdat repository (Node.js as pinned in `.nvmrc`):
+
+```sh
+npm install
+npm run set:pack -- path/to/my-set                     # writes path/to/my-set.zip
+npm run set:pack -- path/to/my-set --out my-set.zip
+```
+
+The folder must contain `set.json` and the images it references. The script validates the set
+with the app's own rules, prints every problem it finds, and writes a reproducible zip containing
+only `set.json` and the referenced files. Packing the same folder twice gives byte-identical
+zips. It prints the content hash the app will show.
+
+## Sharing a set
+
+Samizdat never downloads anything. Send the `.zip` file directly: AirDrop, Nearby Share, a
+messaging app, email or a USB cable all work. The recipient saves it to their device, opens
+**Library → Import a set** and chooses the file.
+
+## Example
+
+[`example/set.json`](example/set.json):
+
+```json
+{
+  "$schema": "../set.schema.json",
+  "format": "samizdat-set",
+  "formatVersion": 1,
+  "id": "example.first-set",
+  "version": "1.0.0",
+  "name": "My First Set",
+  "description": "An example set for the Samizdat set format documentation.",
+  "authors": [
+    "Your Name"
+  ],
+  "license": "CC-BY-4.0",
+  "universe": {
+    "id": "example",
+    "name": "Example Universe"
+  },
+  "characters": [
+    {
+      "id": "lamplighter",
+      "name": "Lamplighter",
+      "suit": "spades",
+      "baseAttack": 2,
+      "baseDefense": 0,
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Lamplighter gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Spades Characters get +1 Attack."
+      }
+    },
+    {
+      "id": "letter-writer",
+      "name": "Letter Writer",
+      "suit": "hearts",
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Letter Writer gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Hearts Characters get +1 Attack."
+      },
+      "tags": [
+        "writer"
+      ],
+      "flavor": "Dear friend,\nthe weather is fine."
+    },
+    {
+      "id": "pawnbroker",
+      "name": "Pawnbroker",
+      "suit": "diamonds",
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Pawnbroker gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Diamonds Characters get +1 Attack."
+      }
+    },
+    {
+      "id": "porter",
+      "name": "Porter",
+      "suit": "clubs",
+      "baseAttack": 3,
+      "baseDefense": 2,
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Porter gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Clubs Characters get +1 Attack."
+      }
+    }
+  ],
+  "aces": [
+    {
+      "id": "night-watch",
+      "name": "Night Watch",
+      "suit": "spades",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "care-package",
+      "name": "Care Package",
+      "suit": "hearts",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "hidden-ledger",
+      "name": "Hidden Ledger",
+      "suit": "diamonds",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "shoulder-to-shoulder",
+      "name": "Shoulder to Shoulder",
+      "suit": "clubs",
+      "timing": "When blockers are declared.",
+      "effect": {
+        "name": "Brace",
+        "text": "Your blocking Characters get +1 Defense until end of combat."
+      }
+    }
+  ]
+}
+```

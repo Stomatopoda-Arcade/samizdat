@@ -101,6 +101,49 @@ describe('migrate', () => {
     expect(table).toBeNull();
   });
 
+  it('migrates a v1 database to v2, keeping the profile and adding set tables', async () => {
+    await migrate(db, MIGRATIONS.slice(0, 1));
+    await db.runAsync(
+      'INSERT INTO profile (id, display_name, public_key, created_at) VALUES (1, ?, ?, ?)',
+      'Kept',
+      new Uint8Array(32),
+      0,
+    );
+
+    await expect(migrate(db, MIGRATIONS)).resolves.toBe(MIGRATIONS.length);
+
+    const tables = await db.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
+    );
+    expect(tables.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['app_state', 'cards', 'profile', 'sets', 'universes']),
+    );
+    const row = await db.getFirstAsync<{ display_name: string }>(
+      'SELECT display_name FROM profile',
+    );
+    expect(row?.display_name).toBe('Kept');
+  });
+
+  it('constrains card kinds and suits', async () => {
+    await migrate(db, MIGRATIONS);
+    await db.runAsync("INSERT INTO universes (id, name) VALUES ('u', 'U')");
+    await db.runAsync(
+      `INSERT INTO sets (id, version, name, universe_id, content_hash, manifest_json, dir, installed_at)
+       VALUES ('s', '1.0.0', 'S', 'u', 'h', '{}', 'd', 0)`,
+    );
+    const insert = (kind: string, suit: string) =>
+      db.runAsync(
+        `INSERT INTO cards (set_id, card_id, kind, suit, name, name_folded, tags_text, position, json)
+         VALUES ('s', ?, ?, ?, 'n', 'n', '', 0, '{}')`,
+        `${kind}-${suit}`,
+        kind,
+        suit,
+      );
+    await expect(insert('character', 'hearts')).resolves.toBeDefined();
+    await expect(insert('joker', 'hearts')).rejects.toThrow();
+    await expect(insert('ace', 'stars')).rejects.toThrow();
+  });
+
   it('rejects out-of-order migration lists', async () => {
     await expect(migrate(db, [{ version: 2, async up() {} }])).rejects.toThrow('expected 1');
   });

@@ -1,0 +1,158 @@
+{
+  "$schema": "../set.schema.json",
+  "format": "samizdat-set",
+  "formatVersion": 1,
+  "id": "example.first-set",
+  "version": "1.0.0",
+  "name": "My First Set",
+  "description": "An example set for the Samizdat set format documentation.",
+  "authors": [
+    "Your Name"
+  ],
+  "license": "CC-BY-4.0",
+  "universe": {
+    "id": "example",
+    "name": "Example Universe"
+  },
+  "characters": [
+    {
+      "id": "lamplighter",
+      "name": "Lamplighter",
+      "suit": "spades",
+      "baseAttack": 2,
+      "baseDefense": 0,
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Lamplighter gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Spades Characters get +1 Attack."
+      }
+    },
+    {
+      "id": "letter-writer",
+      "name": "Letter Writer",
+      "suit": "hearts",
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Letter Writer gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Hearts Characters get +1 Attack."
+      },
+      "tags": [
+        "writer"
+      ],
+      "flavor": "Dear friend,\nthe weather is fine."
+    },
+    {
+      "id": "pawnbroker",
+      "name": "Pawnbroker",
+      "suit": "diamonds",
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Pawnbroker gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Diamonds Characters get +1 Attack."
+      }
+    },
+    {
+      "id": "porter",
+      "name": "Porter",
+      "suit": "clubs",
+      "baseAttack": 3,
+      "baseDefense": 2,
+      "abilities": {
+        "tier1": {
+          "name": "First Light",
+          "text": "The Porter gets +1 Attack while it is not exhausted."
+        },
+        "tier2": {
+          "name": "Second Wind",
+          "text": "When this Character blocks and survives, draw a card."
+        },
+        "tier3": {
+          "name": "Third Act",
+          "text": "Your other Characters get +1 Defense."
+        }
+      },
+      "leader": {
+        "name": "In Charge",
+        "text": "Your Clubs Characters get +1 Attack."
+      }
+    }
+  ],
+  "aces": [
+    {
+      "id": "night-watch",
+      "name": "Night Watch",
+      "suit": "spades",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "care-package",
+      "name": "Care Package",
+      "suit": "hearts",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "hidden-ledger",
+      "name": "Hidden Ledger",
+      "suit": "diamonds",
+      "timing": "Your Main Phase.",
+      "effect": {
+        "text": "Draw a card."
+      }
+    },
+    {
+      "id": "shoulder-to-shoulder",
+      "name": "Shoulder to Shoulder",
+      "suit": "clubs",
+      "timing": "When blockers are declared.",
+      "effect": {
+        "name": "Brace",
+        "text": "Your blocking Characters get +1 Defense until end of combat."
+      }
+    }
+  ]
+}

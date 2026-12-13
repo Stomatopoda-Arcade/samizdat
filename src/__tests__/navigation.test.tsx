@@ -12,6 +12,15 @@ jest.mock('expo-crypto', () => require('@/test/mockExpoCrypto').mockModule);
 
 const mockDb: { current: TestDb | null } = { current: null };
 jest.mock('@/db', () => ({ getDb: async () => mockDb.current }));
+jest.mock('@/sets/expoStorage', () => ({
+  expoSetStorage: new (require('@/test/memorySetStorage').MemorySetStorage)(),
+}));
+// The first-run demo install is covered by library.test.tsx; here it fails quietly.
+jest.mock('@/sets/demoAsset', () => ({
+  loadDemoSetBytes: async () => {
+    throw new Error('no demo in this test');
+  },
+}));
 
 const SECTIONS = ['Library', 'Decks', 'Duel', 'Ledger', 'Rules', 'Profile'];
 
@@ -19,7 +28,9 @@ async function launch(initialUrl = '/') {
   useIdentityStore.setState({ status: 'loading', identity: null, loadError: null });
   await renderRouter('./app', { initialUrl });
   await waitFor(() => expect(useIdentityStore.getState().status).toBe('ready'));
-  await screen.findByText(/Create a new ID|not available yet|Fingerprint|Confirm passphrase/);
+  await screen.findByText(
+    /Create a new ID|not available yet|Fingerprint|Confirm passphrase|Your library is empty/,
+  );
 }
 
 beforeEach(async () => {
@@ -59,7 +70,7 @@ describe('first launch', () => {
     await fireEvent.changeText(input, '  Ada  ');
     await fireEvent.press(screen.getByText('Create ID'));
 
-    expect(await screen.findByText('This section is not available yet.')).toBeOnTheScreen();
+    expect(await screen.findByText('Your library is empty.')).toBeOnTheScreen();
     expect(useIdentityStore.getState().identity?.displayName).toBe('Ada');
   });
 
@@ -79,7 +90,7 @@ describe('with an ID', () => {
 
   it('opens directly to the primary navigation', async () => {
     await launch();
-    expect(screen.getByText('This section is not available yet.')).toBeOnTheScreen();
+    expect(screen.getByText('Your library is empty.')).toBeOnTheScreen();
     expect(screen.queryByText('Create a new ID')).toBeNull();
   });
 
@@ -89,6 +100,8 @@ describe('with an ID', () => {
       await fireEvent.press(screen.getAllByText(section).at(-1)!);
       if (section === 'Profile') {
         expect(await screen.findByText('Fingerprint')).toBeOnTheScreen();
+      } else if (section === 'Library') {
+        expect(await screen.findByText('Your library is empty.')).toBeOnTheScreen();
       } else {
         expect(await screen.findByText('This section is not available yet.')).toBeOnTheScreen();
       }

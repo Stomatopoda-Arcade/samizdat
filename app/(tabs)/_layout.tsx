@@ -10,7 +10,10 @@ const icon = (glyph: string) =>
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: true }}>
-      <Tabs.Screen name="index" options={{ title: 'Library', tabBarIcon: icon('♠') }} />
+      <Tabs.Screen
+        name="(library)"
+        options={{ title: 'Library', headerShown: false, tabBarIcon: icon('♠') }}
+      />
       <Tabs.Screen name="decks" options={{ title: 'Decks', tabBarIcon: icon('♣') }} />
       <Tabs.Screen name="duel" options={{ title: 'Duel', tabBarIcon: icon('⚔') }} />
       <Tabs.Screen name="ledger" options={{ title: 'Ledger', tabBarIcon: icon('♦') }} />

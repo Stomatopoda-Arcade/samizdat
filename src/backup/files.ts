@@ -22,7 +22,7 @@ export async function shareBackupFile(fileText: string, now = new Date()): Promi
   try {
     if (file.exists) file.delete();
     file.create();
-    file.write(fileText);
+    await file.write(fileText);
     await shareAsync(file.uri, {
       dialogTitle: 'Save your Samizdat backup',
       // On iOS a MIME type would append another extension; the file name already has one.
