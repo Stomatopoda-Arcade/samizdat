@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Samizdat is a companion app for a physical card game played with standard playing cards.
+  The app is a card library, rules/deck reference and duel ledger. It never runs or enforces gameplay.
+  - Fully offline: no network calls, no servers, no accounts, no telemetry. Peer exchange is QR only.
+  - Open source under GPL-3.0-or-later. No anti-cheat; a user may edit their own device data.
+  - Prefer the platform/standard library and popular, well-tested npm packages over custom code,
+    especially for cryptography (never hand-roll crypto primitives).
+  - Node is managed with nvm and pinned in .nvmrc (latest LTS).
+  - MVP is free play mode only: decks may mix sets and universes, the ledger counts wins, losses
+    and unconfirmed duels only. Universe ledgers, points and reward trees are planned, not built;
+    data formats should leave room for them without implementing them.
+
+rules:
+  proposal:
+    - State what is out of scope.
