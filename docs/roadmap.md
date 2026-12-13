@@ -34,12 +34,38 @@ Applied after the MVP, from playtesting and rules review.
 | `rules-clarifications` | Rules gaps found by reviewing the demo set: HP cap, Ace timing, spent Aces as Energy, combat terms, effect durations, consistent wording | Completed |
 | `add-play-counters` | Counters screen in the Duel tab: Leader HP and per-suit Attack/Defense, saved on the device | Completed |
 
+## Next: hand-to-hand play — Planned
+
+Goal: give players a reason to go out and find each other. The cards you can play spread only by meeting other players in person, the way samizdat spread through carbon copies passed hand to hand. Applied in this order. The OpenSpec changes are not written yet.
+
+| Order | Change | Delivers | Status |
+|---|---|---|---|
+| 1 | `signed-set-authorship` | A set carries its author's public key. The author's key signs releases, so the app can tell the real author from anyone else | Planned |
+| 2 | `starter-decks` | Every new player gets the same fixed starter deck (or picks from a few fixed ones), so they can duel on day one. Starter cards have no lineage and can't be copied. Nothing is random, so a new ID gains nothing | Planned |
+| 3 | `held-cards-and-lineage` | Separates *knowing* a set (the zip, which still spreads freely) from *holding* its cards. Held cards are signed copies, each with a lineage of who passed it to whom and its generation. The deck builder uses only held cards and starter cards | Planned |
+| 4 | `author-originals` | The set author issues generation-zero copies in person, signed to a specific player's fingerprint, with a print run the author chooses for each card | Planned |
+| 5 | `carbon-copies` | After a settled duel, a player copies one card from the opponent's deck as a signed next-generation copy. Later generations can look visibly fainter | Planned |
+
+Later in this direction, not ordered:
+
+- **Titles:** a named title held by one player. A player takes it by beating the holder, and its history of holders is signed into both players' ledgers.
+- **Dead drops:** printable signed QR leaflets that players leave in real places. Scanning one gives a fragment, and duelling the leaflet's author later gives a bonus.
+- **Your web:** the ledger shown as people you've met, counting distinct opponents rather than wins, with friend-of-a-friend hints exchanged during duels.
+- **Gatherings:** one phone hosts a meeting that attendees scan into, with quick formats such as a gauntlet or king of the hill.
+- **Every player is an origin:** each player is generation zero of one card, chosen from their key. Prestige comes from how far copies of it reach through other people, not from holding it. Add this only if author-issued originals seed too slowly.
+
+Constraints for every change in this direction:
+
+- **Fake players:** IDs are free and the app is offline, so a lone player with two phones can't be stopped. Value must come from other people (lineage, reach, title history), never from anything one person can collect alone.
+- **QR size:** lineage and history grow over time. Send hashes and the last few hops, not full chains.
+
 ## Open decisions
 
 Questions we've chosen to leave for later. Resolve each before the step that needs it.
 
 - **Backup key derivation speed (before first release).** Exporting or importing a backup takes about 90 s on a Pixel 9a, because scrypt runs in pure JS. Likely fix: native scrypt (`react-native-quick-crypto`), which means moving from Expo Go to development builds. No format change is needed. See `foundation-and-identity` design, Open Questions.
 - **Cards per suit in a set.** Set format v1 only requires every suit to have equal counts.
+- **Carbon copy rules (before `carbon-copies`).** Does the winner copy, the loser copy, or both? Can a player copy a card they already hold, to get a lower generation? Must a card be in the copying player's own deck before they can pass it on?
 
 ## Decided
 
@@ -55,6 +81,5 @@ Ideas deliberately left out of the MVP. Not committed to and not ordered.
 - Upgrading an unconfirmed duel to confirmed later.
 - Sharing decks between players outside a duel.
 - Exporting an installed set back to a zip, to pass it on.
-- Signed set authorship.
 - Rules translations.
 - Tracking Character tiers in the app. Leader HP and Attack/Defense are covered by the Counters (`add-play-counters`).
