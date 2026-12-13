@@ -19,6 +19,7 @@
     "expo-font": "~58.0.12",
     "expo-glass-effect": "~58.0.6",
     "expo-image": "~58.0.19",
+    "expo-keep-awake": "~58.0.4",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.1.0",
     "expo-secure-store": "~58.0.4",
@@ -53,6 +54,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "marked": "^18.4.1",
     "prettier": "^3.10.2",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"
@@ -67,14 +69,15 @@
     "set:pack": "tsx --conditions=import scripts/set-pack.ts",
     "set:demo": "tsx --conditions=import scripts/set-pack.ts sets/demo --out assets/sets/demo.zip",
     "set:schema": "tsx --conditions=import scripts/set-schema.ts",
-    "eas-build-post-install": "npm run set:demo"
+    "eas-build-post-install": "npm run set:demo && npm run rules:build",
+    "rules:build": "tsx --conditions=import scripts/rules-build.ts"
   },
   "private": true,
   "license": "GPL-3.0-or-later",
   "jest": {
     "preset": "jest-expo",
     "transformIgnorePatterns": [
-      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@noble|@scure|cborg))",
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@noble|@scure|cborg|marked))",
       "/node_modules/react-native-reanimated/plugin/",
       "/node_modules/@react-native/babel-preset/"
     ],

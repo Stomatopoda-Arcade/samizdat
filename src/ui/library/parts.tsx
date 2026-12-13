@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useColors } from '../kit';
 import { Spacing } from '../theme';
 
-/** A tappable row with a title, optional detail lines and a chevron. */
+/** A tappable row with a title, optional detail (text or a node) and a chevron. */
 export function ListRow({
   title,
   detail,
@@ -29,9 +29,12 @@ export function ListRow({
       {leading}
       <View style={styles.rowBody}>
         <Text style={[styles.rowTitle, { color: colors.text }]}>{title}</Text>
-        {detail ? (
+        {/* Text details get the row's detail style; other nodes lay themselves out. */}
+        {!detail ? null : typeof detail === 'string' ? (
           <Text style={[styles.rowDetail, { color: colors.textSecondary }]}>{detail}</Text>
-        ) : null}
+        ) : (
+          detail
+        )}
       </View>
       <Text style={[styles.chevron, { color: colors.textSecondary }]}>›</Text>
     </Pressable>

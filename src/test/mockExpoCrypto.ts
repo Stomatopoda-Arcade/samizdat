@@ -13,4 +13,7 @@ export const mockModule = {
     webcrypto.getRandomValues(array as unknown as Uint8Array<ArrayBuffer>);
     return array;
   },
+  randomUUID(): string {
+    return webcrypto.randomUUID();
+  },
 };

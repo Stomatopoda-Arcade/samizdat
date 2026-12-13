@@ -2,6 +2,8 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, useColorScheme } from 'react-native';
 
+import { getDb } from '@/db';
+import { countDecksUsingSet } from '@/decks/repository';
 import { shortHash } from '@/sets/hash';
 import { removeInstalledSet } from '@/sets/library';
 import { getInstalledSet, listCards } from '@/sets/repository';
@@ -46,10 +48,15 @@ export function SetDetail() {
 
   async function remove() {
     if (!set) return;
+    const decks = await countDecksUsingSet(await getDb(), set.id);
     const ok = await confirm(
       `Remove ${set.name}?`,
       `Its ${cards.length} cards and images are deleted from this device. ` +
-        'You can import the set again later.',
+        'You can import the set again later.' +
+        (decks > 0
+          ? ` ${decks === 1 ? '1 deck uses' : `${decks} decks use`} its cards and will show ` +
+            'them as missing until the set is installed again.'
+          : ''),
       'Remove',
       true,
     );

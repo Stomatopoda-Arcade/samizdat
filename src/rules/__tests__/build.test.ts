@@ -1,0 +1,91 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { buildRules, slugify } from '../build';
+import { QUICK_REFERENCE_SLUG } from '../types';
+
+const ROOT = join(__dirname, '..', '..', '..');
+const SOURCE = readFileSync(join(ROOT, 'docs', 'rules.md'), 'utf8');
+const BUNDLED = JSON.parse(readFileSync(join(ROOT, 'assets', 'rules', 'rules.json'), 'utf8'));
+
+const content = (tokens: { type: string }[]) => tokens.filter((t) => t.type !== 'space');
+const doc = (body: string, front = 'version: 2.1.0') => `---\n${front}\n---\n\n${body}`;
+
+describe('rules build', () => {
+  it('bundles the current docs/rules.md: run `npm run rules:build` after editing it', () => {
+    expect(BUNDLED).toEqual(buildRules(SOURCE));
+  });
+
+  it('lists every ## section of docs/rules.md, in order', () => {
+    const headings = [...SOURCE.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    expect(headings.length).toBeGreaterThan(5);
+    expect(BUNDLED.sections.map((s: { title: string }) => s.title)).toEqual(headings);
+    expect(BUNDLED.sections.map((s: { slug: string }) => s.slug)).toContain('combat-rules');
+    expect(BUNDLED.sections.at(-1).slug).toBe(QUICK_REFERENCE_SLUG);
+  });
+
+  it('reads the version and title', () => {
+    const rules = buildRules(doc('# Title\n\n## One\n\nText.\n\n## Quick Reference\n\nShort.'));
+    expect(rules.version).toBe('2.1.0');
+    expect(rules.title).toBe('Title');
+    expect(rules.sections.map((s) => s.slug)).toEqual(['one', 'quick-reference']);
+    expect(content(rules.sections[0]!.tokens)[0]).toMatchObject({
+      type: 'paragraph',
+      text: 'Text.',
+    });
+  });
+
+  it('strips zero-width characters', () => {
+    const rules = buildRules(doc('# T​\n\n## ​One\n\n​Text.\n\n## Quick Reference'));
+    expect(rules.title).toBe('T');
+    expect(rules.sections[0]!.title).toBe('One');
+    expect(JSON.stringify(rules)).not.toMatch(/​/);
+  });
+
+  it('keeps raw text only for tokens the app does not render', () => {
+    const rules = buildRules(doc('# T\n\n## One\n\n> quoted\n\n**bold**\n\n## Quick Reference'));
+    const [quote, paragraph] = content(rules.sections[0]!.tokens);
+    expect(quote).toMatchObject({ type: 'blockquote', raw: '> quoted' });
+    expect(paragraph).not.toHaveProperty('raw');
+  });
+
+  it.each([
+    ['no front matter', '# T\n\n## Quick Reference'],
+    ['no version', doc('# T\n\n## Quick Reference', 'other: 1')],
+    ['no title', doc('## Quick Reference')],
+    ['two titles', doc('# A\n\n# B\n\n## Quick Reference')],
+    ['text before a section', doc('# T\n\nLoose.\n\n## Quick Reference')],
+    ['duplicate sections', doc('# T\n\n## A\n\n## A\n\n## Quick Reference')],
+    ['no quick reference', doc('# T\n\n## A')],
+  ])('refuses %s', (_, markdown) => {
+    expect(() => buildRules(markdown)).toThrow();
+  });
+
+  it('slugifies titles', () => {
+    expect(slugify('Pre-Duel Handshake & Setup')).toBe('pre-duel-handshake-setup');
+    expect(slugify('Combat Rules')).toBe('combat-rules');
+  });
+});
+
+describe('rules text', () => {
+  const text = SOURCE.replace(/\*/g, '');
+
+  it.each([
+    ['default stats', /no stats has 0 Attack and 1 Defense/],
+    ['zero Defense', /total Defense is 0 is defeated immediately/],
+    ['defeat threshold', /damage greater than or equal to its total Defense in a single combat/],
+    ['zero damage', /0 Attack deals no damage/],
+    ['even Energy', /Even number cards \(2, 4, 6, 8, 10\): \+1 Attack/],
+    ['odd Energy', /Odd number cards \(3, 5, 7, 9\): \+1 Defense/],
+    ['spent Ace', /\+1 Attack and \+1 Defense for the rest of the duel/],
+    ['Ace uses the Energy play', /Playing an Ace uses this play/],
+    ['deck composition', /1 Leader:.*\n.*1 Character per suit.*\n.*1 Ace per suit/],
+    ['singleton', /no Character may appear in a deck more than once, and that includes the Leader/],
+    ['Leader ability only', /Leader contributes only its leader ability/],
+    ['set content hashes', /compares set content hashes/],
+    ['free play mixing', /Free play allows mixing/],
+  ])('states the %s rule', (_, pattern) => {
+    expect(text).toMatch(pattern);
+  });
+});

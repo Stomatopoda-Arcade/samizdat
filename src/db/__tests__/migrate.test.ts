@@ -124,6 +124,40 @@ describe('migrate', () => {
     expect(row?.display_name).toBe('Kept');
   });
 
+  it('migrates a v2 database to v3, keeping sets and adding an empty decks table', async () => {
+    await migrate(db, MIGRATIONS.slice(0, 2));
+    await db.runAsync("INSERT INTO universes (id, name) VALUES ('u', 'U')");
+    await db.runAsync(
+      `INSERT INTO sets (id, version, name, universe_id, content_hash, manifest_json, dir, installed_at)
+       VALUES ('s', '1.0.0', 'S', 'u', 'h', '{}', 'd', 0)`,
+    );
+
+    await expect(migrate(db, MIGRATIONS)).resolves.toBe(MIGRATIONS.length);
+
+    const columns = await db.getAllAsync<{ name: string; notnull: number }>(
+      "PRAGMA table_info('decks')",
+    );
+    expect(columns.map((c) => c.name)).toEqual([
+      'id',
+      'name',
+      'leader_ref',
+      'spades_ref',
+      'hearts_ref',
+      'diamonds_ref',
+      'clubs_ref',
+      'ace_spades_ref',
+      'ace_hearts_ref',
+      'ace_diamonds_ref',
+      'ace_clubs_ref',
+      'created_at',
+      'updated_at',
+    ]);
+    // Every slot reference is nullable, so incomplete decks can be saved.
+    expect(columns.filter((c) => c.name.endsWith('_ref')).every((c) => c.notnull === 0)).toBe(true);
+    expect(await db.getAllAsync('SELECT * FROM decks')).toEqual([]);
+    expect(await db.getFirstAsync<{ id: string }>('SELECT id FROM sets')).toEqual({ id: 's' });
+  });
+
   it('constrains card kinds and suits', async () => {
     await migrate(db, MIGRATIONS);
     await db.runAsync("INSERT INTO universes (id, name) VALUES ('u', 'U')");

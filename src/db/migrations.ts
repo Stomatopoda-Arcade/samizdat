@@ -63,4 +63,29 @@ export const MIGRATIONS: readonly Migration[] = [
       `);
     },
   },
+  {
+    version: 3,
+    async up(db) {
+      // Decks: nine fixed slots, each a `setId/cardId` card reference or null when empty.
+      // References are deliberately not foreign keys to `cards`: removing or upgrading a set
+      // leaves them in place, and they show as missing until the card is installed again.
+      await db.execAsync(`
+        CREATE TABLE decks (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          leader_ref TEXT,
+          spades_ref TEXT,
+          hearts_ref TEXT,
+          diamonds_ref TEXT,
+          clubs_ref TEXT,
+          ace_spades_ref TEXT,
+          ace_hearts_ref TEXT,
+          ace_diamonds_ref TEXT,
+          ace_clubs_ref TEXT,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL
+        );
+      `);
+    },
+  },
 ];

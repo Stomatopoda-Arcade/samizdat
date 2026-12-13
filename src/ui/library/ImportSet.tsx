@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { getDb } from '@/db';
+import { countDecksLosingCards } from '@/decks/repository';
 import { UnsafeArchiveError } from '@/sets/archive';
 import { needsReplaceConfirmation, type InstallDecision } from '@/sets/decision';
 import { pickSetFile } from '@/sets/files';
@@ -42,7 +43,18 @@ function failureOf(e: unknown): Failure {
   return { message: `Import failed: ${e instanceof Error ? e.message : String(e)}`, issues: [] };
 }
 
-function decisionText(d: InstallDecision, p: PreparedSetImport): string {
+/** The decision, and how many decks would lose cards that this file doesn't have. */
+function decisionText(d: InstallDecision, p: PreparedSetImport, affectedDecks: number): string {
+  const text = describeDecision(d, p);
+  if (affectedDecks === 0 || d === 'identical' || d === 'new') return text;
+  const decks = affectedDecks === 1 ? '1 deck uses' : `${affectedDecks} decks use`;
+  return (
+    `${text} ${decks} cards that this version doesn't include; they will show as missing ` +
+    'in those decks.'
+  );
+}
+
+function describeDecision(d: InstallDecision, p: PreparedSetImport): string {
   const installed = p.installed;
   switch (d) {
     case 'new':
@@ -69,6 +81,7 @@ const INSTALL_LABEL: Record<InstallDecision, string> = {
 export function ImportSet() {
   const router = useRouter();
   const [prepared, setPrepared] = useState<PreparedSetImport | null>(null);
+  const [affectedDecks, setAffectedDecks] = useState(0);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -79,7 +92,10 @@ export function ImportSet() {
     try {
       const bytes = await pickSetFile();
       if (!bytes) return;
-      setPrepared(await prepareSetImport(await getDb(), bytes));
+      const db = await getDb();
+      const next = await prepareSetImport(db, bytes);
+      setAffectedDecks(next.installed ? await countDecksLosingCards(db, next.set.manifest) : 0);
+      setPrepared(next);
     } catch (e) {
       setFailure(failureOf(e));
     } finally {
@@ -89,11 +105,15 @@ export function ImportSet() {
 
   async function install() {
     if (!prepared) return;
-    if (needsReplaceConfirmation(prepared.decision)) {
+    if (needsReplaceConfirmation(prepared.decision) || affectedDecks > 0) {
       const ok = await confirm(
-        prepared.decision === 'downgrade' ? 'Install an older version?' : 'Contents differ',
-        decisionText(prepared.decision, prepared),
-        'Replace',
+        prepared.decision === 'downgrade'
+          ? 'Install an older version?'
+          : prepared.decision === 'different-content'
+            ? 'Contents differ'
+            : 'Decks will lose cards',
+        decisionText(prepared.decision, prepared, affectedDecks),
+        needsReplaceConfirmation(prepared.decision) ? 'Replace' : INSTALL_LABEL[prepared.decision],
         true,
       );
       if (!ok) return;
@@ -153,7 +173,7 @@ export function ImportSet() {
               </Body>
             ))}
           </Card>
-          <Body>{decisionText(prepared.decision, prepared)}</Body>
+          <Body>{decisionText(prepared.decision, prepared, affectedDecks)}</Body>
           {prepared.decision === 'identical' ? (
             <Button title="Done" variant="secondary" onPress={() => router.back()} />
           ) : (

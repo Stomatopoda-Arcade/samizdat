@@ -14,10 +14,16 @@ export default function TabsLayout() {
         name="(library)"
         options={{ title: 'Library', headerShown: false, tabBarIcon: icon('♠') }}
       />
-      <Tabs.Screen name="decks" options={{ title: 'Decks', tabBarIcon: icon('♣') }} />
+      <Tabs.Screen
+        name="decks"
+        options={{ title: 'Decks', headerShown: false, tabBarIcon: icon('♣') }}
+      />
       <Tabs.Screen name="duel" options={{ title: 'Duel', tabBarIcon: icon('⚔') }} />
       <Tabs.Screen name="ledger" options={{ title: 'Ledger', tabBarIcon: icon('♦') }} />
-      <Tabs.Screen name="rules" options={{ title: 'Rules', tabBarIcon: icon('§') }} />
+      <Tabs.Screen
+        name="rules"
+        options={{ title: 'Rules', headerShown: false, tabBarIcon: icon('§') }}
+      />
       <Tabs.Screen
         name="profile"
         options={{ title: 'Profile', headerShown: false, tabBarIcon: icon('♥') }}

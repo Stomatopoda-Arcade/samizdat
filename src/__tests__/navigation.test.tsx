@@ -29,7 +29,7 @@ async function launch(initialUrl = '/') {
   await renderRouter('./app', { initialUrl });
   await waitFor(() => expect(useIdentityStore.getState().status).toBe('ready'));
   await screen.findByText(
-    /Create a new ID|not available yet|Fingerprint|Confirm passphrase|Your library is empty/,
+    /Create a new ID|not available yet|Fingerprint|Confirm passphrase|Your library is empty|No decks yet|Quick reference/,
   );
 }
 
@@ -102,6 +102,10 @@ describe('with an ID', () => {
         expect(await screen.findByText('Fingerprint')).toBeOnTheScreen();
       } else if (section === 'Library') {
         expect(await screen.findByText('Your library is empty.')).toBeOnTheScreen();
+      } else if (section === 'Decks') {
+        expect(await screen.findByText(/No decks yet/)).toBeOnTheScreen();
+      } else if (section === 'Rules') {
+        expect(await screen.findByText('Quick reference')).toBeOnTheScreen();
       } else {
         expect(await screen.findByText('This section is not available yet.')).toBeOnTheScreen();
       }

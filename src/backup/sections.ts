@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { CborValue } from '@/crypto/encoding';
 import { publicKeyFromSeed, SEED_LENGTH } from '@/crypto/sign';
 import type { Db } from '@/db';
+import { decksSection } from '@/decks/backup';
 import { displayNameSchema } from '@/identity/displayName';
 import { loadSigningSeed } from '@/identity/service';
 
@@ -63,4 +64,4 @@ export const identitySection: BackupSection<IdentitySection> = {
 };
 
 /** Every section this app version knows, in import order. Identity is required. */
-export const SECTIONS: readonly BackupSection<unknown>[] = [identitySection];
+export const SECTIONS: readonly BackupSection<unknown>[] = [identitySection, decksSection];
