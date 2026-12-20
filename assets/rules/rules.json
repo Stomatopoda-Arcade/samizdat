@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "title": "Samizdat Rules",
   "sections": [
     {
@@ -1024,11 +1024,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
+              "text": "**Aces (A):** Played from hand as a single-use event, **when its timing says**, with the effect shown on that suit's Ace in your deck. Most Aces are played in your own Main phases. An interrupt Ace is played on your opponent's turn instead (see Interrupts). Playing an Ace in your Main phase uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace face up in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A face-up spent Ace counts as an Energy card of its suit. An interrupt Ace goes face down instead, and gives nothing until you flip it (see Interrupts).",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.",
+                  "text": "**Aces (A):** Played from hand as a single-use event, **when its timing says**, with the effect shown on that suit's Ace in your deck. Most Aces are played in your own Main phases. An interrupt Ace is played on your opponent's turn instead (see Interrupts). Playing an Ace in your Main phase uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace face up in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A face-up spent Ace counts as an Energy card of its suit. An interrupt Ace goes face down instead, and gives nothing until you flip it (see Interrupts).",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1046,17 +1046,17 @@
                     },
                     {
                       "type": "strong",
-                      "text": "only during your own Main phases",
+                      "text": "when its timing says",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "only during your own Main phases"
+                          "text": "when its timing says"
                         }
                       ]
                     },
                     {
                       "type": "text",
-                      "text": ", with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives "
+                      "text": ", with the effect shown on that suit's Ace in your deck. Most Aces are played in your own Main phases. An interrupt Ace is played on your opponent's turn instead (see Interrupts). Playing an Ace in your Main phase uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace face up in the Energy row of its suit's column, where it gives "
                     },
                     {
                       "type": "strong",
@@ -1070,7 +1070,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " for the rest of the duel. A spent Ace counts as an Energy card of its suit."
+                      "text": " for the rest of the duel. A face-up spent Ace counts as an Energy card of its suit. An interrupt Ace goes face down instead, and gives nothing until you flip it (see Interrupts)."
                     }
                   ]
                 }
@@ -1325,11 +1325,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Energy card:** any card in an Energy row: number cards and spent Aces.",
+              "text": "**Energy card:** any card in an Energy row: number cards and face-up spent Aces. A face-down Ace isn't an Energy card.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Energy card:** any card in an Energy row: number cards and spent Aces.",
+                  "text": "**Energy card:** any card in an Energy row: number cards and face-up spent Aces. A face-down Ace isn't an Energy card.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1343,7 +1343,59 @@
                     },
                     {
                       "type": "text",
-                      "text": " any card in an Energy row: number cards and spent Aces."
+                      "text": " any card in an Energy row: number cards and face-up spent Aces. A face-down Ace isn't an Energy card."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Interrupt:** an Ace or Character ability used on your opponent's turn, in one of the two interrupt windows of their Combat phase (see Interrupts).",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Interrupt:** an Ace or Character ability used on your opponent's turn, in one of the two interrupt windows of their Combat phase (see Interrupts).",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Interrupt:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Interrupt:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " an Ace or Character ability used on your opponent's turn, in one of the two interrupt windows of their Combat phase (see Interrupts)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Face-down Ace:** an interrupt Ace after use. It gives no stats until you flip it face up with your Energy action.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Face-down Ace:** an interrupt Ace after use. It gives no stats until you flip it face up with your Energy action.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Face-down Ace:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Face-down Ace:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " an interrupt Ace after use. It gives no stats until you flip it face up with your Energy action."
                     }
                   ]
                 }
@@ -1397,11 +1449,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below).",
+              "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below), and so does **flipping a face-down Ace** (see Interrupts).",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below).",
+                  "text": "**Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below), and so does **flipping a face-down Ace** (see Interrupts).",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1443,7 +1495,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " (see Recruit, below)."
+                      "text": " (see Recruit, below), and so does "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "flipping a face-down Ace",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "flipping a face-down Ace"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " (see Interrupts)."
                     }
                   ]
                 }
@@ -1662,11 +1728,11 @@
         },
         {
           "type": "paragraph",
-          "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Aces are never played during your opponent's turn.",
+          "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Interrupt Aces are played only on your opponent's turn (see Interrupts).",
           "tokens": [
             {
               "type": "text",
-              "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Aces are never played during your opponent's turn."
+              "text": "An Ace whose timing is \"Your Main Phase.\" can be played in either Main phase. Interrupt Aces are played only on your opponent's turn (see Interrupts)."
             }
           ]
         },
@@ -2075,11 +2141,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.",
+              "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now. **Interrupt window:** the defending player may then use interrupts that happen \"when an opposing Character attacks\".",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.",
+                  "text": "**Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now. **Interrupt window:** the defending player may then use interrupts that happen \"when an opposing Character attacks\".",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2093,7 +2159,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now."
+                      "text": " Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now. "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "Interrupt window:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Interrupt window:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the defending player may then use interrupts that happen \"when an opposing Character attacks\"."
                     }
                   ]
                 }
@@ -2101,11 +2181,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.",
+              "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat. **Interrupt window:** the defending player may then use interrupts that happen \"after blockers are declared\".",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.",
+                  "text": "**Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat. **Interrupt window:** the defending player may then use interrupts that happen \"after blockers are declared\".",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2133,7 +2213,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " for the rest of combat, even if all its blockers leave combat."
+                      "text": " for the rest of combat, even if all its blockers leave combat. "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "Interrupt window:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Interrupt window:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the defending player may then use interrupts that happen \"after blockers are declared\"."
                     }
                   ]
                 }
@@ -2422,6 +2516,378 @@
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        }
+      ]
+    },
+    {
+      "slug": "interrupts",
+      "title": "Interrupts",
+      "tokens": [
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "An **interrupt** is an Ace or a Character ability used during your opponent's Combat phase, at one of two moments called **interrupt windows**:",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "An "
+            },
+            {
+              "type": "strong",
+              "text": "interrupt",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "interrupt"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " is an Ace or a Character ability used during your opponent's Combat phase, at one of two moments called "
+            },
+            {
+              "type": "strong",
+              "text": "interrupt windows",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "interrupt windows"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**When an opposing Character attacks:** after your opponent declares attackers, before blockers are declared.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**When an opposing Character attacks:** after your opponent declares attackers, before blockers are declared.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "When an opposing Character attacks:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "When an opposing Character attacks:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " after your opponent declares attackers, before blockers are declared."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**After blockers are declared:** after blockers are declared, before damage is dealt.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**After blockers are declared:** after blockers are declared, before damage is dealt.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "After blockers are declared:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "After blockers are declared:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " after blockers are declared, before damage is dealt."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "Interrupts are used only in these two windows. You can't interrupt during your opponent's Main phases or at any other time.",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "Interrupts are used only in these two windows. You can't interrupt during your opponent's Main phases or at any other time."
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": "",
+          "items": [
+            {
+              "type": "list_item",
+              "text": "**Only the defending player interrupts.** Interrupts are used only during your opponent's turn, never your own, so your opponent can't respond to your interrupt. If you use several interrupts in one window, you choose their order.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Only the defending player interrupts.** Interrupts are used only during your opponent's turn, never your own, so your opponent can't respond to your interrupt. If you use several interrupts in one window, you choose their order.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Only the defending player interrupts.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Only the defending player interrupts."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Interrupts are used only during your opponent's turn, never your own, so your opponent can't respond to your interrupt. If you use several interrupts in one window, you choose their order."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**An Ace's timing decides when it's played.** An Ace whose timing names an interrupt window, such as \"After blockers are declared.\", is an **interrupt Ace**: you play it only in that window, never in your own Main phase. An Ace with the timing \"Your Main Phase.\", or no timing, is played only in your own Main phases.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**An Ace's timing decides when it's played.** An Ace whose timing names an interrupt window, such as \"After blockers are declared.\", is an **interrupt Ace**: you play it only in that window, never in your own Main phase. An Ace with the timing \"Your Main Phase.\", or no timing, is played only in your own Main phases.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "An Ace's timing decides when it's played.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "An Ace's timing decides when it's played."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " An Ace whose timing names an interrupt window, such as \"After blockers are declared.\", is an "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "interrupt Ace",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "interrupt Ace"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": ": you play it only in that window, never in your own Main phase. An Ace with the timing \"Your Main Phase.\", or no timing, is played only in your own Main phases."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**One interrupt Ace per opponent's turn.** You can play at most one interrupt Ace during each of your opponent's turns.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**One interrupt Ace per opponent's turn.** You can play at most one interrupt Ace during each of your opponent's turns.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "One interrupt Ace per opponent's turn.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "One interrupt Ace per opponent's turn."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " You can play at most one interrupt Ace during each of your opponent's turns."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**No action cost.** Playing an interrupt Ace doesn't use your Energy action or your Character action, on either player's turn. It doesn't count as playing an Energy card.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**No action cost.** Playing an interrupt Ace doesn't use your Energy action or your Character action, on either player's turn. It doesn't count as playing an Energy card.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "No action cost.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "No action cost."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Playing an interrupt Ace doesn't use your Energy action or your Character action, on either player's turn. It doesn't count as playing an Energy card."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Face down after use.** Immediately after an interrupt Ace's effect resolves, place it **face down** in the Energy row of its suit's column. A face-down Ace gives no stats and isn't an Energy card. If the Character in its column is defeated, the face-down Ace stays in the Energy row, like other Energy cards.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Face down after use.** Immediately after an interrupt Ace's effect resolves, place it **face down** in the Energy row of its suit's column. A face-down Ace gives no stats and isn't an Energy card. If the Character in its column is defeated, the face-down Ace stays in the Energy row, like other Energy cards.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Face down after use.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Face down after use."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " Immediately after an interrupt Ace's effect resolves, place it "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "face down",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "face down"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " in the Energy row of its suit's column. A face-down Ace gives no stats and isn't an Energy card. If the Character in its column is defeated, the face-down Ace stays in the Energy row, like other Energy cards."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Flipping.** In any of your own Main phases, you may use your Energy action, or an extra Energy play granted by an ability, to flip one face-down Ace face up. It becomes a spent Ace: it gives **+1 Attack and +1 Defense** and counts as an Energy card of its suit. Flipping counts as playing an Energy card of its suit. Flipping is optional, and an Ace you never flip stays face down.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Flipping.** In any of your own Main phases, you may use your Energy action, or an extra Energy play granted by an ability, to flip one face-down Ace face up. It becomes a spent Ace: it gives **+1 Attack and +1 Defense** and counts as an Energy card of its suit. Flipping counts as playing an Energy card of its suit. Flipping is optional, and an Ace you never flip stays face down.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Flipping.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Flipping."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " In any of your own Main phases, you may use your Energy action, or an extra Energy play granted by an ability, to flip one face-down Ace face up. It becomes a spent Ace: it gives "
+                    },
+                    {
+                      "type": "strong",
+                      "text": "+1 Attack and +1 Defense",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "+1 Attack and +1 Defense"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " and counts as an Energy card of its suit. Flipping counts as playing an Energy card of its suit. Flipping is optional, and an Ace you never flip stays face down."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Interrupting Character abilities.** A Character ability that names an interrupt window is used only in that window, on your opponent's turn. A blocking Character can't be exhausted to pay for an ability. The one-interrupt-Ace limit doesn't apply to Character abilities.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Interrupting Character abilities.** A Character ability that names an interrupt window is used only in that window, on your opponent's turn. A blocking Character can't be exhausted to pay for an ability. The one-interrupt-Ace limit doesn't apply to Character abilities.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Interrupting Character abilities.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Interrupting Character abilities."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " A Character ability that names an interrupt window is used only in that window, on your opponent's turn. A blocking Character can't be exhausted to pay for an ability. The one-interrupt-Ace limit doesn't apply to Character abilities."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, your opponent attacks with two Characters and you block one with your Clubs Character. After blockers are declared, you play Barricade, an interrupt Ace, and your blocker gets +2 Defense until end of combat. Barricade goes face down in your Clubs Energy row. On your next turn, you may use your Energy action to flip it face up, and your Clubs Character then gets +1 Attack and +1 Defense from it.",
+          "tokens": [
+            {
+              "type": "text",
+              "text": "For example, your opponent attacks with two Characters and you block one with your Clubs Character. After blockers are declared, you play Barricade, an interrupt Ace, and your blocker gets +2 Defense until end of combat. Barricade goes face down in your Clubs Energy row. On your next turn, you may use your Energy action to flip it face up, and your Clubs Character then gets +1 Attack and +1 Defense from it."
             }
           ]
         },
@@ -2733,11 +3199,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.",
+              "text": "**1 Energy action:** a number card, *or* a Main-phase Ace, *or* flipping a face-down Ace.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.",
+                  "text": "**1 Energy action:** a number card, *or* a Main-phase Ace, *or* flipping a face-down Ace.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2765,7 +3231,21 @@
                     },
                     {
                       "type": "text",
-                      "text": " an Ace. Aces only in your own Main phases."
+                      "text": " a Main-phase Ace, "
+                    },
+                    {
+                      "type": "em",
+                      "text": "or",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "or"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " flipping a face-down Ace."
                     }
                   ]
                 }
@@ -2827,7 +3307,30 @@
         },
         {
           "type": "paragraph",
-          "text": "**Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.",
+          "text": "**Interrupts:** only on your opponent's turn, in two windows: when an opposing Character attacks, and after blockers are declared. At most 1 interrupt Ace per opponent's turn. It costs no action, then goes face down (no stats) until you flip it with your Energy action. A blocking Character can't exhaust to pay for an ability.",
+          "tokens": [
+            {
+              "type": "strong",
+              "text": "Interrupts:",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Interrupts:"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " only on your opponent's turn, in two windows: when an opposing Character attacks, and after blockers are declared. At most 1 interrupt Ace per opponent's turn. It costs no action, then goes face down (no stats) until you flip it with your Energy action. A blocking Character can't exhaust to pay for an ability."
+            }
+          ]
+        },
+        {
+          "type": "space"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Energy:** Even card +1 Attack. Odd card +1 Defense. Face-up spent Ace +1 Attack and +1 Defense.",
           "tokens": [
             {
               "type": "strong",
@@ -2841,7 +3344,7 @@
             },
             {
               "type": "text",
-              "text": " Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense."
+              "text": " Even card +1 Attack. Odd card +1 Defense. Face-up spent Ace +1 Attack and +1 Defense."
             }
           ]
         },

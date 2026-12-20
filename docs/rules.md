@@ -1,5 +1,5 @@
 ---
-version: 1.6.0
+version: 1.7.0
 ---
 
 # Samizdat Rules
@@ -62,7 +62,7 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 
 - **Even number cards (2, 4, 6, 8, 10):** +1 Attack to that suit's Character.
 - **Odd number cards (3, 5, 7, 9):** +1 Defense to that suit's Character.
-- **Aces (A):** Played from hand as a single-use event, **only during your own Main phases**, with the effect shown on that suit's Ace in your deck. Playing an Ace uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A spent Ace counts as an Energy card of its suit.
+- **Aces (A):** Played from hand as a single-use event, **when its timing says**, with the effect shown on that suit's Ace in your deck. Most Aces are played in your own Main phases. An interrupt Ace is played on your opponent's turn instead (see Interrupts). Playing an Ace in your Main phase uses your Energy action and counts as playing an Energy card of its suit. Immediately after its effect resolves, place the Ace face up in the Energy row of its suit's column, where it gives **+1 Attack and +1 Defense** for the rest of the duel. A face-up spent Ace counts as an Energy card of its suit. An interrupt Ace goes face down instead, and gives nothing until you flip it (see Interrupts).
 
 There is no discard pile and no decking out. Every non-Character card played stays in its column's Energy row. If your draw deck runs out, keep playing with your board and hand.
 
@@ -79,13 +79,15 @@ Holds your D20, which tracks your Leader's HP (or track it on the Leader counter
 - **Ready:** turn an exhausted Character upright again (untap it).
 - **In play:** on your board.
 - **HP:** your Leader's hit points, tracked on its D20 or the app's Leader counter.
-- **Energy card:** any card in an Energy row: number cards and spent Aces.
+- **Energy card:** any card in an Energy row: number cards and face-up spent Aces. A face-down Ace isn't an Energy card.
+- **Interrupt:** an Ace or Character ability used on your opponent's turn, in one of the two interrupt windows of their Combat phase (see Interrupts).
+- **Face-down Ace:** an interrupt Ace after use. It gives no stats until you flip it face up with your Energy action.
 
 ## Turn Sequence
 
 Each turn you get two actions, and each is **once per turn across both Main phases**, not once per Main phase:
 
-- **Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below).
+- **Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below), and so does **flipping a face-down Ace** (see Interrupts).
 - **Character action:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
 
 For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still take your Character action in either Main phase.
@@ -98,7 +100,7 @@ On your turn, first resolve any effects that happen "at the start of your turn".
 4. **Combat phase:** Declare attacks with any of your un-exhausted Characters that don't have summoning sickness.
 5. **Main 2:** Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.
 
-An Ace whose timing is "Your Main Phase." can be played in either Main phase. Aces are never played during your opponent's turn.
+An Ace whose timing is "Your Main Phase." can be played in either Main phase. Interrupt Aces are played only on your opponent's turn (see Interrupts).
 
 ### Recruit
 
@@ -123,8 +125,8 @@ For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energ
 
 **Combat** means your Combat phase. It uses attacker and blocker resolution:
 
-1. **Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now.
-2. **Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat.
+1. **Declare attackers:** Exhaust the Characters you are attacking with. Every attack is aimed at the opposing Leader. Effects that happen when a Character attacks happen now. **Interrupt window:** the defending player may then use interrupts that happen "when an opposing Character attacks".
+2. **Declare blockers:** The defending player may assign any of their un-exhausted Characters to block attackers. Each blocker blocks one attacker unless a card says otherwise, and several blockers may block the same attacker. Blocking doesn't exhaust a Character. An attacker with at least one blocker stays **blocked** for the rest of combat, even if all its blockers leave combat. **Interrupt window:** the defending player may then use interrupts that happen "after blockers are declared".
 3. **Resolve damage:** All combat damage is dealt at the same time.
    - **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.
    - **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.
@@ -137,6 +139,25 @@ For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energ
 - **Until end of combat:** until the current Combat phase ends.
 - **Until end of turn:** until the current turn ends.
 - **Until your next turn:** through your opponent's next turn, ending at the start of your next turn.
+
+## Interrupts
+
+An **interrupt** is an Ace or a Character ability used during your opponent's Combat phase, at one of two moments called **interrupt windows**:
+
+- **When an opposing Character attacks:** after your opponent declares attackers, before blockers are declared.
+- **After blockers are declared:** after blockers are declared, before damage is dealt.
+
+Interrupts are used only in these two windows. You can't interrupt during your opponent's Main phases or at any other time.
+
+- **Only the defending player interrupts.** Interrupts are used only during your opponent's turn, never your own, so your opponent can't respond to your interrupt. If you use several interrupts in one window, you choose their order.
+- **An Ace's timing decides when it's played.** An Ace whose timing names an interrupt window, such as "After blockers are declared.", is an **interrupt Ace**: you play it only in that window, never in your own Main phase. An Ace with the timing "Your Main Phase.", or no timing, is played only in your own Main phases.
+- **One interrupt Ace per opponent's turn.** You can play at most one interrupt Ace during each of your opponent's turns.
+- **No action cost.** Playing an interrupt Ace doesn't use your Energy action or your Character action, on either player's turn. It doesn't count as playing an Energy card.
+- **Face down after use.** Immediately after an interrupt Ace's effect resolves, place it **face down** in the Energy row of its suit's column. A face-down Ace gives no stats and isn't an Energy card. If the Character in its column is defeated, the face-down Ace stays in the Energy row, like other Energy cards.
+- **Flipping.** In any of your own Main phases, you may use your Energy action, or an extra Energy play granted by an ability, to flip one face-down Ace face up. It becomes a spent Ace: it gives **+1 Attack and +1 Defense** and counts as an Energy card of its suit. Flipping counts as playing an Energy card of its suit. Flipping is optional, and an Ace you never flip stays face down.
+- **Interrupting Character abilities.** A Character ability that names an interrupt window is used only in that window, on your opponent's turn. A blocking Character can't be exhausted to pay for an ability. The one-interrupt-Ace limit doesn't apply to Character abilities.
+
+For example, your opponent attacks with two Characters and you block one with your Clubs Character. After blockers are declared, you play Barricade, an interrupt Ace, and your blocker gets +2 Defense until end of combat. Barricade goes face down in your Clubs Energy row. On your next turn, you may use your Energy action to flip it face up, and your Clubs Character then gets +1 Attack and +1 Defense from it.
 
 ## Winning & Post-Duel Ledger Sync
 
@@ -156,12 +177,14 @@ For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energ
 
 **Actions, once each per turn across both Main phases:**
 
-- **1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.
+- **1 Energy action:** a number card, *or* a Main-phase Ace, *or* flipping a face-down Ace.
 - **1 Character action:** summon a Character or upgrade one (up to 3 face cards).
 
 **Recruit:** uses your Energy action. Reveal 3 of a kind (take a face card of one of their suits) or a same-suit straight of 3 (take a face card of any suit), number cards only, from hand or Energy rows. Search, then shuffle the 3 cards into your deck.
 
-**Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.
+**Interrupts:** only on your opponent's turn, in two windows: when an opposing Character attacks, and after blockers are declared. At most 1 interrupt Ace per opponent's turn. It costs no action, then goes face down (no stats) until you flip it with your Energy action. A blocking Character can't exhaust to pay for an ability.
+
+**Energy:** Even card +1 Attack. Odd card +1 Defense. Face-up spent Ace +1 Attack and +1 Defense.
 
 **Stats:** No stats on the card means 0 Attack / 1 Defense. Total Attack and total Defense can't go above 6. Total Defense 0 means defeated at once.
 

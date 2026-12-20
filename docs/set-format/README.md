@@ -88,8 +88,20 @@ abilities so a set stays easy to learn.
 | `name` | yes | At most 48 characters. |
 | `suit` | yes | As for Characters. |
 | `effect` | yes | `{ "text": "..." }` with an optional `"name"`; text at most 600 characters. |
-| `timing` | no | When the Ace can be played, at most 600 characters. Under the current rules Aces are played only in your own Main phase, so write "Your Main Phase.". |
+| `timing` | no | When the Ace can be played, at most 600 characters. The rules recognise three timings: "Your Main Phase." (the default, also used when `timing` is left out), and the two interrupt windows "When an opposing Character attacks." and "After blockers are declared.". See Interrupts in the game rules. |
 | `tags`, `flavor`, `image` | no | As for Characters. |
+
+#### Designing interrupt Aces
+
+An Ace whose timing names an interrupt window is played on the opponent's turn and costs no
+action: it goes face down afterwards, and its +1 Attack / +1 Defense only arrive when its owner
+spends an Energy action to flip it. Because the effect itself is close to free, keep interrupt
+effects narrow:
+
+- Limit them to one combat or one Character, for example "until end of combat" or "Choose an
+  attacking Character."
+- Make them defensive or a combat trick: extra Defense for blockers, damage prevention.
+- Keep card draw, extra Energy plays and other card advantage on Main-phase Aces.
 
 ### Text
 
@@ -336,10 +348,10 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "id": "shoulder-to-shoulder",
       "name": "Shoulder to Shoulder",
       "suit": "clubs",
-      "timing": "Your Main Phase.",
+      "timing": "After blockers are declared.",
       "effect": {
         "name": "Brace",
-        "text": "Until your next turn, your Characters get +1 Defense while blocking."
+        "text": "Your blocking Characters get +1 Defense until end of combat."
       }
     }
   ]

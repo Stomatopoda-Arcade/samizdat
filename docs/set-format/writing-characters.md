@@ -89,8 +89,28 @@ For example, the demo set's Dock Foreman starts at **2/3**:
 - **Trigger on playing Energy, not on the Energy already in the column.** You play at most one
   Energy card a turn, so the effect stays bounded. An effect that counts every Energy card in the
   column grows all duel and quickly becomes overpowered.
-- **Remember that Aces count:** playing an Ace counts as playing an Energy card of its suit, and a
-  spent Ace is an Energy card.
+- **Remember that Aces count:** playing an Ace in your Main phase, or flipping a face-down
+  interrupt Ace, counts as playing an Energy card of its suit, and a face-up spent Ace is an Energy
+  card. Playing an interrupt Ace doesn't count, and a face-down Ace isn't an Energy card.
+
+## Interrupting abilities
+
+A Character ability can be used on the opponent's turn by naming one of the two interrupt windows
+from the rules: "When an opposing Character attacks" or "After blockers are declared". For
+example:
+
+| Tier | Text |
+| --- | --- |
+| Tier 1 | After blockers are declared, you may exhaust this Character. If you do, prevent the first 1 damage dealt to your Leader this combat. |
+
+- **Pay by exhausting the Character.** Interrupting abilities don't use an action, so give them a
+  cost. Exhausting is the natural one: a blocking Character can't be exhausted to pay for an
+  ability, and a Character that attacked on its owner's turn is still exhausted, so each use means
+  giving up a block or an attack.
+- **Add once-per-turn wording if the effect could repeat.** An ability with no cost, or one that
+  triggers on every attacker, needs "Once per turn" to stay bounded.
+- **The one-Ace limit doesn't apply.** A player can use an interrupting ability and an interrupt
+  Ace in the same turn, so check the two together when a set has both.
 
 ## Checklist
 
@@ -103,3 +123,5 @@ For example, the demo set's Dock Foreman starts at **2/3**:
 - Abilities count only what is visible on the table.
 - A Character that replaces Energy does so completely, has base stats, and triggers when Energy is
   played.
+- An interrupting ability names one of the two interrupt windows, is paid for by exhausting the
+  Character, and says "Once per turn" if it could repeat.

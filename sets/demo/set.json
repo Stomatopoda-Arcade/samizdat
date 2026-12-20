@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -240,10 +240,10 @@
       "id": "hidden-shelter",
       "name": "Hidden Shelter",
       "suit": "hearts",
-      "timing": "Your Main Phase.",
+      "timing": "When an opposing Character attacks.",
       "effect": {
         "name": "Behind the Bookcase",
-        "text": "Choose an opposing Character. Until your next turn, prevent all damage it would deal."
+        "text": "Choose an attacking Character. Prevent all damage it would deal this combat."
       },
       "tags": ["readers"],
       "flavor": "Mind the third step; it creaks."
@@ -263,9 +263,9 @@
       "id": "barricade",
       "name": "Barricade",
       "suit": "clubs",
-      "timing": "Your Main Phase.",
+      "timing": "After blockers are declared.",
       "effect": {
-        "text": "Until your next turn, your Characters get +2 Defense while blocking."
+        "text": "Your blocking Characters get +2 Defense until end of combat."
       },
       "tags": ["workers"],
       "flavor": "Cobblestones make poor reading but fine walls."
