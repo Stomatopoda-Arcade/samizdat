@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -74,20 +74,22 @@
       "id": "reading-circle",
       "name": "Reading Circle",
       "suit": "hearts",
+      "baseAttack": 1,
+      "baseDefense": 4,
       "tags": ["readers"],
       "flavor": "One copy, twelve readers, one candle.",
       "abilities": {
         "tier1": {
           "name": "Pass It On",
-          "text": "At the start of your turn, your Leader regains 1 HP."
+          "text": "Energy cards in the Reading Circle's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Hearts, your Leader regains 1 HP."
         },
         "tier2": {
           "name": "Pass It On II",
-          "text": "At the start of your turn, your Leader regains another 1 HP (2 in total)."
+          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (2 in total)."
         },
         "tier3": {
           "name": "Pass It On III",
-          "text": "At the start of your turn, your Leader regains another 1 HP (3 in total)."
+          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (3 in total)."
         }
       },
       "leader": {

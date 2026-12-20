@@ -36,7 +36,8 @@ Instead, write abilities that still matter at 6/6:
 - **Extra damage.** Extra damage is added to the damage a Character deals. It isn't Attack, it
   isn't tracked on the dice and the cap doesn't limit it: a Character with 6 Attack and 3 extra
   damage deals 9. A Character that deals no damage, such as one with 0 Attack, deals no extra
-  damage. The demo set's Street Crier and Kitchen Poet use it.
+  damage. The demo set's Street Crier and Kitchen Poet use it, and the example set's Letter Writer
+  gives it to the Character in another column when you play Energy there.
 - **Damage prevention,** such as the demo set's Paper Smuggler: "Prevent the first 1 damage dealt
   to the Paper Smuggler each turn."
 - **Card draw and Leader HP,** such as the Night Courier and the Reading Circle.
@@ -57,9 +58,9 @@ total in brackets so nobody has to add it up:
 
 | Tier | Text |
 | --- | --- |
-| Tier 1 | At the start of your turn, your Leader regains 1 HP. |
-| Tier 2 | At the start of your turn, your Leader regains another 1 HP (2 in total). |
-| Tier 3 | At the start of your turn, your Leader regains another 1 HP (3 in total). |
+| Tier 1 | Energy cards in the Reading Circle's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Hearts, your Leader regains 1 HP. |
+| Tier 2 | When you play an Energy card in Hearts, your Leader regains another 1 HP (2 in total). |
+| Tier 3 | When you play an Energy card in Hearts, your Leader regains another 1 HP (3 in total). |
 
 - **Keep each step to +1.** Doubling per tier, or bigger jumps, makes fully upgraded Characters
   overpowered.
@@ -85,6 +86,9 @@ For example, the demo set's Dock Foreman starts at **2/3**:
 | Tier 1 | Energy cards in the Dock Foreman's column, odd or even, don't change its Attack or Defense. Instead, when you play an Energy card in Clubs, deal 1 damage to the opposing Leader. |
 | Tier 2 | When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (2 in total). |
 | Tier 3 | When you play an Energy card in Clubs, deal another 1 damage to the opposing Leader (3 in total). |
+
+The demo set's Reading Circle uses the same pattern for healing: it starts at **1/4**, and when
+you play an Energy card in Hearts, your Leader regains 1 HP (up to 3 at Tier 3).
 
 - **Trigger on playing Energy, not on the Energy already in the column.** You play at most one
   Energy card a turn, so the effect stays bounded. An effect that counts every Energy card in the

@@ -247,15 +247,15 @@ messaging app, email or a USB cable all work. The recipient saves it to their de
       "abilities": {
         "tier1": {
           "name": "Dear Friend",
-          "text": "When you play an Energy card in Hearts, your Leader regains 1 HP."
+          "text": "When you play an Energy card in a column other than the Letter Writer's, the Character in that column deals 1 extra damage until end of turn."
         },
         "tier2": {
           "name": "Dear Friend II",
-          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (2 in total)."
+          "text": "When you play an Energy card in a column other than the Letter Writer's, the Character in that column deals another 1 extra damage until end of turn (2 in total)."
         },
         "tier3": {
           "name": "Dear Friend III",
-          "text": "When you play an Energy card in Hearts, your Leader regains another 1 HP (3 in total)."
+          "text": "When you play an Energy card in a column other than the Letter Writer's, the Character in that column deals another 1 extra damage until end of turn (3 in total)."
         }
       },
       "leader": {
