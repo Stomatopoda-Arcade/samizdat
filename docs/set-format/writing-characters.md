@@ -20,6 +20,30 @@ column (even cards +1 Attack, odd cards +1 Defense, spent Aces +1/+1).
   [Replacing Energy](#replacing-energy)). Without Energy bonuses it needs stats of its own.
 - **Never start a Character at 0 Defense.** The rules defeat a Character with 0 total Defense
   as soon as it is summoned, so the format rejects a `baseDefense` below 1.
+- **Keep base stats at 6 or less.** The rules cap total Attack and total Defense at 6, so the
+  format rejects a base stat above 6.
+
+## Prefer extra damage to stat bonuses
+
+A Character's total Attack and total Defense can't go above 6, so two dice are always enough to
+track it. Energy alone already reaches that cap: a 0/1 Character with every card of its suit in
+its column has five even cards and the Ace (6 Attack), and its base 1 plus four odd cards and the
+Ace (6 Defense). A flat bonus such as "+1 Attack" or "+1 Defense" helps early on but does nothing
+once a column is full, so a Tier 3 stat bonus is often wasted.
+
+Instead, write abilities that still matter at 6/6:
+
+- **Extra damage.** Extra damage is added to the damage a Character deals. It isn't Attack, it
+  isn't tracked on the dice and the cap doesn't limit it: a Character with 6 Attack and 3 extra
+  damage deals 9. A Character that deals no damage, such as one with 0 Attack, deals no extra
+  damage. The demo set's Street Crier and Kitchen Poet use it.
+- **Damage prevention,** such as the demo set's Paper Smuggler: "Prevent the first 1 damage dealt
+  to the Paper Smuggler each turn."
+- **Card draw and Leader HP,** such as the Night Courier and the Reading Circle.
+
+A stat bonus is still fine on a Character meant to be strong early, and limited by a condition
+players can see, like the demo set's Typesetter ("while it is not exhausted") and Ink Chemist
+("while you have a Spades Character in play"). Keep these to one or two per set.
 
 ## One ability, three tiers
 
@@ -40,7 +64,9 @@ total in brackets so nobody has to add it up:
 - **Keep each step to +1.** Doubling per tier, or bigger jumps, makes fully upgraded Characters
   overpowered.
 - **Name the tiers after the ability:** "Pass It On", "Pass It On II", "Pass It On III".
-- **Choose effects that scale with a number:** stat bonuses, damage, HP regained, cards drawn.
+- **Choose effects that scale with a number:** extra damage, damage prevented, damage to the
+  opposing Leader, HP regained, cards drawn. Stat bonuses scale too, but the cap of 6 limits them
+  (see [Prefer extra damage to stat bonuses](#prefer-extra-damage-to-stat-bonuses)).
   Effects that are on or off ("can't be blocked", "ready another Character when summoned") don't
   have a natural Tier 2 or 3; save them for Leader abilities or Aces.
 - **Count things players can see:** Energy cards in a column, Characters in play, exhausted
@@ -68,7 +94,10 @@ For example, the demo set's Dock Foreman starts at **2/3**:
 
 ## Checklist
 
-- Most Characters use the default 0/1; base stats are a rare exception, and Defense is never 0.
+- Most Characters use the default 0/1; base stats are a rare exception, at most 6, and Defense is
+  never 0.
+- Abilities favour extra damage and other effects that still matter at 6/6; flat stat bonuses are
+  kept to one or two per set.
 - Each Character has one ability whose tiers add +1 each, with totals in brackets.
 - Tiers are named after the ability, with II and III.
 - Abilities count only what is visible on the table.

@@ -66,8 +66,8 @@ recently installed set.
 | `id` | yes | Lowercase letters, digits and `-`; at most 32 characters; unique within the set, across Characters and Aces. |
 | `name` | yes | At most 48 characters, one line. |
 | `suit` | yes | `"spades"`, `"hearts"`, `"diamonds"` or `"clubs"`. |
-| `baseAttack` | no | Whole number from 0 to 20. Defaults to **0**. |
-| `baseDefense` | no | Whole number from 1 to 20. Defaults to **1**. A Character can't start at 0 Defense: the rules would defeat it as soon as it is summoned. |
+| `baseAttack` | no | Whole number from 0 to 6. Defaults to **0**. |
+| `baseDefense` | no | Whole number from 1 to 6. Defaults to **1**. A Character can't start at 0 Defense: the rules would defeat it as soon as it is summoned. |
 | `abilities` | yes | `{ "tier1": ability, "tier2": ability, "tier3": ability }`, all three required. |
 | `leader` | yes | The leader ability. |
 | `tags` | no | Up to 8 tags of at most 24 characters. Players can search by tag. |

@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "title": "Samizdat Rules",
   "sections": [
     {
@@ -48,15 +48,15 @@
             },
             {
               "type": "list_item",
-              "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense.",
+              "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense. A D6 can't show 0, so while a Character has 0 Attack, leave its Attack die off and track it with its Defense die alone.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense.",
+                  "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense. A D6 can't show 0, so while a Character has 0 Attack, leave its Attack die off and track it with its Defense die alone.",
                   "tokens": [
                     {
                       "type": "text",
-                      "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense."
+                      "text": "8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense. A D6 can't show 0, so while a Character has 0 Attack, leave its Attack die off and track it with its Defense die alone."
                     }
                   ]
                 }
@@ -866,11 +866,37 @@
             },
             {
               "type": "list_item",
-              "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. Or use that suit's Attack/Defense counter in the app's Counters.",
+              "text": "**Stat cap:** a Character's total Attack and total Defense can't go above 6. Each total is the lesser of 6 and the sum of its base stat, its Energy and every other effect on it, worked out again whenever any of these change. Bonuses above 6 aren't lost: they stop counting only while the sum is above 6. For example, a Character with 6 Attack from Energy, whose Leader gives it +1 Attack, has 6 total Attack. If you recruit with one of its even Energy cards, the sum drops to 6 and its total Attack is still 6.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. Or use that suit's Attack/Defense counter in the app's Counters.",
+                  "text": "**Stat cap:** a Character's total Attack and total Defense can't go above 6. Each total is the lesser of 6 and the sum of its base stat, its Energy and every other effect on it, worked out again whenever any of these change. Bonuses above 6 aren't lost: they stop counting only while the sum is above 6. For example, a Character with 6 Attack from Energy, whose Leader gives it +1 Attack, has 6 total Attack. If you recruit with one of its even Energy cards, the sum drops to 6 and its total Attack is still 6.",
+                  "tokens": [
+                    {
+                      "type": "strong",
+                      "text": "Stat cap:",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "Stat cap:"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a Character's total Attack and total Defense can't go above 6. Each total is the lesser of 6 and the sum of its base stat, its Energy and every other effect on it, worked out again whenever any of these change. Bonuses above 6 aren't lost: they stop counting only while the sum is above 6. For example, a Character with 6 Attack from Energy, whose Leader gives it +1 Attack, has 6 total Attack. If you recruit with one of its even Energy cards, the sum drops to 6 and its total Attack is still 6."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -884,7 +910,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. Or use that suit's Attack/Defense counter in the app's Counters."
+                      "text": " place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters."
                     }
                   ]
                 }
@@ -2115,7 +2141,7 @@
             },
             {
               "type": "list_item",
-              "text": "**Resolve damage:** All combat damage is dealt at the same time.\n- **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.\n- **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.\n- **Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.",
+              "text": "**Resolve damage:** All combat damage is dealt at the same time.\n- **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.\n- **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.\n- **Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.\n- **Extra damage:** Some effects give a Character **extra damage**, which is added to the damage it deals. Extra damage isn't Attack: it isn't tracked on the Character's dice and the stat cap doesn't limit it. For example, an unblocked Character with 6 total Attack and 3 extra damage deals 9 damage to the opposing Leader. A Character that deals no damage, such as one with 0 total Attack, deals no extra damage. A Character that divides its damage adds its extra damage once, to one Character it deals damage to, chosen by its player.",
               "tokens": [
                 {
                   "type": "text",
@@ -2215,6 +2241,46 @@
                             {
                               "type": "text",
                               "text": " An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "text": "**Extra damage:** Some effects give a Character **extra damage**, which is added to the damage it deals. Extra damage isn't Attack: it isn't tracked on the Character's dice and the stat cap doesn't limit it. For example, an unblocked Character with 6 total Attack and 3 extra damage deals 9 damage to the opposing Leader. A Character that deals no damage, such as one with 0 total Attack, deals no extra damage. A Character that divides its damage adds its extra damage once, to one Character it deals damage to, chosen by its player.",
+                      "tokens": [
+                        {
+                          "type": "text",
+                          "text": "**Extra damage:** Some effects give a Character **extra damage**, which is added to the damage it deals. Extra damage isn't Attack: it isn't tracked on the Character's dice and the stat cap doesn't limit it. For example, an unblocked Character with 6 total Attack and 3 extra damage deals 9 damage to the opposing Leader. A Character that deals no damage, such as one with 0 total Attack, deals no extra damage. A Character that divides its damage adds its extra damage once, to one Character it deals damage to, chosen by its player.",
+                          "tokens": [
+                            {
+                              "type": "strong",
+                              "text": "Extra damage:",
+                              "tokens": [
+                                {
+                                  "type": "text",
+                                  "text": "Extra damage:"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "text": " Some effects give a Character "
+                            },
+                            {
+                              "type": "strong",
+                              "text": "extra damage",
+                              "tokens": [
+                                {
+                                  "type": "text",
+                                  "text": "extra damage"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "text": ", which is added to the damage it deals. Extra damage isn't Attack: it isn't tracked on the Character's dice and the stat cap doesn't limit it. For example, an unblocked Character with 6 total Attack and 3 extra damage deals 9 damage to the opposing Leader. A Character that deals no damage, such as one with 0 total Attack, deals no extra damage. A Character that divides its damage adds its extra damage once, to one Character it deals damage to, chosen by its player."
                             }
                           ]
                         }
@@ -2784,7 +2850,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Stats:** No stats on the card means 0 Attack / 1 Defense. Total Defense 0 means defeated at once.",
+          "text": "**Stats:** No stats on the card means 0 Attack / 1 Defense. Total Attack and total Defense can't go above 6. Total Defense 0 means defeated at once.",
           "tokens": [
             {
               "type": "strong",
@@ -2798,7 +2864,7 @@
             },
             {
               "type": "text",
-              "text": " No stats on the card means 0 Attack / 1 Defense. Total Defense 0 means defeated at once."
+              "text": " No stats on the card means 0 Attack / 1 Defense. Total Attack and total Defense can't go above 6. Total Defense 0 means defeated at once."
             }
           ]
         },
@@ -2872,6 +2938,22 @@
                     {
                       "type": "text",
                       "text": "Several blockers, or one blocker on several attackers: its player divides the damage."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "text": "Extra damage is added to the damage a Character deals. It isn't Attack and isn't limited by the cap of 6. No damage dealt means no extra damage.",
+              "tokens": [
+                {
+                  "type": "text",
+                  "text": "Extra damage is added to the damage a Character deals. It isn't Attack and isn't limited by the cap of 6. No damage dealt means no extra damage.",
+                  "tokens": [
+                    {
+                      "type": "text",
+                      "text": "Extra damage is added to the damage a Character deals. It isn't Attack and isn't limited by the cap of 6. No damage dealt means no extra damage."
                     }
                   ]
                 }

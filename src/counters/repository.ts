@@ -1,7 +1,7 @@
 import type { Db } from '@/db';
 import { SUITS } from '@/sets/schema';
 
-import { resetCounters, type CounterState } from './model';
+import { clampSuitStat, resetCounters, type CounterState } from './model';
 
 interface Row {
   leader: number;
@@ -17,7 +17,10 @@ interface Row {
 
 const COLUMNS = ['leader', ...SUITS.flatMap((s) => [`${s}_attack`, `${s}_defense`])] as const;
 
-/** The saved counters, or fresh counters when none have been saved. */
+/**
+ * The saved counters, or fresh counters when none have been saved. Suit values saved above the
+ * stat cap, before it existed, load as 6.
+ */
 export async function loadCounters(db: Db): Promise<CounterState> {
   const row = await db.getFirstAsync<Row>(
     `SELECT ${COLUMNS.join(', ')} FROM counters WHERE id = 1`,
@@ -27,8 +30,8 @@ export async function loadCounters(db: Db): Promise<CounterState> {
   state.leader = row.leader;
   for (const suit of SUITS) {
     state.suits[suit] = {
-      attack: row[`${suit}_attack`],
-      defense: row[`${suit}_defense`],
+      attack: clampSuitStat(row[`${suit}_attack`]),
+      defense: clampSuitStat(row[`${suit}_defense`]),
     };
   }
   return state;

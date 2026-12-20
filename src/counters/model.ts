@@ -7,6 +7,9 @@ import { SUITS, type Suit } from '@/sets/schema';
 
 export const LEADER_MAX = 20;
 
+/** The rules cap a Character's total Attack and total Defense at 6. */
+export const STAT_MAX = 6;
+
 /** A Character whose card gives no stats has 0 Attack and 1 Defense. */
 export const DEFAULT_SUIT: Readonly<SuitCounter> = { attack: 0, defense: 1 };
 
@@ -35,7 +38,12 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Adds `delta` to one suit's Attack or Defense, never below 0. */
+/** Keeps a suit's Attack or Defense value between 0 and 6. */
+export function clampSuitStat(value: number): number {
+  return clamp(value, 0, STAT_MAX);
+}
+
+/** Adds `delta` to one suit's Attack or Defense, kept between 0 and 6. */
 export function stepSuit(
   state: CounterState,
   suit: Suit,
@@ -43,7 +51,7 @@ export function stepSuit(
   delta: number,
 ): CounterState {
   const current = state.suits[suit];
-  const next = Math.max(0, current[stat] + delta);
+  const next = clampSuitStat(current[stat] + delta);
   if (next === current[stat]) return state;
   return { ...state, suits: { ...state.suits, [suit]: { ...current, [stat]: next } } };
 }

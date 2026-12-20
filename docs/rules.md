@@ -1,5 +1,5 @@
 ---
-version: 1.5.0
+version: 1.6.0
 ---
 
 # Samizdat Rules
@@ -8,7 +8,7 @@ version: 1.5.0
 
 - 2 standard 54-card decks: 52 standard cards plus at least 1 Joker per player.
 - 2 twenty-sided dice (D20), 1 per player, for tracking Leader HP.
-- 8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense.
+- 8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense. A D6 can't show 0, so while a Character has 0 Attack, leave its Attack die off and track it with its Defense die alone.
 - The Samizdat app installed on both players' phones.
 
 Instead of dice, you can use the **Counters** in the app's Duel tab, with or without a duel in progress. They have a Leader HP counter that starts at 20, and an Attack/Defense counter for each suit that starts at 0/1. Each player uses the counters on their own phone.
@@ -54,7 +54,8 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 
 - Each Character has a **base Attack** and **base Defense**, set on its card. A card that gives no stats has **0 Attack and 1 Defense**.
 - A Character's **total Attack** and **total Defense** are its base stats plus the Energy in its column.
-- **Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. Or use that suit's Attack/Defense counter in the app's Counters.
+- **Stat cap:** a Character's total Attack and total Defense can't go above 6. Each total is the lesser of 6 and the sum of its base stat, its Energy and every other effect on it, worked out again whenever any of these change. Bonuses above 6 aren't lost: they stop counting only while the sum is above 6. For example, a Character with 6 Attack from Energy, whose Leader gives it +1 Attack, has 6 total Attack. If you recruit with one of its even Energy cards, the sum drops to 6 and its total Attack is still 6.
+- **Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.
 - A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.
 
 ### Bottom Row: Energy (2–10 and Aces)
@@ -128,6 +129,7 @@ For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energ
    - **Unblocked attackers** deal damage equal to their total Attack to the opposing Leader's HP.
    - **Blocked attackers** deal damage equal to their total Attack to their blockers, and each blocker deals damage equal to its total Attack to the attacker it blocks. A blocked attacker never deals damage to the Leader.
    - **Dividing damage:** An attacker with several blockers divides its damage among them as its player chooses. A Character blocking several attackers divides its damage among them the same way.
+   - **Extra damage:** Some effects give a Character **extra damage**, which is added to the damage it deals. Extra damage isn't Attack: it isn't tracked on the Character's dice and the stat cap doesn't limit it. For example, an unblocked Character with 6 total Attack and 3 extra damage deals 9 damage to the opposing Leader. A Character that deals no damage, such as one with 0 total Attack, deals no extra damage. A Character that divides its damage adds its extra damage once, to one Character it deals damage to, chosen by its player.
 4. **Defeat:** Damage stays on a Character until end of turn. A Character is defeated as soon as it has taken damage greater than or equal to its total Defense this turn. A Character with 0 Attack deals no damage, so a Character with 1 or more total Defense blocked by it isn't defeated. Shuffle only the defeated Character's face cards back into their owner's draw deck. The Energy cards and spent Aces in that column stay in play for the next Character summoned in that suit.
 
 **How long effects last:**
@@ -161,13 +163,14 @@ For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energ
 
 **Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.
 
-**Stats:** No stats on the card means 0 Attack / 1 Defense. Total Defense 0 means defeated at once.
+**Stats:** No stats on the card means 0 Attack / 1 Defense. Total Attack and total Defense can't go above 6. Total Defense 0 means defeated at once.
 
 **Combat:**
 
 - Unblocked: total Attack goes to the opposing Leader.
 - Blocked: attacker and blockers trade total Attack at the same time. A blocked attacker never hits the Leader.
 - Several blockers, or one blocker on several attackers: its player divides the damage.
+- Extra damage is added to the damage a Character deals. It isn't Attack and isn't limited by the cap of 6. No damage dealt means no extra damage.
 - Damage lasts until end of turn. Defeated when damage ≥ total Defense. Its face cards shuffle back into the deck; its Energy stays.
 
 **Leader:** Starts at 20 HP, never above 20. Not one of your Characters.

@@ -39,6 +39,15 @@ describe('set schema', () => {
     });
   });
 
+  it('accepts base stats at the cap of 6', () => {
+    const chars = manifest().characters.map((c) => ({ ...c, baseAttack: 6, baseDefense: 6 }));
+    const result = validateManifest(manifest({ characters: chars }));
+    expect(result.ok && result.manifest.characters[0]).toMatchObject({
+      baseAttack: 6,
+      baseDefense: 6,
+    });
+  });
+
   it('accepts every optional field', () => {
     const result = validateManifest(
       manifest({
@@ -151,6 +160,15 @@ describe('set schema', () => {
       );
     });
 
+    it.each([['baseAttack'], ['baseDefense']])('rejects a %s of 7, above the cap', (field) => {
+      expectIssue(
+        withCharacter({ [field]: 7 }),
+        `characters[1].${field}`,
+        /must be at most 6/,
+        card,
+      );
+    });
+
     it('names the card and a missing leader ability', () => {
       expectIssue(withCharacter({}, 'leader'), 'characters[1].leader', /required/, card);
     });
@@ -160,7 +178,7 @@ describe('set schema', () => {
       ['id', { id: 'x'.repeat(33) }],
       ['id', { id: 'dots.not.allowed' }],
       ['suit', { suit: 'stars' }],
-      ['baseAttack', { baseAttack: 21 }],
+      ['baseAttack', { baseAttack: 7 }],
       ['baseAttack', { baseAttack: -1 }],
       ['baseDefense', { baseDefense: 1.5 }],
       ['baseDefense', { baseDefense: '2' }],

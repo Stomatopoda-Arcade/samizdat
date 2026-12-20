@@ -32,7 +32,8 @@ export const LIMITS = {
   minStat: 0,
   /** A Character can't start at 0 Defense: the rules would defeat it on summoning. */
   minDefense: 1,
-  maxStat: 20,
+  /** The rules cap a Character's total Attack and total Defense at 6. */
+  maxStat: 6,
 } as const;
 
 export const DEFAULT_BASE_ATTACK = 0;

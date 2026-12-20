@@ -28,6 +28,13 @@ describe('counters repository', () => {
     expect(await loadCounters(db)).toEqual(state);
   });
 
+  it('loads suit values saved above 6 as 6', async () => {
+    await saveCounters(db, resetCounters());
+    await db.runAsync('UPDATE counters SET diamonds_attack = 8, diamonds_defense = 3 WHERE id = 1');
+    const loaded = await loadCounters(db);
+    expect(loaded.suits.diamonds).toEqual({ attack: 6, defense: 3 });
+  });
+
   it('keeps a single row when saved twice', async () => {
     await saveCounters(db, stepLeader(resetCounters(), -1));
     const latest = stepLeader(resetCounters(), -5);

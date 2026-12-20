@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -104,15 +104,15 @@
       "abilities": {
         "tier1": {
           "name": "Small Verses",
-          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets +1 Attack until end of turn."
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet deals 1 extra damage this turn."
         },
         "tier2": {
           "name": "Small Verses II",
-          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets another +1 Attack until end of turn (+2 in total)."
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet deals another 1 extra damage this turn (2 in total)."
         },
         "tier3": {
           "name": "Small Verses III",
-          "text": "When you play an Energy card in Hearts, the Kitchen Poet gets another +1 Attack until end of turn (+3 in total)."
+          "text": "When you play an Energy card in Hearts, the Kitchen Poet deals another 1 extra damage this turn (3 in total)."
         }
       },
       "leader": {
@@ -129,15 +129,15 @@
       "abilities": {
         "tier1": {
           "name": "False Bottom",
-          "text": "The Paper Smuggler gets +1 Defense for each Diamonds Energy card in its column."
+          "text": "Prevent the first 1 damage dealt to the Paper Smuggler each turn."
         },
         "tier2": {
           "name": "False Bottom II",
-          "text": "The Paper Smuggler gets another +1 Defense for each Diamonds Energy card in its column (+2 each in total)."
+          "text": "Prevent another 1 damage dealt to the Paper Smuggler each turn (2 in total)."
         },
         "tier3": {
           "name": "False Bottom III",
-          "text": "The Paper Smuggler gets another +1 Defense for each Diamonds Energy card in its column (+3 each in total)."
+          "text": "Prevent another 1 damage dealt to the Paper Smuggler each turn (3 in total)."
         }
       },
       "leader": {

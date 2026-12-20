@@ -58,7 +58,7 @@ describe('set format docs', () => {
     expect(validate({ ...manifest(), colour: 'red' })).toBe(false);
     expect(validate(manifest({ id: 'Bad Id' }))).toBe(false);
     expect(validate(manifest({ name: 'two\nlines' }))).toBe(false);
-    const chars = manifest().characters.map((c) => ({ ...c, baseDefense: 21 }));
+    const chars = manifest().characters.map((c) => ({ ...c, baseDefense: 7 }));
     expect(validate(manifest({ characters: chars }))).toBe(false);
   });
 });
