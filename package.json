@@ -65,6 +65,7 @@
     "pdfkit": "^0.21.0",
     "prettier": "^3.10.2",
     "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
@@ -79,7 +80,8 @@
     "set:demo": "tsx --conditions=import scripts/set-pack.ts sets/demo --out assets/sets/demo.zip --no-print",
     "set:schema": "tsx --conditions=import scripts/set-schema.ts",
     "eas-build-post-install": "npm run set:demo && npm run rules:build",
-    "rules:build": "tsx --conditions=import scripts/rules-build.ts"
+    "rules:build": "tsx --conditions=import scripts/rules-build.ts",
+    "rules:pdf": "tsx --conditions=import scripts/rules-pdf.ts"
   },
   "private": true,
   "license": "GPL-3.0-or-later",

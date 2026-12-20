@@ -54,11 +54,14 @@ const target = resolve(values.out ?? join(dirname(folder), `${basename(folder)}.
 // The sheets share the zip's name: `release.zip` → `release.md`, `release.pdf`.
 const sheetBase = target.replace(/\.zip$/i, '');
 
+/** Reads a file of the set by its path in `set.json`, or null if there is none. */
+function readSetFile(path: string): Uint8Array | null {
+  const file = join(folder, ...path.split('/'));
+  return existsSync(file) && statSync(file).isFile() ? new Uint8Array(readFileSync(file)) : null;
+}
+
 async function main() {
-  const result = packSet((path) => {
-    const file = join(folder, ...path.split('/'));
-    return existsSync(file) && statSync(file).isFile() ? new Uint8Array(readFileSync(file)) : null;
-  });
+  const result = packSet(readSetFile);
   if (!result.ok) {
     console.error(`✗ ${result.issues.length} problem${result.issues.length === 1 ? '' : 's'}:`);
     for (const issue of result.issues) console.error(`  - ${formatIssue(issue)}`);
@@ -72,7 +75,9 @@ async function main() {
     const sheet = buildPrintSheet(result.manifest, result.contentHash);
     writeFileSync(`${sheetBase}.md`, renderMarkdown(sheet));
     console.log(`✓ Wrote the print sheet to ${sheetBase}.md`);
-    writeFileSync(`${sheetBase}.pdf`, await renderPdf(sheet, paper));
+    // packSet has already checked that every referenced image exists and is valid.
+    const readImage = (path: string) => readSetFile(path)!;
+    writeFileSync(`${sheetBase}.pdf`, await renderPdf(sheet, paper, { readImage }));
     console.log(
       `✓ Wrote the print sheet to ${sheetBase}.pdf (${paper === 'a4' ? 'A4' : 'US Letter'})`,
     );

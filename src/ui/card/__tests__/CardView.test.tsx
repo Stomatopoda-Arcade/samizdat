@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import type { Card } from '@/sets/schema';
 
@@ -76,5 +77,15 @@ describe('CardView', () => {
     expect(screen.getByTestId('card-frame')).toBeOnTheScreen();
     expect(screen.getByTestId('card-art')).toBeOnTheScreen();
     expect(screen.queryByTestId('card-default-frame')).toBeNull();
+  });
+
+  it('shows art in a full-width 4:3 box, with the suit symbol when there is no art', async () => {
+    await render(<CardView card={character} />);
+    const box = screen.getByTestId('card-art-box');
+    expect(StyleSheet.flatten(box.props.style)).toMatchObject({
+      aspectRatio: 4 / 3,
+      width: '100%',
+    });
+    expect(screen.getAllByText('♥').length).toBeGreaterThan(0);
   });
 });

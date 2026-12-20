@@ -58,7 +58,7 @@ export function CardView({ card, frameUri, artUri }: CardViewProps) {
         </Text>
       </View>
 
-      <View style={[styles.art, { borderColor: accent }]}>
+      <View testID="card-art-box" style={[styles.art, { borderColor: accent }]}>
         {artUri ? (
           <Image
             testID="card-art"
@@ -142,10 +142,11 @@ const styles = StyleSheet.create({
   header: { alignItems: 'center', gap: 2, paddingHorizontal: Spacing.four },
   name: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
   kind: { fontSize: 14, fontWeight: '600' },
+  // A landscape box across the card, as trading card games lay out art: a portrait window on a
+  // portrait card looked like a playing card on a playing card. The printed cards match it.
   art: {
-    aspectRatio: 5 / 7,
-    width: '60%',
-    alignSelf: 'center',
+    aspectRatio: 4 / 3,
+    width: '100%',
     borderRadius: 10,
     borderWidth: 1,
     alignItems: 'center',

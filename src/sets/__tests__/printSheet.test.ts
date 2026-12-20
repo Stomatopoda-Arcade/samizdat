@@ -136,6 +136,71 @@ describe('buildPrintSheet', () => {
     });
   });
 
+  it('carries frame and art paths for the PDF, apart from set text', () => {
+    const sheet = sheetOf({
+      frames: { hearts: 'frames/hearts.png' },
+      characters: [
+        { ...character('spades'), image: 'art/spades.webp' },
+        character('hearts'),
+        character('diamonds'),
+        character('clubs'),
+      ],
+    });
+    expect(sheet.sections.map((s) => s.frame)).toEqual([
+      undefined,
+      'frames/hearts.png',
+      undefined,
+      undefined,
+    ]);
+    expect(sheet.sections[0]!.entries[0]!.art).toBe('art/spades.webp');
+    expect(sheet.sections[0]!.entries[1]!.art).toBeUndefined();
+    const texts = sheetTexts(sheet).map((t) => t.text);
+    expect(texts).not.toContain('art/spades.webp');
+    expect(texts).not.toContain('frames/hearts.png');
+    expect(renderMarkdown(sheet)).not.toMatch(/spades\.webp|hearts\.png/);
+  });
+
+  it("gives a Character's cut-out its stats and four labelled ability names", () => {
+    const entry = sheetOf().sections[0]!.entries[0]!;
+    expect(entry.suit).toBe('spades');
+    expect(entry.cutout.stats).toEqual({ attack: 0, defense: 1 });
+    expect(entry.cutout.text).toBeUndefined();
+    expect(entry.cutout.lines.map((l) => [l.label, l.name?.text])).toEqual([
+      ['Tier 1', 'First'],
+      ['Tier 2', 'Second'],
+      ['Tier 3', 'Third'],
+      ['Leader', 'Lead'],
+    ]);
+    // The same SheetText objects as the fields, so the glyph check sees each name once.
+    expect(entry.cutout.lines[0]!.name).toBe(entry.fields[0]!.name);
+  });
+
+  it("gives an Ace's cut-out its effect name, if any, and its full effect text", () => {
+    const sheet = sheetOf({
+      aces: [
+        { ...ace('spades'), effect: { name: 'Boom', text: 'Deal 1 damage.' } },
+        ace('hearts'),
+        ace('diamonds'),
+        ace('clubs'),
+      ],
+    });
+    const [named, plain] = sheet.sections.map((s) => s.entries[1]!);
+    expect(named!.cutout).toEqual({
+      lines: [
+        {
+          label: 'Effect',
+          name: { text: 'Boom', source: { card: 'spades-ace', field: 'effect.name' } },
+        },
+      ],
+      text: { text: 'Deal 1 damage.', source: { card: 'spades-ace', field: 'effect.text' } },
+    });
+    expect(plain!.cutout).toEqual({
+      lines: [{ label: 'Effect', name: undefined }],
+      text: { text: 'Draw a card.', source: { card: 'hearts-ace', field: 'effect.text' } },
+    });
+    expect(plain!.cutout.stats).toBeUndefined();
+  });
+
   it('records where every piece of text came from', () => {
     const texts = sheetTexts(sheetOf());
     expect(texts[0]!.source).toEqual({ field: 'name' });

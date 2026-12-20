@@ -125,11 +125,14 @@ allowed. Lengths count UTF-16 code units, so an emoji may count as two character
 ## Images
 
 - PNG, JPEG or WebP, identified by content: a text file renamed `.png` is rejected.
-- At most 5 MiB each. Card images are shown portrait at 5:7; 750 × 1050 pixels is a good size.
-- **Frames** are drawn behind the whole card. Leave the middle transparent so text stays
+- At most 5 MiB each.
+- **Frames** are drawn behind the whole card, which is portrait at 5:7 like a playing card;
+  750 × 1050 pixels is a good size. Leave the middle transparent so text stays
   readable in light and dark mode. Without a frame, the app draws a default frame in the
   suit's colour.
-- **Art** is cropped to fill a 5:7 window. Without art, the app shows the suit symbol.
+- **Art** fills a landscape 4:3 box across the top of the card, under its name, as in trading
+  card games; 1200 × 900 pixels is a good size. Art of another shape is cropped around its
+  centre to fit. Without art, the app shows the suit symbol.
 - Keep the whole set small: players share sets over AirDrop, Nearby Share and messaging apps.
 
 ## Limits
@@ -206,8 +209,25 @@ Both list the same things in the same order:
   flavor.
 
 Text appears exactly as written in `set.json`: markup such as `**bold**` isn't applied, and
-line breaks are kept. The sheet is text only, with no art or frames, and prints in black and
-white. In the PDF each card stays on one page when it fits.
+line breaks are kept.
+
+The PDF is styled after the Samizdat logo: typewriter type, ink on white pages, a red accent.
+It adds two things the Markdown sheet leaves out:
+
+- **Card previews.** Each card's entry shows the card's art box beside its text: the art (or
+  the suit symbol) cropped to 4:3, with no frame and no text. Each entry, with its preview,
+  stays on one page when it fits.
+- **A cut-out sheet.** The last pages tile every card at standard playing-card size,
+  63.5 × 88.9 mm (2.5 × 3.5 in), nine to a page, with cut marks around the edges. Each card
+  shows its frame, its name, and its art box across the top. Centred beneath the art come
+  its tags, then for Characters the names of their Tier 1–3 and leader abilities (their text
+  stays in the entries), and for Aces their effect name and full effect text. A Character's
+  base Attack and Defense are in the bottom-right corner, written as `2/3`.
+  Print these pages at **100 % / actual size**, not "fit to page", or the cards come out too
+  small.
+
+Frames and art in PNG, JPEG and WebP all print. Images are scaled to about 300 dpi at card
+size, so large art doesn't bloat the PDF.
 
 Options:
 

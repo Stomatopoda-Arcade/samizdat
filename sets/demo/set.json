@@ -3,7 +3,7 @@
   "format": "samizdat-set",
   "formatVersion": 1,
   "id": "demo.underground-press",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "name": "Underground Press",
   "description": "A small starter set bundled with Samizdat: printers, couriers and readers keeping a forbidden newsletter alive. Two Characters and one Ace in every suit.",
   "authors": ["Samizdat contributors"],
@@ -267,6 +267,7 @@
       "suit": "clubs",
       "timing": "After blockers are declared.",
       "effect": {
+        "name": "Hold the Line",
         "text": "Your blocking Characters get +2 Defense until end of combat."
       },
       "tags": ["workers"],

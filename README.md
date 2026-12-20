@@ -51,6 +51,21 @@ npx tsc --noEmit
 npm test
 ```
 
+### Printing the rules
+
+The game rules live in [`docs/rules.md`](docs/rules.md). To print them:
+
+```sh
+npm run rules:pdf                      # writes dist/samizdat-rules.pdf (A4)
+npm run rules:pdf -- --paper letter    # US Letter
+npm run rules:pdf -- --out rules.pdf   # somewhere else
+```
+
+The PDF uses the same parser as the app's Rules tab, so it always matches the rules version the
+app shows. It isn't committed: run the command again after changing `docs/rules.md`. Set
+creators get a printable sheet of their cards from `npm run set:pack`; see
+[the set format docs](docs/set-format/README.md#printing-a-set).
+
 ### Release builds
 
 Set `SAMIZDAT_RELEASE=1` when building a release. On Android this removes the `INTERNET` permission, so the operating system enforces the no-network rule. Development builds keep it because the Metro dev server needs it.

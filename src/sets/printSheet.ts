@@ -33,21 +33,43 @@ export interface SheetField {
   text: SheetText;
 }
 
+/**
+ * What a cut-out card shows besides its frame, art, name and tags: never a Character's
+ * ability text, which stays in the entries.
+ */
+export interface SheetCutout {
+  /** A Character's base Attack and Defense, shown as `2/3` in the bottom-right corner. */
+  stats?: { attack: number; defense: number };
+  /**
+   * Labelled ability names: Tier 1, Tier 2, Tier 3 and Leader for a Character, or `Effect` and
+   * the effect's name, if it has one, for an Ace.
+   */
+  lines: { label: string; name?: SheetText }[];
+  /** An Ace's effect text, in full, under its effect line. */
+  text?: SheetText;
+}
+
 export interface SheetEntry {
   cardId: string;
   kind: 'character' | 'ace';
+  suit: Suit;
   name: SheetText;
   /** One line such as `Character · ♠ Spades · Attack 0 · Defense 1`. Never contains set text. */
   summary: string;
   tags: SheetText[];
   fields: SheetField[];
   flavor?: SheetText;
+  /** Path of the card's art in the set, for the PDF. Not set text. */
+  art?: string;
+  cutout: SheetCutout;
 }
 
 export interface SheetSection {
   suit: Suit;
   /** Such as `♠ Spades`. */
   heading: string;
+  /** Path of the suit's frame image in the set, for the PDF. Not set text. */
+  frame?: string;
   entries: SheetEntry[];
 }
 
@@ -68,6 +90,8 @@ function cardText(card: string, text: string, field: string): SheetText {
 function common(card: Character | Ace, summary: string) {
   return {
     cardId: card.id,
+    suit: card.suit,
+    art: card.image,
     name: cardText(card.id, card.name, 'name'),
     summary,
     tags: (card.tags ?? []).map((tag, i) => cardText(card.id, tag, `tags[${i}]`)),
@@ -82,15 +106,20 @@ function characterEntry(c: Character): SheetEntry {
     name: cardText(c.id, a.name, `${key}.name`),
     text: cardText(c.id, a.text, `${key}.text`),
   });
+  const fields = [
+    ability('Tier 1', 'abilities.tier1', c.abilities.tier1),
+    ability('Tier 2', 'abilities.tier2', c.abilities.tier2),
+    ability('Tier 3', 'abilities.tier3', c.abilities.tier3),
+    ability('Leader', 'leader', c.leader),
+  ];
   return {
     kind: 'character',
     ...common(c, `Character · ${suit} · Attack ${c.baseAttack} · Defense ${c.baseDefense}`),
-    fields: [
-      ability('Tier 1', 'abilities.tier1', c.abilities.tier1),
-      ability('Tier 2', 'abilities.tier2', c.abilities.tier2),
-      ability('Tier 3', 'abilities.tier3', c.abilities.tier3),
-      ability('Leader', 'leader', c.leader),
-    ],
+    fields,
+    cutout: {
+      stats: { attack: c.baseAttack, defense: c.baseDefense },
+      lines: fields.map((f) => ({ label: f.label, name: f.name })),
+    },
   };
 }
 
@@ -99,18 +128,17 @@ function aceEntry(a: Ace): SheetEntry {
     a.timing === undefined
       ? { text: DEFAULT_ACE_TIMING, source: { card: a.id, field: 'timing' } }
       : cardText(a.id, a.timing, 'timing');
+  const effectName =
+    a.effect.name === undefined ? undefined : cardText(a.id, a.effect.name, 'effect.name');
+  const effectText = cardText(a.id, a.effect.text, 'effect.text');
   return {
     kind: 'ace',
     ...common(a, `Ace · ${SUIT_SYMBOL[a.suit]} ${SUIT_LABEL[a.suit]}`),
     fields: [
       { label: 'Timing', text: timing },
-      {
-        label: 'Effect',
-        name:
-          a.effect.name === undefined ? undefined : cardText(a.id, a.effect.name, 'effect.name'),
-        text: cardText(a.id, a.effect.text, 'effect.text'),
-      },
+      { label: 'Effect', name: effectName, text: effectText },
     ],
+    cutout: { lines: [{ label: 'Effect', name: effectName }], text: effectText },
   };
 }
 
@@ -136,6 +164,7 @@ export function buildPrintSheet(manifest: SetManifest, contentHash: string): Pri
     sections: SUITS.map((suit) => ({
       suit,
       heading: `${SUIT_SYMBOL[suit]} ${SUIT_LABEL[suit]}`,
+      frame: manifest.frames?.[suit],
       entries: [
         ...manifest.characters.filter((c) => c.suit === suit).map(characterEntry),
         ...manifest.aces.filter((a) => a.suit === suit).map(aceEntry),
