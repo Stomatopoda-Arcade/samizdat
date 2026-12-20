@@ -49,16 +49,20 @@
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
+    "@types/pdfkit": "^0.17.7",
     "@types/qrcode": "^1.5.6",
     "@types/react": "~19.3.0",
     "ajv": "^8.20.0",
+    "dejavu-fonts-ttf": "^2.37.3",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "fontkit": "^3.1.1",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
     "marked": "^18.4.1",
+    "pdfkit": "^0.21.0",
     "prettier": "^3.10.2",
     "qrcode": "^1.5.4",
     "tsx": "^4.23.16",
@@ -72,7 +76,7 @@
     "lint": "expo lint",
     "test": "jest",
     "set:pack": "tsx --conditions=import scripts/set-pack.ts",
-    "set:demo": "tsx --conditions=import scripts/set-pack.ts sets/demo --out assets/sets/demo.zip",
+    "set:demo": "tsx --conditions=import scripts/set-pack.ts sets/demo --out assets/sets/demo.zip --no-print",
     "set:schema": "tsx --conditions=import scripts/set-schema.ts",
     "eas-build-post-install": "npm run set:demo && npm run rules:build",
     "rules:build": "tsx --conditions=import scripts/rules-build.ts"
@@ -82,7 +86,7 @@
   "jest": {
     "preset": "jest-expo",
     "transformIgnorePatterns": [
-      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@noble|@scure|cborg|marked))",
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@noble|@scure|cborg|marked|fontkit|restructure|unicode-properties|unicode-trie|brotli|dfa|linebreak|png-js))",
       "/node_modules/react-native-reanimated/plugin/",
       "/node_modules/@react-native/babel-preset/"
     ],

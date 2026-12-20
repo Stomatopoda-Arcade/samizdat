@@ -2,11 +2,11 @@ import { zipSync, type Zippable } from 'fflate';
 
 import { ARCHIVE_LIMITS, readSetArchive, unsafeName } from './archive';
 import { sniffImage } from './image';
-import { MANIFEST_PATH } from './schema';
+import { MANIFEST_PATH, type SetManifest } from './schema';
 import { parseManifestText, referencedImagesOf, validateManifest, type SetIssue } from './validate';
 
 export type PackResult =
-  | { ok: true; zip: Uint8Array; contentHash: string; files: string[] }
+  | { ok: true; zip: Uint8Array; contentHash: string; files: string[]; manifest: SetManifest }
   | { ok: false; issues: SetIssue[] };
 
 // A fixed timestamp keeps the zip byte-for-byte reproducible. (DOS dates start in 1980.)
@@ -16,7 +16,8 @@ const FIXED_MTIME = new Date(1980, 0, 1, 0, 0, 0);
  * Validates a set folder and packs it into a reproducible zip: `set.json` plus referenced
  * files only, sorted by path, maximum compression and fixed timestamps. Uses the same schema,
  * checks and content hash as the app; the zip is read back with the app's importer so a set
- * that packs cleanly always imports cleanly. Throws for files that aren't sets at all.
+ * that packs cleanly always imports cleanly. Throws for files that aren't sets at all. On
+ * success, `manifest` is the validated manifest with defaults filled in, as the app sees it.
  *
  * `readFile` returns a file's bytes by its path inside the folder, or null if it is missing.
  */
@@ -48,5 +49,11 @@ export function packSet(readFile: (path: string) => Uint8Array | null): PackResu
   const zip = zipSync(zippable);
 
   const loaded = readSetArchive(zip);
-  return { ok: true, zip, contentHash: loaded.contentHash, files: paths };
+  return {
+    ok: true,
+    zip,
+    contentHash: loaded.contentHash,
+    files: paths,
+    manifest: loaded.manifest,
+  };
 }

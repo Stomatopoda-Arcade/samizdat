@@ -1,18 +1,6 @@
 import type { Suit } from '@/sets/schema';
 
-export const SUIT_SYMBOL: Record<Suit, string> = {
-  spades: '♠',
-  hearts: '♥',
-  diamonds: '♦',
-  clubs: '♣',
-};
-
-export const SUIT_LABEL: Record<Suit, string> = {
-  spades: 'Spades',
-  hearts: 'Hearts',
-  diamonds: 'Diamonds',
-  clubs: 'Clubs',
-};
+export { SUIT_LABEL, SUIT_SYMBOL } from '@/sets/suits';
 
 /** Default frame colors when a set provides no frame image. */
 export function suitColor(suit: Suit, scheme: 'light' | 'dark'): string {

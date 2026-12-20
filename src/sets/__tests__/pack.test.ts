@@ -45,6 +45,7 @@ describe('demo set', () => {
     const b = packDemo();
     expect(Buffer.from(a.zip).equals(Buffer.from(b.zip))).toBe(true);
     expect(a.contentHash).toBe(readSetArchive(a.zip).contentHash);
+    expect(a.manifest).toEqual(readSetArchive(a.zip).manifest);
     expect(a.files).toEqual([
       'frames/clubs.png',
       'frames/diamonds.png',

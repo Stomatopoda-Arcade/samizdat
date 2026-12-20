@@ -180,14 +180,45 @@ From a checkout of the Samizdat repository (Node.js as pinned in `.nvmrc`):
 
 ```sh
 npm install
-npm run set:pack -- path/to/my-set                     # writes path/to/my-set.zip
+npm run set:pack -- path/to/my-set                     # writes path/to/my-set.zip, .md and .pdf
 npm run set:pack -- path/to/my-set --out my-set.zip
 ```
 
 The folder must contain `set.json` and the images it references. The script validates the set
 with the app's own rules, prints every problem it finds, and writes a reproducible zip containing
 only `set.json` and the referenced files. Packing the same folder twice gives byte-identical
-zips. It prints the content hash the app will show.
+zips. It prints the content hash the app will show. Next to the zip it also writes a print sheet
+of the set's cards (see below). An invalid set writes nothing.
+
+## Printing a set
+
+Players who'd rather not use a phone at the table can print the set instead. `set:pack` writes
+a **print sheet** with the same name as the zip: `my-set.md` (Markdown) and `my-set.pdf`.
+Both list the same things in the same order:
+
+- the set's name, version, universe and short content hash, so players can check the sheet
+  matches the set in the app, plus the description, authors and license if the set has them;
+- every card, grouped by suit (Spades, Hearts, Diamonds, Clubs), Characters first, then Aces,
+  each in `set.json` order;
+- for a Character: suit, base Attack and Defense (defaults filled in), Tier 1–3 abilities,
+  leader ability, tags and flavor;
+- for an Ace: suit, timing ("Your Main Phase." when `timing` is left out), effect, tags and
+  flavor.
+
+Text appears exactly as written in `set.json`: markup such as `**bold**` isn't applied, and
+line breaks are kept. The sheet is text only, with no art or frames, and prints in black and
+white. In the PDF each card stays on one page when it fits.
+
+Options:
+
+```sh
+npm run set:pack -- path/to/my-set --paper letter      # US Letter PDF (the default is A4)
+npm run set:pack -- path/to/my-set --no-print          # only the zip
+```
+
+The PDF can show the suit symbols and Latin, Greek and Cyrillic letters. Characters it can't
+show, such as emoji, appear as empty boxes in the PDF: `set:pack` lists each card and field
+affected, and still packs the set. The Markdown sheet keeps them.
 
 ## Sharing a set
 
