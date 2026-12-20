@@ -33,6 +33,7 @@ Applied after the MVP, from playtesting and rules review.
 | `single-set-decks` | Each deck belongs to one set, chosen when it is created; migration for existing decks | Completed |
 | `rules-clarifications` | Rules gaps found by reviewing the demo set: HP cap, Ace timing, spent Aces as Energy, combat terms, effect durations, consistent wording | Completed |
 | `add-play-counters` | Counters screen in the Duel tab: Leader HP and per-suit Attack/Defense, saved on the device | Completed |
+| `recruit-rule` | Recruit: use your Energy action to trade 3 of a kind or a same-suit straight of 3 number cards for a face card from your deck | Completed |
 
 ## Next: hand-to-hand play — Planned
 

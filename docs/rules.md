@@ -1,5 +1,5 @@
 ---
-version: 1.4.0
+version: 1.5.0
 ---
 
 # Samizdat Rules
@@ -84,7 +84,7 @@ Holds your D20, which tracks your Leader's HP (or track it on the Leader counter
 
 Each turn you get two actions, and each is **once per turn across both Main phases**, not once per Main phase:
 
-- **Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy.
+- **Energy action:** Place a number card from your hand in the Energy row of its suit's column. **Playing an Ace uses this action:** in a turn where you play an Ace, you can't also play a number card as Energy. **Recruiting also uses this action** (see Recruit, below).
 - **Character action:** Place a face card (J, Q, K) in its suit's column, to summon a new Character if the column is empty, or to upgrade the Character there (up to 3 face cards). A newly summoned Character has **summoning sickness** and can't attack until your next turn. Upgrading a Character doesn't give it summoning sickness again.
 
 For example, if you play an Energy card in Main 1, you can't play another Energy card in Main 2. You can still take your Character action in either Main phase.
@@ -98,6 +98,25 @@ On your turn, first resolve any effects that happen "at the start of your turn".
 5. **Main 2:** Take whichever of your actions you didn't take in Main 1. A Character summoned in Main 2 has summoning sickness like any other and can't attack until your next turn.
 
 An Ace whose timing is "Your Main Phase." can be played in either Main phase. Aces are never played during your opponent's turn.
+
+### Recruit
+
+Instead of playing an Energy card, you can use your Energy action to **Recruit**: trade 3 number cards for a face card from your deck. You can recruit only in your own Main phases. Extra Energy plays granted by an ability can't be used to recruit.
+
+1. **Reveal 3 number cards (2–10)** to your opponent, from your hand, your Energy rows, or both. They must form one of these:
+   - **3 of a kind:** 3 cards of the same rank. Search for a face card of any of their 3 suits.
+   - **Straight:** 3 cards of the same suit with consecutive ranks. Search for a face card of any suit.
+2. **Search your deck** for 1 face card (J, Q or K) of a suit the combination allows. Reveal it to your opponent and put it in your hand.
+3. **Put the 3 revealed cards into your deck and shuffle it.**
+
+For example, the 8♠ and 8♥ from your hand and the 8♣ from your Clubs Energy row make 3 of a kind, so you may take a Spades, Hearts or Clubs face card, but not a Diamonds one. The 3♦, 4♦ and 5♦ make a straight, so you may take a face card of any suit.
+
+- **Only number cards.** Aces, spent Aces and face cards can't be used to recruit. A pair isn't enough, and a straight's cards must all share a suit.
+- **Only face cards.** You can't search for an Ace or a number card.
+- **No match:** you may recruit even if no matching face card is left in your deck. You find nothing, and the 3 cards still go into your deck.
+- **Not an Energy play:** recruiting doesn't count as playing an Energy card, so abilities that happen "when you play an Energy card" don't trigger.
+- **Cards from your Energy rows** stop giving their stats as soon as you take them.
+- **Same turn:** you can summon or upgrade with the face card you found in the same turn, using your Character action. You can't recruit in a turn where you play an Ace or a number card as Energy, because all three use the Energy action.
 
 ## Combat Rules
 
@@ -137,6 +156,8 @@ An Ace whose timing is "Your Main Phase." can be played in either Main phase. Ac
 
 - **1 Energy action:** a number card, *or* an Ace. Aces only in your own Main phases.
 - **1 Character action:** summon a Character or upgrade one (up to 3 face cards).
+
+**Recruit:** uses your Energy action. Reveal 3 of a kind (take a face card of one of their suits) or a same-suit straight of 3 (take a face card of any suit), number cards only, from hand or Energy rows. Search, then shuffle the 3 cards into your deck.
 
 **Energy:** Even card +1 Attack. Odd card +1 Defense. Spent Ace +1 Attack and +1 Defense.
 

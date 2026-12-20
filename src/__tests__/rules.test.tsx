@@ -75,5 +75,7 @@ describe('Rules tab', () => {
     expect(screen.getByText(/once each per turn across both Main phases/)).toBeOnTheScreen();
     expect(screen.getByText(/1 Energy action:/)).toBeOnTheScreen();
     expect(screen.getByText(/1 Character action:/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Recruit:/)).toBeOnTheScreen();
+    expect(screen.getByText(/3 of a kind .* same-suit straight of 3/)).toBeOnTheScreen();
   });
 });
