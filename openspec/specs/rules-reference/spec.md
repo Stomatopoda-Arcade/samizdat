@@ -67,7 +67,7 @@ The bundled rules SHALL state that a turn is Ready, Draw, Main 1, Combat, Main 2
 - **THEN** the rules state it can be played in either Main phase
 
 ### Requirement: Agreed rules clarifications
-The bundled rules SHALL state that: an Ace is played when its timing says; a Main-phase Ace uses that turn's Energy action; a deck is one Leader, one Character per suit and one Ace per suit with no Character repeated, Leader included; the Leader contributes only its leader ability; duels compare set content hashes; in free play each deck uses cards from a single set, from any universe, and the two players' sets may differ.
+The bundled rules SHALL state that: an Ace is played when its timing says; a Main-phase Ace uses that turn's Energy action; a deck is one Leader, one Character per suit and one Ace per suit with no Character repeated, Leader included; the Leader contributes only its leader ability; players show each other their decks before a duel; in free play each deck uses cards from a single set, from any universe, and the two players' sets may differ.
 
 #### Scenario: Ace timing question
 - **WHEN** a player looks up whether a Main-phase Ace and an Energy card can both be played in one turn
@@ -212,20 +212,23 @@ The bundled rules SHALL state that a Character with 0 total Defense is defeated 
 - **WHEN** a player looks up whether an ability that replaces being defeated saves a Character with 0 total Defense
 - **THEN** the rules state it doesn't, and the Character is defeated
 
-### Requirement: Dice and app counters for tracking
-The bundled rules SHALL list, in Required Supplies, one D20 per player for Leader HP and eight D6 per player, two per Character, for its Attack and Defense. They SHALL state that the app's Counters can be used instead of any of these dice, and that a Character with 0 Attack can be tracked with its Defense die alone.
+### Requirement: App and paper treated equally
+The bundled rules SHALL read correctly whether players use the app or printed material. They SHALL mention the app only where players need a tool (card text and recording the result), and each mention SHALL give the paper alternative alongside it.
+
+#### Scenario: Playing from printouts
+- **WHEN** a player without the app reads the printed rules
+- **THEN** every step can be followed with the cards, dice and printed card text
+
+### Requirement: Dice for tracking
+The bundled rules SHALL list, in What You Need, one D20 per player for Leader HP and eight D6 per player, two per Character, for its Attack and Defense. They SHALL state that a Character with 0 Attack can be tracked with its Defense die alone.
 
 #### Scenario: Checking supplies
-- **WHEN** a player reads Required Supplies
+- **WHEN** a player reads What You Need
 - **THEN** it lists 1 D20 per player for Leader HP and 8 D6 per player, 2 for each Character's Attack and Defense
-
-#### Scenario: Playing without dice
-- **WHEN** a player looks up whether they need dice
-- **THEN** the rules state that the Counters in the app's Duel tab can be used instead of dice
 
 #### Scenario: Tracking a Character's stats
 - **WHEN** a player looks up how to track a Character's total Attack and Defense
-- **THEN** the rules state they can use 2 D6 on the Character or that suit's counter in the app
+- **THEN** the rules state they place 2 D6 on the Character, one for each total
 
 #### Scenario: Tracking 0 Attack
 - **WHEN** a player looks up how to show 0 Attack, which a D6 can't show

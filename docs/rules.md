@@ -1,21 +1,19 @@
 ---
-version: 1.7.0
+version: 1.7.1
 ---
 
 # Samizdat Rules
 
-## Required Supplies
+## What You Need
 
 - 2 standard 54-card decks: 52 standard cards plus at least 1 Joker per player.
 - 2 twenty-sided dice (D20), 1 per player, for tracking Leader HP.
 - 8 six-sided dice (D6) per player, 2 for each of your Characters: one tracks its Attack and the other its Defense. A D6 can't show 0, so while a Character has 0 Attack, leave its Attack die off and track it with its Defense die alone.
-- The Samizdat app installed on both players' phones.
-
-Instead of dice, you can use the **Counters** in the app's Duel tab, with or without a duel in progress. They have a Leader HP counter that starts at 20, and an Attack/Defense counter for each suit that starts at 0/1. Each player uses the counters on their own phone.
+- The card text for both players' decks, in the Samizdat app or on printed set sheets.
 
 ## Decks
 
-Each player brings a **deck**, built in the app's Decks tab. A deck tells you what the cards in your physical deck do:
+Each player brings a **deck**, chosen before the duel:
 
 - **1 Leader:** any Character, from any suit. Your Joker stands in for it.
 - **1 Character per suit** (♠ Spades, ♥ Hearts, ♦ Diamonds, ♣ Clubs). That suit's face cards (J, Q, K) stand in for it.
@@ -25,13 +23,13 @@ Decks are **singleton**: no Character may appear in a deck more than once, and t
 
 The **Leader** contributes only its **leader ability**. Its Tier 1, Tier 2 and Tier 3 abilities and its base stats are not used.
 
-**Free play:** each deck uses cards from a **single set**, from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards installed, can be used in a duel. The Decks tab still saves decks that mix sets, but they can't be taken into a duel.
+**Free play:** each deck uses cards from a **single set**, from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards, can be used in a duel.
 
 ## Pre-Duel Handshake & Setup
 
-1. **Loadout selection:** In the app, each player chooses the deck they will play.
-2. **QR scan:** Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen.
-3. **Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts.
+1. **Loadout selection:** Each player chooses the deck they will play.
+2. **Compare decks:** Players show each other their decks, including the Leader ability and suit abilities.
+3. **Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside.
 4. **Shuffle and cut:** Each player shuffles their remaining 52-card deck, then offers it to their opponent to cut.
 5. **Decide who goes first:** Each player rolls their D20, and ties re-roll. The high roller chooses to go first or second.
 6. **Opening hand:** Both players draw 7 cards.
@@ -55,7 +53,7 @@ Each player's board has 1 **Leader Zone** and a grid of 2 rows × 4 columns, one
 - Each Character has a **base Attack** and **base Defense**, set on its card. A card that gives no stats has **0 Attack and 1 Defense**.
 - A Character's **total Attack** and **total Defense** are its base stats plus the Energy in its column.
 - **Stat cap:** a Character's total Attack and total Defense can't go above 6. Each total is the lesser of 6 and the sum of its base stat, its Energy and every other effect on it, worked out again whenever any of these change. Bonuses above 6 aren't lost: they stop counting only while the sum is above 6. For example, a Character with 6 Attack from Energy, whose Leader gives it +1 Attack, has 6 total Attack. If you recruit with one of its even Energy cards, the sum drops to 6 and its total Attack is still 6.
-- **Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.
+- **Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone.
 - A Character whose total Defense is 0 is **defeated immediately**, for example when it is summoned with 0 Defense and no Energy. No ability can prevent this defeat.
 
 ### Bottom Row: Energy (2–10 and Aces)
@@ -68,7 +66,7 @@ There is no discard pile and no decking out. Every non-Character card played sta
 
 ### Leader Zone (Joker)
 
-Holds your D20, which tracks your Leader's HP (or track it on the Leader counter in the app's Counters), and applies your Leader's **leader ability** throughout the duel.
+Holds your D20, which tracks your Leader's HP, and applies your Leader's **leader ability** throughout the duel.
 
 - Your Leader starts at 20 HP and **can't go above 20 HP**. Any HP it would regain beyond 20 is lost.
 - Your Leader is **not one of your Characters**. When a card or rule refers to or counts "your Characters", it doesn't include your Leader.
@@ -78,7 +76,7 @@ Holds your D20, which tracks your Leader's HP (or track it on the Leader counter
 - **Exhaust:** turn a Character sideways (tap it). An exhausted Character can't attack or block.
 - **Ready:** turn an exhausted Character upright again (untap it).
 - **In play:** on your board.
-- **HP:** your Leader's hit points, tracked on its D20 or the app's Leader counter.
+- **HP:** your Leader's hit points, tracked on its D20.
 - **Energy card:** any card in an Energy row: number cards and face-up spent Aces. A face-down Ace isn't an Energy card.
 - **Interrupt:** an Ace or Character ability used on your opponent's turn, in one of the two interrupt windows of their Combat phase (see Interrupts).
 - **Face-down Ace:** an interrupt Ace after use. It gives no stats until you flip it face up with your Energy action.
@@ -159,11 +157,11 @@ Interrupts are used only in these two windows. You can't interrupt during your o
 
 For example, your opponent attacks with two Characters and you block one with your Clubs Character. After blockers are declared, you play Barricade, an interrupt Ace, and your blocker gets +2 Defense until end of combat. Barricade goes face down in your Clubs Energy row. On your next turn, you may use your Energy action to flip it face up, and your Clubs Character then gets +1 Attack and +1 Defense from it.
 
-## Winning & Post-Duel Ledger Sync
+## Winning & Recording the Duel
 
 - **Victory:** The first player to reduce the opposing Leader from 20 HP to 0 HP wins the duel.
-- **Settlement:** The winner records the result in the app, and the two phones exchange signed confirmations by QR code.
-- **Offline ledger:** Both phones add the signed duel record to their local ledger. No internet connection is needed.
+- **Settlement:** Both players confirm the result.
+- **Ledger:** Each player can add the confirmed result to their own ledger, in the app or on paper.
 
 ## Quick Reference
 

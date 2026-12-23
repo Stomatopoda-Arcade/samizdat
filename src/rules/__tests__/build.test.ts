@@ -25,11 +25,10 @@ describe('rules build', () => {
     expect(BUNDLED.sections.at(-1).slug).toBe(QUICK_REFERENCE_SLUG);
   });
 
-  it('lists dice for HP and Character stats, with the app counters as an alternative', () => {
-    const supplies = SOURCE.split(/^## /m).find((part) => part.startsWith('Required Supplies'))!;
+  it('lists dice for HP and Character stats', () => {
+    const supplies = SOURCE.split(/^## /m).find((part) => part.startsWith('What You Need'))!;
     expect(supplies).toMatch(/twenty-sided dice \(D20\), 1 per player/);
     expect(supplies).toMatch(/8 six-sided dice \(D6\) per player, 2 for each of your Characters/);
-    expect(supplies).toMatch(/Instead of dice, you can use the \*\*Counters\*\*/);
   });
 
   it('reads the version and title', () => {
@@ -77,6 +76,13 @@ describe('rules build', () => {
 
 describe('rules text', () => {
   const text = SOURCE.replace(/\*/g, '');
+
+  it('mentions the app rarely, and always with the paper alternative', () => {
+    const mentions = text.split('\n').filter((line) => /\b(app|phones?|QR|tab)\b/i.test(line));
+    expect(mentions.length).toBeGreaterThan(0);
+    expect(mentions.length).toBeLessThanOrEqual(2);
+    for (const line of mentions) expect(line).toMatch(/\b(printed|paper)\b/);
+  });
 
   it.each([
     ['default stats', /no stats has 0 Attack and 1 Defense/],
@@ -147,7 +153,7 @@ describe('rules text', () => {
     ['deck composition', /1 Leader:.*\n.*1 Character per suit.*\n.*1 Ace per suit/],
     ['singleton', /no Character may appear in a deck more than once, and that includes the Leader/],
     ['Leader ability only', /Leader contributes only its leader ability/],
-    ['set content hashes', /compares set content hashes/],
+    ['compare decks', /Players show each other their decks/],
     [
       'free play single set',
       /each deck uses cards from a (\*\*)?single set(\*\*)?, from any universe\. You and your opponent may use different sets/,

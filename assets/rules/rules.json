@@ -1,10 +1,10 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "title": "Samizdat Rules",
   "sections": [
     {
-      "slug": "required-supplies",
-      "title": "Required Supplies",
+      "slug": "what-you-need",
+      "title": "What You Need",
       "tokens": [
         {
           "type": "space"
@@ -64,46 +64,19 @@
             },
             {
               "type": "list_item",
-              "text": "The Samizdat app installed on both players' phones.",
+              "text": "The card text for both players' decks, in the Samizdat app or on printed set sheets.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "The Samizdat app installed on both players' phones.",
+                  "text": "The card text for both players' decks, in the Samizdat app or on printed set sheets.",
                   "tokens": [
                     {
                       "type": "text",
-                      "text": "The Samizdat app installed on both players' phones."
+                      "text": "The card text for both players' decks, in the Samizdat app or on printed set sheets."
                     }
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "space"
-        },
-        {
-          "type": "paragraph",
-          "text": "Instead of dice, you can use the **Counters** in the app's Duel tab, with or without a duel in progress. They have a Leader HP counter that starts at 20, and an Attack/Defense counter for each suit that starts at 0/1. Each player uses the counters on their own phone.",
-          "tokens": [
-            {
-              "type": "text",
-              "text": "Instead of dice, you can use the "
-            },
-            {
-              "type": "strong",
-              "text": "Counters",
-              "tokens": [
-                {
-                  "type": "text",
-                  "text": "Counters"
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "text": " in the app's Duel tab, with or without a duel in progress. They have a Leader HP counter that starts at 20, and an Attack/Defense counter for each suit that starts at 0/1. Each player uses the counters on their own phone."
             }
           ]
         },
@@ -121,7 +94,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Each player brings a **deck**, built in the app's Decks tab. A deck tells you what the cards in your physical deck do:",
+          "text": "Each player brings a **deck**, chosen before the duel:",
           "tokens": [
             {
               "type": "text",
@@ -139,7 +112,7 @@
             },
             {
               "type": "text",
-              "text": ", built in the app's Decks tab. A deck tells you what the cards in your physical deck do:"
+              "text": ", chosen before the duel:"
             }
           ]
         },
@@ -304,7 +277,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Free play:** each deck uses cards from a **single set**, from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards installed, can be used in a duel. The Decks tab still saves decks that mix sets, but they can't be taken into a duel.",
+          "text": "**Free play:** each deck uses cards from a **single set**, from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards, can be used in a duel.",
           "tokens": [
             {
               "type": "strong",
@@ -332,7 +305,7 @@
             },
             {
               "type": "text",
-              "text": ", from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards installed, can be used in a duel. The Decks tab still saves decks that mix sets, but they can't be taken into a duel."
+              "text": ", from any universe. You and your opponent may use different sets. Only a complete single-set deck, with all nine cards, can be used in a duel."
             }
           ]
         },
@@ -355,11 +328,11 @@
           "items": [
             {
               "type": "list_item",
-              "text": "**Loadout selection:** In the app, each player chooses the deck they will play.",
+              "text": "**Loadout selection:** Each player chooses the deck they will play.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Loadout selection:** In the app, each player chooses the deck they will play.",
+                  "text": "**Loadout selection:** Each player chooses the deck they will play.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -373,7 +346,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " In the app, each player chooses the deck they will play."
+                      "text": " Each player chooses the deck they will play."
                     }
                   ]
                 }
@@ -381,25 +354,25 @@
             },
             {
               "type": "list_item",
-              "text": "**QR scan:** Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen.",
+              "text": "**Compare decks:** Players show each other their decks, including the Leader ability and suit abilities.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**QR scan:** Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen.",
+                  "text": "**Compare decks:** Players show each other their decks, including the Leader ability and suit abilities.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "QR scan:",
+                      "text": "Compare decks:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "QR scan:"
+                          "text": "Compare decks:"
                         }
                       ]
                     },
                     {
                       "type": "text",
-                      "text": " Players scan each other's QR codes to lock in the duel. The app checks that both phones have the same content for every set the two decks use (it compares set content hashes), and shows the opponent's Leader ability and suit abilities on screen."
+                      "text": " Players show each other their decks, including the Leader ability and suit abilities."
                     }
                   ]
                 }
@@ -407,11 +380,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts.",
+              "text": "**Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts.",
+                  "text": "**Prepare the playfield:** Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -425,7 +398,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside. If you use the app's Counters instead, they reset to fresh values when the duel starts."
+                      "text": " Each player places 1 Joker face-up as their Leader card, sets their D20 to 20, and places it on the Joker. Set any extra Joker aside."
                     }
                   ]
                 }
@@ -892,11 +865,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.",
+              "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters.",
+                  "text": "**Tracking stats:** place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -910,7 +883,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone. Or use that suit's Attack/Defense counter in the app's Counters."
+                      "text": " place 2 D6 on each Character, one showing its total Attack and one its total Defense, and update them as its stats change. While it has 0 Attack, leave the Attack die off and use the Defense die alone."
                     }
                   ]
                 }
@@ -1110,11 +1083,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Holds your D20, which tracks your Leader's HP (or track it on the Leader counter in the app's Counters), and applies your Leader's **leader ability** throughout the duel.",
+          "text": "Holds your D20, which tracks your Leader's HP, and applies your Leader's **leader ability** throughout the duel.",
           "tokens": [
             {
               "type": "text",
-              "text": "Holds your D20, which tracks your Leader's HP (or track it on the Leader counter in the app's Counters), and applies your Leader's "
+              "text": "Holds your D20, which tracks your Leader's HP, and applies your Leader's "
             },
             {
               "type": "strong",
@@ -1299,11 +1272,11 @@
             },
             {
               "type": "list_item",
-              "text": "**HP:** your Leader's hit points, tracked on its D20 or the app's Leader counter.",
+              "text": "**HP:** your Leader's hit points, tracked on its D20.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**HP:** your Leader's hit points, tracked on its D20 or the app's Leader counter.",
+                  "text": "**HP:** your Leader's hit points, tracked on its D20.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -1317,7 +1290,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " your Leader's hit points, tracked on its D20 or the app's Leader counter."
+                      "text": " your Leader's hit points, tracked on its D20."
                     }
                   ]
                 }
@@ -2897,8 +2870,8 @@
       ]
     },
     {
-      "slug": "winning-post-duel-ledger-sync",
-      "title": "Winning & Post-Duel Ledger Sync",
+      "slug": "winning-recording-the-duel",
+      "title": "Winning & Recording the Duel",
       "tokens": [
         {
           "type": "space"
@@ -2936,11 +2909,11 @@
             },
             {
               "type": "list_item",
-              "text": "**Settlement:** The winner records the result in the app, and the two phones exchange signed confirmations by QR code.",
+              "text": "**Settlement:** Both players confirm the result.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Settlement:** The winner records the result in the app, and the two phones exchange signed confirmations by QR code.",
+                  "text": "**Settlement:** Both players confirm the result.",
                   "tokens": [
                     {
                       "type": "strong",
@@ -2954,7 +2927,7 @@
                     },
                     {
                       "type": "text",
-                      "text": " The winner records the result in the app, and the two phones exchange signed confirmations by QR code."
+                      "text": " Both players confirm the result."
                     }
                   ]
                 }
@@ -2962,25 +2935,25 @@
             },
             {
               "type": "list_item",
-              "text": "**Offline ledger:** Both phones add the signed duel record to their local ledger. No internet connection is needed.",
+              "text": "**Ledger:** Each player can add the confirmed result to their own ledger, in the app or on paper.",
               "tokens": [
                 {
                   "type": "text",
-                  "text": "**Offline ledger:** Both phones add the signed duel record to their local ledger. No internet connection is needed.",
+                  "text": "**Ledger:** Each player can add the confirmed result to their own ledger, in the app or on paper.",
                   "tokens": [
                     {
                       "type": "strong",
-                      "text": "Offline ledger:",
+                      "text": "Ledger:",
                       "tokens": [
                         {
                           "type": "text",
-                          "text": "Offline ledger:"
+                          "text": "Ledger:"
                         }
                       ]
                     },
                     {
                       "type": "text",
-                      "text": " Both phones add the signed duel record to their local ledger. No internet connection is needed."
+                      "text": " Each player can add the confirmed result to their own ledger, in the app or on paper."
                     }
                   ]
                 }

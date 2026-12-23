@@ -5,7 +5,7 @@
  * Node only: pdfkit and the fonts are devDependencies and never reach the app.
  */
 import { buildRules } from '../src/rules/build';
-import type { RulesDocument, RulesToken } from '../src/rules/types';
+import { QUICK_REFERENCE_SLUG, type RulesDocument, type RulesToken } from '../src/rules/types';
 
 import {
   contentWidth,
@@ -205,13 +205,23 @@ export function renderRulesDocument(
 
   drawTitleBlock(doc, rules.title, [`Rules version ${rules.version}`]);
   const width = contentWidth(doc);
-  rules.sections.forEach((section, i) => {
+  const numbered = rules.sections.filter((s) => s.slug !== QUICK_REFERENCE_SLUG);
+  numbered.forEach((section, i) => {
     const next = section.tokens.find((t) => t.type !== 'space');
     keep(GAP.section + KEY_HEADING.height + firstLine(next));
     space(GAP.section);
     drawKeyBadgeHeading(doc, String(i + 1), section.title);
     blocks(section.tokens, MARGIN, width, GAP.block);
   });
+
+  // The quick reference is a page of its own at the end, so it can be used without the rest.
+  const quickReference = rules.sections.find((s) => s.slug === QUICK_REFERENCE_SLUG);
+  if (quickReference) {
+    doc.addPage();
+    drawTitleBlock(doc, quickReference.title, [`${rules.title}, version ${rules.version}`]);
+    space(GAP.block);
+    blocks(quickReference.tokens, MARGIN, width, GAP.block);
+  }
 
   return finish();
 }

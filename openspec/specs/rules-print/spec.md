@@ -44,11 +44,18 @@ The rules PDF SHALL contain every section of `docs/rules.md` in order, with its 
 - **THEN** the PDF shows the steps numbered 1, 2, 3 and so on, in order
 
 ### Requirement: Rules PDF uses the print style
-The rules PDF SHALL use the shared print style, with each top-level rules section starting with a numbered key-badge heading.
+The rules PDF SHALL use the shared print style, with each top-level rules section except the Quick Reference starting with a numbered key-badge heading.
 
 #### Scenario: Styled rules
 - **WHEN** a player opens the rules PDF
 - **THEN** it shows the Samizdat logo and wordmark on the first page, the typewriter face throughout, and key-badge section headings
+
+### Requirement: Quick Reference page
+The rules PDF SHALL show the Quick Reference by itself on a single last page, unnumbered, opening with the same full header as the first page (logo, wordmark, title and rules version) in place of the running header.
+
+#### Scenario: Printing only the quick reference
+- **WHEN** a player prints only the last page of the rules PDF
+- **THEN** they get the complete Quick Reference with its own full header, and no other section
 
 ### Requirement: Rules PDF keeps headings with their content
 The rules PDF SHALL NOT leave a heading as the last line on a page: a heading that would not fit with at least its next line SHALL start on the next page.

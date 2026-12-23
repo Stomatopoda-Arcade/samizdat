@@ -88,6 +88,8 @@ interface DocState {
   trace?: Trace;
   /** Pages without a running header, whose number is centred on `centerX` at `y` instead. */
   gridPages: Map<number, { centerX: number; y: number }>;
+  /** Pages opened by a title block, which replaces the running header. */
+  titlePages: Set<number>;
 }
 const states = new WeakMap<PDFKit.PDFDocument, DocState>();
 const stateOf = (doc: PDFKit.PDFDocument) => states.get(doc)!;
@@ -128,7 +130,7 @@ export function newDocument({
   for (const [name, path] of Object.entries(FONTS)) doc.registerFont(name, path);
   doc.font('regular').fillColor(PALETTE.ink);
 
-  const state: DocState = { page: 0, trace, gridPages: new Map() };
+  const state: DocState = { page: 0, trace, gridPages: new Map(), titlePages: new Set() };
   states.set(doc, state);
   doc.on('pageAdded', () => {
     state.page = doc.bufferedPageRange().count - 1;
@@ -198,7 +200,7 @@ function decoratePages(doc: PDFKit.PDFDocument, title: string) {
     const { width, height } = doc.page;
     const grid = state.gridPages.get(i);
     inMargin(doc, () => {
-      if (i > 0 && !grid) {
+      if (i > 0 && !grid && !state.titlePages.has(i)) {
         drawLogo(doc, MARGIN, HEADER_TOP, HEADER_LOGO);
         doc.font('regular').fontSize(8).fillColor(PALETTE.muted);
         doc.text(title, MARGIN + HEADER_LOGO + 6, HEADER_TOP + 3, {
@@ -402,7 +404,7 @@ export function drawLogo(doc: PDFKit.PDFDocument, x: number, y: number, size: nu
 export const contentWidth = (doc: PDFKit.PDFDocument) => doc.page.width - 2 * MARGIN;
 
 /**
- * Draws the first page's title block: the logo and `samizdat` wordmark, the document title, an
+ * Draws a title block at the top of the current page, in place of its running header: the logo and `samizdat` wordmark, the document title, an
  * optional lead paragraph, the details beneath, and a red rule. Leaves `doc.y` under the rule.
  */
 export function drawTitleBlock(
@@ -411,6 +413,7 @@ export function drawTitleBlock(
   details: string[],
   lead?: string,
 ) {
+  stateOf(doc).titlePages.add(pageIndex(doc));
   const width = contentWidth(doc);
   const logoSize = 44;
   const top = doc.page.margins.top;

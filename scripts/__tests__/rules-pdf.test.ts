@@ -45,12 +45,28 @@ describe('renderRulesPdf', () => {
     );
   });
 
-  it('numbers each section on a key badge', async () => {
+  it('numbers each section except the quick reference on a key badge', async () => {
     const { texts: drawn } = await texts(FIXTURE);
     const names = drawn.map((t) => t.text);
+    expect(names.indexOf('1')).toBeGreaterThan(-1);
     expect(names.indexOf('1')).toBeLessThan(names.indexOf('Setup'));
-    expect(names.indexOf('2')).toBeLessThan(names.indexOf('Quick Reference'));
+    expect(names).not.toContain('2');
   });
+
+  it.each(['a4', 'letter'] as const)(
+    'puts the quick reference on one %s page of its own, last, with a full header',
+    async (paper) => {
+      const markdown = readFileSync(join(__dirname, '..', '..', 'docs', 'rules.md'), 'utf8');
+      const { trace, texts: drawn } = await texts(markdown, paper);
+      const title = drawn.find((t) => t.text === 'Quick Reference')!;
+      const page = drawn.filter((t) => t.page === title.page);
+      expect(page[0]!.text).toBe('samizdat');
+      expect(page[1]).toBe(title);
+      expect(title.page).toBe(Math.max(...drawn.map((t) => t.page)));
+      const headers = trace.events.filter((e) => e.type === 'header').map((e) => e.page);
+      expect(headers).toEqual(Array.from({ length: title.page - 1 }, (_, i) => i + 1));
+    },
+  );
 
   it('draws bold, italic and code without Markdown syntax', async () => {
     const { texts: drawn } = await texts(FIXTURE);
