@@ -253,6 +253,12 @@ describe('browsing', () => {
     expect(screen.getByText('1')).toBeOnTheScreen();
     expect(screen.getByText('Set · The Press')).toBeOnTheScreen();
     expect(screen.getByTestId('card-default-frame')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: /^Tier 2, / }));
+    expect(screen.getByTestId('ability-modal')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByTestId('ability-modal')).toBeNull();
+    expect(screen.getByTestId('card-view')).toBeOnTheScreen();
   });
 
   it('shows Ace details with effect and timing', async () => {

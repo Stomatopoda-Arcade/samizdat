@@ -237,6 +237,14 @@ describe('deck editor and picker', () => {
     await fireEvent.changeText(screen.getByLabelText('Search by name or tag'), '');
     await fireEvent.press(await screen.findByLabelText('Press Clubs 1 details'));
     expect(await screen.findByTestId('card-view')).toBeOnTheScreen();
+
+    // Opening and closing an ability leaves the preview open and chooses nothing.
+    await fireEvent.press(screen.getByRole('button', { name: /^Tier 2, / }));
+    expect(screen.getByTestId('ability-modal')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByTestId('ability-modal')).toBeNull();
+    expect(screen.getByTestId('card-view')).toBeOnTheScreen();
+    expect((await getDeck(mockDb.current!, deck.id))?.slots.leader).toBeNull();
   });
 
   it("says when the deck's set is not installed, and offers no cards", async () => {
