@@ -249,21 +249,13 @@ describe('escapeMarkdown', () => {
 });
 
 describe('renderMarkdown', () => {
-  it('renders the whole sheet with set text shown literally', () => {
+  it('renders the set details and a setlist by suit, with set text shown literally', () => {
     const sheet = sheetOf({
       description: 'A *set*.',
       characters: [
-        {
-          ...character('spades'),
-          name: '# Hash_name',
-          flavor: 'Two\nlines_ ',
-          abilities: {
-            tier1: { name: 'Bold', text: 'Deal **2** damage_now' },
-            tier2: { name: 'Two', text: 'Line one\nLine two' },
-            tier3: { name: 'Three', text: 'x' },
-          },
-          tags: ['a_b'],
-        },
+        { ...character('spades', 1), name: '# Hash_name' },
+        { ...character('spades', 2), name: '1. Numbered' },
+        { ...character('spades', 3), name: '- Dashed' },
         character('hearts'),
         character('diamonds'),
         character('clubs'),
@@ -272,31 +264,40 @@ describe('renderMarkdown', () => {
     const markdown = renderMarkdown(sheet);
     const tokens = marked.lexer(markdown);
     const headings = tokens.filter((t): t is Tokens.Heading => t.type === 'heading');
-    expect(headings.slice(0, 3).map((h) => [h.depth, rendered(h.raw)])).toEqual([
+    expect(headings.map((h) => [h.depth, rendered(h.raw)])).toEqual([
       [1, 'Test Set'],
       [2, '♠ Spades'],
-      [3, '# Hash_name'],
+      [2, '♥ Hearts'],
+      [2, '♦ Diamonds'],
+      [2, '♣ Clubs'],
+    ]);
+    const lists = tokens.filter((t): t is Tokens.List => t.type === 'list');
+    expect(lists).toHaveLength(5);
+    expect(rendered(lists[1]!.raw).split('\n')).toEqual([
+      '# Hash_name · Character',
+      '1. Numbered · Character',
+      '- Dashed · Character',
+      `${ace('spades').name} · Ace`,
     ]);
     const text = rendered(markdown);
     expect(text).toContain('A *set*.');
-    expect(text).toContain('Character · ♠ Spades · Attack 0 · Defense 1\nTags: a_b');
-    expect(text).toContain('Tier 1 · Bold\nDeal **2** damage_now');
-    expect(text).toContain('Tier 2 · Two\nLine one\nLine two');
-    expect(text).toContain('Two\nlines_');
     expect(text).toContain(`Content hash: ${HASH.slice(0, 12)}`);
-    // Flavor is italic; nothing else in the card text is.
-    expect(marked.parse(markdown, { async: false }).match(/<em>/g)).toHaveLength(1);
-    expect(markdown).not.toMatch(/<strong>Deal/);
   });
 
-  it('includes every piece of set text in sheet order', () => {
-    const sheet = sheetOf({ description: 'Desc', authors: ['A'], license: 'L' });
+  it('leaves out stats, effects, tags and flavor', () => {
+    const sheet = sheetOf({
+      characters: [
+        { ...character('spades'), tags: ['a-tag'], flavor: 'Some flavor.' },
+        character('hearts'),
+        character('diamonds'),
+        character('clubs'),
+      ],
+    });
     const text = rendered(renderMarkdown(sheet));
-    let at = 0;
-    for (const piece of sheetTexts(sheet)) {
-      const found = text.indexOf(piece.text, at);
-      expect(found).toBeGreaterThanOrEqual(0);
-      at = found;
+    for (const entry of sheet.sections.flatMap((s) => s.entries)) {
+      expect(text).toContain(entry.name.text);
+      for (const field of entry.fields) expect(text).not.toContain(field.text.text);
     }
+    expect(text).not.toMatch(/Attack|Defense|Tier|Leader|Timing|a-tag|Some flavor/);
   });
 });

@@ -2,27 +2,31 @@
 
 ## Purpose
 
-Lets players use a set without the app by giving set creators a printable Markdown and PDF reference of every card in the set, generated alongside the set archive by the set tooling.
+Lets players use a set without the app by giving set creators a printable PDF reference of every card in the set and a Markdown setlist, generated alongside the set archive by the set tooling.
 
 ## Requirements
 
 ### Requirement: Print sheet generated with the archive
-When the pack command packs a valid set, it SHALL also write a Markdown print sheet and a PDF print sheet next to the archive, with the archive's file name and the extensions `.md` and `.pdf`.
+When the pack command packs a valid set, it SHALL also write a Markdown print sheet as `README.md` in the set's folder, and a PDF print sheet next to the archive with the archive's file name and the extension `.pdf`. The generated `README.md` SHALL NOT be included in the archive. The command SHALL replace a `README.md` it generated earlier, but SHALL keep any other existing `README.md`, print a warning, and still write the archive and PDF.
 
 #### Scenario: Default output paths
 - **WHEN** a creator packs `sets/my-set` without options
-- **THEN** `sets/my-set.zip`, `sets/my-set.md` and `sets/my-set.pdf` are written and the command prints all three paths
+- **THEN** `sets/my-set.zip`, `sets/my-set/README.md` and `sets/my-set.pdf` are written and the command prints all three paths
 
 #### Scenario: Custom archive path
-- **WHEN** a creator packs with `--out dist/release.zip`
-- **THEN** the print sheets are written as `dist/release.md` and `dist/release.pdf`
+- **WHEN** a creator packs `sets/my-set` with `--out dist/release.zip`
+- **THEN** the print sheets are written as `sets/my-set/README.md` and `dist/release.pdf`
+
+#### Scenario: Creator's own README
+- **WHEN** the set's folder has a `README.md` the pack command did not generate
+- **THEN** that file is unchanged, a warning names it, and the archive and PDF are written
 
 ### Requirement: No print sheet for an invalid set
 The pack command SHALL NOT write or overwrite either print sheet when the set fails validation.
 
 #### Scenario: Invalid set
 - **WHEN** a creator packs a set with an unbalanced suit
-- **THEN** the problems are listed, the command exits with status 1, and no `.md` or `.pdf` file is written
+- **THEN** the problems are listed, the command exits with status 1, and no `README.md` or `.pdf` file is written
 
 ### Requirement: Opting out of the print sheet
 The pack command SHALL accept `--no-print`, which skips both print sheets and leaves any existing sheet files untouched.
@@ -57,7 +61,7 @@ The print sheet SHALL group cards by suit in the order Spades, Hearts, Diamonds,
 - **THEN** the Spades section with its Character comes before the Hearts section with its Ace
 
 ### Requirement: Character entries
-Each Character entry SHALL show its name, suit, base Attack and base Defense, Tier 1, Tier 2 and Tier 3 abilities and its leader ability, each ability with its name and text. It SHALL also show the Character's tags and flavor text when it has them. Omitted base stats SHALL be shown with their defaults.
+Each Character entry in the PDF SHALL show its name, suit, base Attack and base Defense, Tier 1, Tier 2 and Tier 3 abilities and its leader ability, each ability with its name and text. It SHALL also show the Character's tags and flavor text when it has them. Omitted base stats SHALL be shown with their defaults.
 
 #### Scenario: Default stats
 - **WHEN** a Character omits base Attack and base Defense
@@ -68,7 +72,7 @@ Each Character entry SHALL show its name, suit, base Attack and base Defense, Ti
 - **THEN** its three tier abilities appear labelled Tier 1, Tier 2 and Tier 3, followed by its leader ability labelled Leader
 
 ### Requirement: Ace entries
-Each Ace entry SHALL show its name, suit, timing and effect. It SHALL also show the effect name, tags and flavor text when the Ace has them. An Ace without a timing SHALL be shown with the default timing "Your Main Phase.".
+Each Ace entry in the PDF SHALL show its name, suit, timing and effect. It SHALL also show the effect name, tags and flavor text when the Ace has them. An Ace without a timing SHALL be shown with the default timing "Your Main Phase.".
 
 #### Scenario: Default timing
 - **WHEN** an Ace omits `timing`
@@ -82,23 +86,23 @@ Each Ace entry SHALL show its name, suit, timing and effect. It SHALL also show 
 The print sheets SHALL show all set text exactly as written: markup characters SHALL NOT be interpreted as formatting, and line breaks in multi-line fields SHALL be kept.
 
 #### Scenario: Markdown characters in text
-- **WHEN** an ability's text is `Deal **2** damage_now`
+- **WHEN** a set's description is `Deal **2** damage_now`
 - **THEN** both the rendered Markdown and the PDF show `Deal **2** damage_now` without bold or italics
 
 #### Scenario: Line breaks
-- **WHEN** an ability's text contains a line break
+- **WHEN** a set's description contains a line break
 - **THEN** the text continues on a new line at that point in both sheets
 
-### Requirement: Same content in both formats
-The Markdown and PDF print sheets SHALL contain the same information in the same order. The PDF's card previews and cut-out sheet are additions to the PDF only and SHALL NOT appear in the Markdown sheet.
+### Requirement: Markdown setlist
+The Markdown print sheet SHALL contain the same set header as the PDF and, under each suit's heading, a list of the suit's cards in the same order as the PDF. Each list item SHALL show only the card's name and whether it is a Character or an Ace. The Markdown sheet SHALL NOT include stats, abilities, timing, effects, tags, flavor text or images.
 
 #### Scenario: Comparing formats
 - **WHEN** a creator reads both sheets for one set
-- **THEN** every set header field and card entry in one also appears, in the same order, in the other
+- **THEN** both show the same header fields and the same cards in the same order
 
-#### Scenario: Card images only in the PDF
-- **WHEN** a creator reads both sheets for a set with frames and art
-- **THEN** the PDF shows card previews and ends with the cut-out sheet, and the Markdown sheet has no images
+#### Scenario: Card details only in the PDF
+- **WHEN** a creator reads both sheets for a set with frames, art and flavor text
+- **THEN** the PDF shows each card's text, preview and cut-out, and the Markdown sheet shows only each card's name and kind
 
 ### Requirement: Printable PDF
 The PDF SHALL use the shared print style, SHALL keep each card entry on a single page whenever the entry fits on one page, and SHALL render the suit symbols and Latin, Greek and Cyrillic letters.
@@ -120,7 +124,7 @@ When set text contains characters the PDF cannot render, such as emoji, the pack
 
 #### Scenario: Emoji in flavor text
 - **WHEN** a Character's flavor text contains an emoji
-- **THEN** the zip and both sheets are written, a warning names the card and its flavor field, and the Markdown sheet keeps the emoji
+- **THEN** the zip and both sheets are written and a warning names the card and its flavor field
 
 ### Requirement: Suit colours in the PDF
 The PDF SHALL draw Hearts and Diamonds symbols and badges in press red and Spades and Clubs in ink.

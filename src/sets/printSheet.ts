@@ -3,9 +3,10 @@ import { SUITS, type Ace, type Character, type SetManifest, type Suit } from './
 import { SUIT_LABEL, SUIT_SYMBOL } from './suits';
 
 /**
- * The print sheet: a printable reference of every card in a set, written beside the zip by
- * `npm run set:pack`. `buildPrintSheet` fixes its content and order once; the Markdown renderer
- * below and the PDF renderer in `scripts/` both walk the same model, so the two never drift.
+ * The print sheet: a printable reference of every card in a set, written by
+ * `npm run set:pack`. `buildPrintSheet` fixes its content and order once. The PDF renderer in
+ * `scripts/` shows all of it; the Markdown renderer below shows only the set's details and a
+ * list of its cards.
  *
  * Pure and dependency-free so it can be tested in Jest. Never imported by the app.
  */
@@ -227,7 +228,12 @@ export function escapeMarkdown(text: string, { midLine = false } = {}): string {
 const md = (t: SheetText) => escapeMarkdown(t.text);
 const mdInline = (t: SheetText) => escapeMarkdown(t.text, { midLine: true });
 
-/** Renders the sheet as CommonMark. */
+const KIND_LABEL: Record<SheetEntry['kind'], string> = { character: 'Character', ace: 'Ace' };
+
+/**
+ * Renders the set's details and its setlist, each card's name and kind by suit, as CommonMark.
+ * Card stats, effects, tags and flavor are only in the PDF.
+ */
 export function renderMarkdown(sheet: PrintSheet): string {
   const blocks: string[] = [`# ${mdInline(sheet.title)}`];
   if (sheet.description) blocks.push(md(sheet.description));
@@ -235,18 +241,8 @@ export function renderMarkdown(sheet: PrintSheet): string {
 
   for (const section of sheet.sections) {
     blocks.push(`## ${section.heading}`);
-    for (const entry of section.entries) {
-      blocks.push(`### ${mdInline(entry.name)}`);
-      const meta = [escapeMarkdown(entry.summary)];
-      if (entry.tags.length > 0) meta.push(`Tags: ${entry.tags.map(mdInline).join(', ')}`);
-      blocks.push(meta.join('\\\n'));
-      for (const field of entry.fields) {
-        const title = field.name ? `${field.label} · ${mdInline(field.name)}` : field.label;
-        blocks.push(`**${title}**\\\n${md(field.text)}`);
-      }
-      // Emphasis can't close after whitespace, so trailing spaces (invisible anyway) are dropped.
-      if (entry.flavor) blocks.push(`*${escapeMarkdown(entry.flavor.text.trimEnd())}*`);
-    }
+    // A name starts its list item, where block markers count, so it needs the full escapes.
+    blocks.push(section.entries.map((e) => `- ${md(e.name)} · ${KIND_LABEL[e.kind]}`).join('\n'));
   }
   return `${blocks.join('\n\n')}\n`;
 }

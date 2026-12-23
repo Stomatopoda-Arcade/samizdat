@@ -183,26 +183,34 @@ From a checkout of the Samizdat repository (Node.js as pinned in `.nvmrc`):
 
 ```sh
 npm install
-npm run set:pack -- path/to/my-set                     # writes path/to/my-set.zip, .md and .pdf
+npm run set:pack -- path/to/my-set                     # writes my-set.zip, my-set.pdf and my-set/README.md
 npm run set:pack -- path/to/my-set --out my-set.zip
 ```
 
 The folder must contain `set.json` and the images it references. The script validates the set
 with the app's own rules, prints every problem it finds, and writes a reproducible zip containing
 only `set.json` and the referenced files. Packing the same folder twice gives byte-identical
-zips. It prints the content hash the app will show. Next to the zip it also writes a print sheet
-of the set's cards (see below). An invalid set writes nothing.
+zips. It prints the content hash the app will show. It also writes a setlist and a print
+sheet of the set's cards (see below). An invalid set writes nothing.
 
 ## Printing a set
 
 Players who'd rather not use a phone at the table can print the set instead. `set:pack` writes
-a **print sheet** with the same name as the zip: `my-set.md` (Markdown) and `my-set.pdf`.
-Both list the same things in the same order:
+two files: a **setlist**, `README.md` in the set's folder, and a full **print sheet**,
+`my-set.pdf`, next to the zip and with the same name. Both start with the set's details and list
+its cards in the same order:
 
 - the set's name, version, universe and short content hash, so players can check the sheet
   matches the set in the app, plus the description, authors and license if the set has them;
 - every card, grouped by suit (Spades, Hearts, Diamonds, Clubs), Characters first, then Aces,
-  each in `set.json` order;
+  each in `set.json` order.
+
+The setlist gives only each card's name and whether it's a Character or an Ace. It isn't added
+to the zip. Packing again updates it, but a `README.md` you wrote yourself is never replaced:
+`set:pack` warns you and leaves it alone.
+
+The PDF print sheet adds the rest:
+
 - for a Character: suit, base Attack and Defense (defaults filled in), Tier 1–3 abilities,
   leader ability, tags and flavor;
 - for an Ace: suit, timing ("Your Main Phase." when `timing` is left out), effect, tags and
@@ -212,7 +220,7 @@ Text appears exactly as written in `set.json`: markup such as `**bold**` isn't a
 line breaks are kept.
 
 The PDF is styled after the Samizdat logo: typewriter type, ink on white pages, a red accent.
-It adds two things the Markdown sheet leaves out:
+Besides the card text, it has:
 
 - **Card previews.** Each card's entry shows the card's art box beside its text: the art (or
   the suit symbol) cropped to 4:3, with no frame and no text. Each entry, with its preview,
@@ -238,7 +246,8 @@ npm run set:pack -- path/to/my-set --no-print          # only the zip
 
 The PDF can show the suit symbols and Latin, Greek and Cyrillic letters. Characters it can't
 show, such as emoji, appear as empty boxes in the PDF: `set:pack` lists each card and field
-affected, and still packs the set. The Markdown sheet keeps them.
+affected, and still packs the set. The setlist keeps any in the set's details and
+card names.
 
 ## Sharing a set
 
