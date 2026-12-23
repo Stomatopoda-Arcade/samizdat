@@ -143,6 +143,18 @@ export function SetDetail() {
       })}
       {shown.length === 0 ? <Body muted>No cards match these filters.</Body> : null}
 
+      <Button
+        title="Export PDF"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/print/[setId]', params: { setId: set.id } })}
+        disabled={removing}
+      />
+      <Button
+        title="Edit a copy"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/copy/[setId]', params: { setId: set.id } })}
+        disabled={removing}
+      />
       <Button title="Remove set" variant="danger" onPress={remove} busy={removing} />
       <ErrorText>{error}</ErrorText>
     </Screen>

@@ -7,20 +7,16 @@ import { readFileSync } from 'node:fs';
 import Module from 'node:module';
 import { dirname, join } from 'node:path';
 
-/** 2.5 × 3.5 in at 300 dpi, for frames. */
-export const CARD_PIXELS = { width: 750, height: 1050 } as const;
-/** The cut-out's 4:3 art box, 156 × 117 pt, at about 300 dpi. */
-export const ART_PIXELS = { width: 660, height: 495 } as const;
+import {
+  ART_PIXELS,
+  CARD_PIXELS,
+  imageKey,
+  JPEG_QUALITY,
+  type PreparedImage,
+  type WantedImage,
+} from '../src/print/images';
 
-/** Frames are stretched over the whole card, as the app does; art is cropped to its box. */
-export type ImageKind = 'frame' | 'art';
-
-export interface PreparedImage {
-  data: Buffer;
-  format: 'png' | 'jpeg';
-  width: number;
-  height: number;
-}
+export { imageKey };
 
 /**
  * Loads sharp on first use, not at the top, so packing with --no-print never needs its native
@@ -42,8 +38,6 @@ function loadSharp(): typeof import('sharp').default {
   return require(entry);
 }
 
-export const imageKey = (kind: ImageKind, path: string) => `${kind}:${path}`;
-
 /**
  * Loads each distinct image once: rotated per EXIF, frames resized to exactly the card's
  * pixels, art cropped to 4:3 around its centre and shrunk to the art box's pixels (never
@@ -51,7 +45,7 @@ export const imageKey = (kind: ImageKind, path: string) => `${kind}:${path}`;
  * Keyed by `imageKey`.
  */
 export async function prepareImages(
-  wanted: { kind: ImageKind; path: string }[],
+  wanted: WantedImage[],
   readImage: (path: string) => Uint8Array,
 ): Promise<Map<string, PreparedImage>> {
   const sharp = loadSharp();
@@ -70,7 +64,7 @@ export async function prepareImages(
       );
     const { data, info } = hasAlpha
       ? await pipeline.png().toBuffer({ resolveWithObject: true })
-      : await pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 88 }).toBuffer({
+      : await pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: JPEG_QUALITY }).toBuffer({
           resolveWithObject: true,
         });
     out.set(key, {

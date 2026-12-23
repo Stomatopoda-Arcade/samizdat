@@ -37,12 +37,12 @@ Applied after the MVP, from playtesting and rules review.
 
 ## Next: hand-to-hand play — Planned
 
-Goal: give players a reason to go out and find each other. The cards you can play spread only by meeting other players in person, the way samizdat spread through carbon copies passed hand to hand. Applied in this order. The OpenSpec changes are not written yet.
+Goal: give players a reason to go out and find each other. The cards you can play spread only by meeting other players in person, the way samizdat spread through carbon copies passed hand to hand. Applied in this order. Each step's OpenSpec change is written when the step is next.
 
 | Order | Change | Delivers | Status |
 |---|---|---|---|
-| 1 | `signed-set-authorship` | A set carries its author's public key. The author's key signs releases, so the app can tell the real author from anyone else | Planned |
-| 2 | `in-app-set-builder` | Players build a set inside the app: universe, Characters, Aces, abilities, stats and art, checked against the set format as they go. The app signs each release with the author's key and exports it as a set zip to pass on, so a set author needs no computer or `set:pack` | Planned |
+| 1 | `in-app-set-builder` | Players build a set inside the app: universe, Characters, Aces, abilities, stats, art and frames, checked against the set format as they go. The app exports each release as an unsigned set zip to pass on, and the PDF print sheet of any installed set, so a set author needs no computer or `set:pack` | Completed |
+| 2 | `signed-set-authorship` | A set carries its author's public key. The author's key signs releases, both from the in-app builder and from `set:pack`, so the app can tell the real author from anyone else | Planned |
 | 3 | `starter-set` | One starter set comes with the app, and every player can use all of its cards. New players build their first decks from it in the deck builder, so they can duel on day one. Starter cards have no lineage and can't be copied. Every player gets the same cards, so a new ID gains nothing | Planned |
 | 4 | `held-cards-and-lineage` | Separates *knowing* a set (the zip, which still spreads freely) from *holding* its cards. Held cards are signed copies, each with its generation and the signed result of the duel it was copied in. Each card's generation goes inside the signed offer and accept, and every ledger entry keeps the raw signed offer and accept, so the opponent's own signature covers the cards and generations they played. The deck builder uses only held cards and the starter set | Planned |
 | 5 | `author-originals` | The set author issues generation-zero copies in person, signed to a specific player's fingerprint, with a print run the author chooses for each card | Planned |

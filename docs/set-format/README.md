@@ -177,6 +177,36 @@ have:
 So **raise `version` whenever you change anything**; otherwise players who already have the set
 are warned that its contents differ.
 
+## Building a set in the app
+
+You don't need a computer to make a set. **Library → Set builder** has forms for the set, its
+universe and every card, and writes the same `.zip` this page describes. The rest of this page is
+for sets written by hand, but its rules apply to both.
+
+- **Drafts** are saved on your device as you type, and can be unfinished. The builder lists what
+  is still missing and opens the card to fix. Drafts aren't part of the encrypted backup: to keep
+  a set safe, release it and save the file somewhere else too.
+- **Ids** are made for you from the names, with a random ending. They never change when you
+  rename something, so players' decks keep their cards.
+- **Up to 8 Characters and 8 Aces per suit.** This is the builder's limit, not the format's. A
+  copied set that has more keeps them in its draft, but can't be released until you remove the
+  extra cards.
+- **Images** are your own: choose card art and suit frames from your photos or files. The app
+  shrinks them (art to 1200 pixels on its longest side, frames to 1050), saves them as WebP and
+  removes details stored in a photo, such as its location. It has no drawing tools.
+- **Release and share** checks the draft, installs the release in your own Library and opens the
+  share sheet with the zip. Each release needs a higher version than the last.
+- **Export PDF**, on any installed set's page and after a release, makes the same print sheet as
+  `set:pack` (see [Printing a set](#printing-a-set)) in A4 or US Letter. It lists any characters
+  the PDF can't show before you share it.
+- **Releases aren't signed.** The author names are only text, and nothing in the file proves who
+  wrote it.
+
+To work on a set you made with `set:pack`, import its zip, open the set in the Library and choose
+**Edit a copy → Start a new release**. The set keeps its ids, so your next release replaces it.
+**Start a new set** makes a separate set from the same cards instead. That works with any
+installed set, but ask its authors before you share your version.
+
 ## Packing a set
 
 From a checkout of the Samizdat repository (Node.js as pinned in `.nvmrc`):
@@ -195,7 +225,8 @@ sheet of the set's cards (see below). An invalid set writes nothing.
 
 ## Printing a set
 
-Players who'd rather not use a phone at the table can print the set instead. `set:pack` writes
+Players who'd rather not use a phone at the table can print the set instead. The app exports the
+print sheet described here from any installed set's page: **Export PDF**. `set:pack` writes
 two files: a **setlist**, `README.md` in the set's folder, and a full **print sheet**,
 `my-set.pdf`, next to the zip and with the same name. Both start with the set's details and list
 its cards in the same order:

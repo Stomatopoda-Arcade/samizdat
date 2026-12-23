@@ -36,6 +36,10 @@ If the loser missed step 3, they can show the countersignature again from that d
 
 No network is involved at any step: everything passes between the phones as QR codes.
 
+## Making your own set
+
+**Library → Set builder** makes a set on your phone: write the Characters and Aces, add your own card art and frames, then share the set as a file that other players import. Any installed set can also be exported as a printable PDF, with cards to cut out. You can also write a set by hand on a computer. Both are described in [the set format docs](docs/set-format/README.md).
+
 ## Development
 
 Node is managed with [nvm](https://github.com/nvm-sh/nvm) and pinned in `.nvmrc`.

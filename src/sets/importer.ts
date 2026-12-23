@@ -16,7 +16,11 @@ export interface PreparedSetImport {
 
 /** Validates archive bytes fully and compares the set with the installed version, if any. */
 export async function prepareSetImport(db: Db, bytes: Uint8Array): Promise<PreparedSetImport> {
-  const set = readSetArchive(bytes);
+  return prepareLoadedSet(db, readSetArchive(bytes));
+}
+
+/** Compares an already validated set with the installed version, if any. */
+export async function prepareLoadedSet(db: Db, set: LoadedSet): Promise<PreparedSetImport> {
   const installed = await getInstalledSet(db, set.manifest.id);
   const incoming = { version: set.manifest.version, contentHash: set.contentHash };
   return { set, installed, decision: decideInstall(installed, incoming) };

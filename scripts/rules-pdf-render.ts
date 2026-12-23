@@ -2,7 +2,7 @@
  * Renders the game rules (`docs/rules.md`) as a PDF in the shared print style, for
  * `npm run rules:pdf`. It reads the rules with the same parser as the app's Rules tab
  * (src/rules/build.ts) and draws the same token types, so the two show the same rules.
- * Node only: pdfkit and the fonts are devDependencies and never reach the app.
+ * Node only: the app shows the rules on screen instead.
  */
 import { buildRules } from '../src/rules/build';
 import { QUICK_REFERENCE_SLUG, type RulesDocument, type RulesToken } from '../src/rules/types';

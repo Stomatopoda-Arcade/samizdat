@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { BackupError, checkPassphrase, exportBackup, MIN_PASSPHRASE_LENGTH } from '@/backup';
 import { shareBackupFile } from '@/backup/files';
+import { countDrafts } from '@/builder/repository';
 import { getDb } from '@/db';
 import { useIdentityStore } from '@/identity/store';
 
@@ -16,6 +17,16 @@ export function ExportBackup() {
   const [passError, setPassError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
+  const [hasDrafts, setHasDrafts] = useState(false);
+
+  useEffect(() => {
+    getDb()
+      .then(countDrafts)
+      .then(
+        (count) => setHasDrafts(count > 0),
+        () => {}, // Only a notice; exporting reports database problems itself.
+      );
+  }, []);
 
   async function submit() {
     setError(null);
@@ -60,6 +71,14 @@ export function ExportBackup() {
           can recover it.
         </Body>
       </Card>
+      {hasDrafts ? (
+        <Card>
+          <Body>
+            Set drafts aren&apos;t in the backup. To keep a set safe, release it and save its set
+            file somewhere else too.
+          </Body>
+        </Card>
+      ) : null}
       <Field
         label={`Passphrase (at least ${MIN_PASSPHRASE_LENGTH} characters)`}
         value={passphrase}

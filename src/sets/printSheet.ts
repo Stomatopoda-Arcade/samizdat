@@ -5,10 +5,10 @@ import { SUIT_LABEL, SUIT_SYMBOL } from './suits';
 /**
  * The print sheet: a printable reference of every card in a set, written by
  * `npm run set:pack`. `buildPrintSheet` fixes its content and order once. The PDF renderer in
- * `scripts/` shows all of it; the Markdown renderer below shows only the set's details and a
+ * `src/print/` shows all of it; the Markdown renderer below shows only the set's details and a
  * list of its cards.
  *
- * Pure and dependency-free so it can be tested in Jest. Never imported by the app.
+ * Pure and dependency-free so it can be tested in Jest.
  */
 
 /** Timing the rules use for an Ace that doesn't declare one. */

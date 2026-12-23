@@ -1,6 +1,6 @@
 import type { SetStorage } from '@/sets/storage';
 
-type Op = 'createDir' | 'writeFile' | 'rename' | 'remove';
+type Op = 'createDir' | 'writeFile' | 'readFile' | 'rename' | 'remove';
 
 /** In-memory SetStorage with failure injection, for installer tests. */
 export class MemorySetStorage implements SetStorage {
@@ -38,6 +38,13 @@ export class MemorySetStorage implements SetStorage {
     const files = this.dirs.get(dir);
     if (!files) throw new Error(`${dir} does not exist`);
     files.set(path, bytes.slice());
+  }
+  async readFile(dir: string, path: string) {
+    this.maybeFail('readFile');
+    return this.dirs.get(dir)?.get(path)?.slice() ?? null;
+  }
+  async removeFile(dir: string, path: string) {
+    this.dirs.get(dir)?.delete(path);
   }
   async rename(from: string, to: string) {
     this.maybeFail('rename');

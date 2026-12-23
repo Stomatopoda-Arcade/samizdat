@@ -1,17 +1,22 @@
 /**
- * Where installed set files live: one directory per installed set version, named
- * `<setId>@<hash12>`, under a single sets folder. Names given to these methods are directory
- * names inside that folder; paths are validated archive paths inside a directory.
+ * A folder of directories, each holding the files of one set. Installed sets have a directory per
+ * version, named `<setId>@<hash12>`, under the sets folder; drafts have one each, named by draft
+ * id, under the drafts folder. Names given to these methods are directory names inside the folder;
+ * paths are validated archive paths inside a directory.
  */
 export interface SetStorage {
-  /** Directory names currently in the sets folder. */
+  /** Directory names currently in the folder. */
   list(): Promise<string[]>;
   exists(dir: string): Promise<boolean>;
   /** Creates an empty directory. */
   createDir(dir: string): Promise<void>;
   /** Writes a file, creating intermediate directories. */
   writeFile(dir: string, path: string, bytes: Uint8Array): Promise<void>;
-  /** Renames a directory inside the sets folder. */
+  /** A file's bytes, or null if it doesn't exist. */
+  readFile(dir: string, path: string): Promise<Uint8Array | null>;
+  /** Deletes a file. Missing files are ignored. */
+  removeFile(dir: string, path: string): Promise<void>;
+  /** Renames a directory inside the folder. */
   rename(from: string, to: string): Promise<void>;
   /** Deletes a directory and its contents. Missing directories are ignored. */
   remove(dir: string): Promise<void>;

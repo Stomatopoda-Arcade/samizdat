@@ -5,6 +5,10 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 // Set SAMIZDAT_RELEASE=1 when building a release.
 const isRelease = process.env.SAMIZDAT_RELEASE === '1';
 
+// Two plugins write the camera permission text, so both must use the same one. Turning it off in
+// expo-image-picker would block the camera on Android and break duel code scanning.
+const cameraPermission = 'Samizdat uses the camera to scan duel codes from the other player.';
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'samizdat',
@@ -38,10 +42,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-camera',
       {
-        cameraPermission: 'Samizdat uses the camera to scan duel codes from the other player.',
+        cameraPermission,
         // Duels only scan QR codes: no video recording, so no microphone.
         microphonePermission: false,
         recordAudioAndroid: false,
+      },
+    ],
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'Samizdat opens your photos so you can choose art for sets you build.',
+        cameraPermission,
+        microphonePermission: false,
       },
     ],
     [

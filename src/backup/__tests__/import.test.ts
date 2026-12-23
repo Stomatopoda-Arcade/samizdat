@@ -1,3 +1,4 @@
+import { buildDraft, insertDraft, listDrafts } from '@/builder/repository';
 import { signingDomain } from '@/crypto/encoding';
 import { sign, verify } from '@/crypto/sign';
 import { migrate } from '@/db/migrate';
@@ -5,6 +6,7 @@ import { MIGRATIONS } from '@/db/migrations';
 import type { Db } from '@/db/types';
 import { createIdentity, loadIdentity, loadSigningSeed } from '@/identity/service';
 import { readSeed } from '@/identity/seedStore';
+import { readyContent } from '@/test/draftFixtures';
 import * as memory from '@/test/memorySecureStore';
 import { openTestDb, type TestDb } from '@/test/nodeSqlite';
 
@@ -47,6 +49,18 @@ describe('backup export and import', () => {
   });
 
   afterEach(() => db.close());
+
+  it('leaves set drafts out of the backup, and keeps those already on the device', async () => {
+    await createIdentity(db, 'Ada', () => 111);
+    await insertDraft(db, buildDraft(readyContent('Not backed up')));
+    const file = await exportBackup(db, PASS, { scrypt: FAST });
+    await onOtherDevice(async (other) => {
+      await insertDraft(other, buildDraft(readyContent('Already here')));
+      await importBackup(other, file, PASS);
+      const names = (await listDrafts(other)).map((d) => d.content.name);
+      expect(names).toEqual(['Already here']);
+    });
+  });
 
   it('restores the same name and fingerprint on a fresh install', async () => {
     const original = await createIdentity(db, 'Ada', () => 111);

@@ -44,6 +44,9 @@ export function LibraryHome() {
   const importButton = (
     <Button title="Import a set" onPress={() => router.push('/import')} disabled={busy} />
   );
+  const builderButton = (
+    <Button title="Set builder" variant="secondary" onPress={() => router.push('/drafts')} />
+  );
   const demoButton = demo ? null : (
     <Button
       title={universes.length === 0 ? 'Install the demo set' : 'Reinstall the demo set'}
@@ -64,6 +67,7 @@ export function LibraryHome() {
             demo set to look around.
           </Body>
           {importButton}
+          {builderButton}
           {demoButton}
         </>
       ) : (
@@ -78,6 +82,7 @@ export function LibraryHome() {
             />
           ))}
           {importButton}
+          {builderButton}
           {demoButton}
         </>
       )}

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { cleanUpDraftStorage, getDraftStorage } from '@/builder/storage';
 import { getDb } from '@/db';
 
 import { installDemoOnFirstRun, installDemoSet } from './demo';
@@ -33,7 +34,7 @@ let started: Promise<void> | null = null;
 
 /**
  * Runs once per launch, after a Samizdat ID exists: deletes leftovers from interrupted
- * installs, then installs the demo set on first run.
+ * installs, installs the demo set on first run, then deletes images left by deleted drafts.
  */
 export function startLibrary(): Promise<void> {
   started ??= (async () => {
@@ -46,6 +47,11 @@ export function startLibrary(): Promise<void> {
       }
     } catch (e) {
       useLibraryStore.setState({ startError: `Couldn't install the demo set: ${message(e)}` });
+    }
+    try {
+      await cleanUpDraftStorage(await getDb(), getDraftStorage());
+    } catch {
+      // Only unused files are left behind; the next launch tries again.
     }
   })();
   return started;

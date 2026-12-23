@@ -36,6 +36,12 @@ export const LIMITS = {
   maxStat: 6,
 } as const;
 
+/**
+ * The most Characters, and the most Aces, a suit can have in a set made with the in-app builder.
+ * Not part of format version 1: importing and `set:pack` still accept larger sets.
+ */
+export const MAX_CARDS_PER_SUIT = 8;
+
 export const DEFAULT_BASE_ATTACK = 0;
 export const DEFAULT_BASE_DEFENSE = 1;
 

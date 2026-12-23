@@ -180,4 +180,23 @@ export const MIGRATIONS: readonly Migration[] = [
       `);
     },
   },
+  {
+    version: 7,
+    async up(db) {
+      // Sets being written in the builder. `draft_json` is an unfinished manifest (see
+      // `DraftContent`); its images are files in the drafts folder, in a directory named `id`.
+      // `released_*` describe the latest release, or the installed set a draft continues.
+      await db.execAsync(`
+        CREATE TABLE set_drafts (
+          id TEXT PRIMARY KEY,
+          set_id TEXT NOT NULL UNIQUE,
+          draft_json TEXT NOT NULL,
+          released_version TEXT,
+          released_hash TEXT,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL
+        );
+      `);
+    },
+  },
 ];
