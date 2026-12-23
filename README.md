@@ -1,6 +1,10 @@
 # Samizdat
 
-Samizdat is a companion app for a physical card game played with standard playing cards. It is a card library, a rules and deck reference, and a duel ledger. It never runs or enforces gameplay: the cards stay on the table.
+Samizdat is a two-player dueling card game played in person with standard playing cards. Each player brings a deck of a Leader, four Characters and four Aces, and their playing cards stand in for them: face cards summon and upgrade Characters, number cards power them up, and Aces trigger one-off effects. The first player to reduce the opposing Leader from 20 HP to 0 wins. The full rules are in [`docs/rules.md`](docs/rules.md).
+
+This is the companion app for the game. It is a card library, a rules and deck reference, and a duel ledger. It never runs or enforces gameplay: the cards stay on the table.
+
+Download the Android app (APK) and a printable PDF of the rules from the [GitHub releases page](https://github.com/Stomatopoda-Arcade/samizdat/releases).
 
 ## Offline, no accounts
 
