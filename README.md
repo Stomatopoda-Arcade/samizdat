@@ -1,6 +1,8 @@
 # Samizdat
 
-Samizdat is a two-player dueling card game played in person with standard playing cards. Each player brings a deck of a Leader, four Characters and four Aces, and their playing cards stand in for them: face cards summon and upgrade Characters, number cards power them up, and Aces trigger one-off effects. The first player to reduce the opposing Leader from 20 HP to 0 wins. The full rules are in [`docs/rules.md`](docs/rules.md).
+Samizdat is a two-player dueling card game system played in person with standard playing cards. Each player brings a deck of a Leader, four Characters and four Aces, and their playing cards stand in for them: face cards summon and upgrade Characters, number cards power them up, and Aces trigger one-off effects. The first player to reduce the opposing Leader from 20 HP to 0 wins. The full rules are in [`docs/rules.md`](docs/rules.md).
+
+The game is completely open: anyone can build their own sets, with their own cards, art and rules, and share them with other players. See [Making your own set](#making-your-own-set).
 
 This is the companion app for the game. It is a card library, a rules and deck reference, and a duel ledger. It never runs or enforces gameplay: the cards stay on the table.
 
