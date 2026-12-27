@@ -76,6 +76,17 @@ app shows. It isn't committed: run the command again after changing `docs/rules.
 creators get a printable sheet of their cards from `npm run set:pack`; see
 [the set format docs](docs/set-format/README.md#printing-a-set).
 
+### Website
+
+[`site/`](site) is a one-page introduction to the game with diagrams that play as you scroll. It
+shows newcomers how a duel works and links to the full rules. It is plain HTML, CSS and
+JavaScript with no build step:
+
+- **View it:** open `site/index.html` in a browser.
+- **Publish it:** copy the `site/` folder to any static web host.
+- **Keep it right:** it shows only the game's basics, so most rules changes don't affect it. If one
+  of those basics changes, reread the page and update it.
+
 ### Release builds
 
 Set `SAMIZDAT_RELEASE=1` when building a release. On Android this removes the `INTERNET` permission, so the operating system enforces the no-network rule. Development builds keep it because the Metro dev server needs it.

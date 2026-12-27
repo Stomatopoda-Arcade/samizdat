@@ -1,0 +1,432 @@
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url('fonts/DejaVuSansMono.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url('fonts/DejaVuSansMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* The palette of src/print/style.ts. Red text only goes on white or the key face: on the key ring
+   or ink its contrast is too low. */
+:root {
+  --ink: #1c1a17;
+  --muted: #5a554d;
+  --red: #c8321e;
+  --ring: #d9d3c5;
+  --key-face: #f3eddf;
+  --white: #ffffff;
+  /* How far to scroll for each step of a diagram. */
+  --step-length: 60vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--key-face);
+  color: var(--ink);
+  font:
+    1rem/1.5 'DejaVu Sans Mono',
+    ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Title */
+.title {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--red);
+}
+.logo {
+  flex: 1 1 0;
+  min-height: 7rem;
+  width: 100%;
+  padding-top: 2rem;
+  display: block;
+}
+.band {
+  padding: 1.75rem 1.5rem;
+  border-top: 8px solid var(--ink);
+  background: var(--key-face);
+  text-align: center;
+}
+.wordmark {
+  display: block;
+  width: min(100%, 30rem);
+  margin: 0 auto 1rem;
+}
+.band p {
+  max-width: 36rem;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.band .cue {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+/* Scenes */
+.scene + .scene:not(#deck, .red-scene, .play) {
+  border-top: 2px solid var(--ink);
+}
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 72rem;
+  padding: 1.25rem 1.5rem;
+}
+.words {
+  width: 100%;
+  max-width: 34rem;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--red);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--key-face);
+  box-shadow: 0 0 0 3px var(--ring);
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: max(17rem, min(34rem, 75vh));
+  overflow: visible;
+}
+.red-scene {
+  background: var(--red);
+  color: var(--white);
+}
+.red-scene h2 {
+  border-color: var(--key-face);
+}
+.play {
+  padding: 5rem 1.5rem;
+  background: var(--ink);
+  color: var(--key-face);
+}
+.play .words {
+  margin: 0 auto;
+}
+.play p {
+  margin-bottom: 1.5rem;
+}
+.play ul {
+  padding: 0;
+  list-style: none;
+}
+.play li {
+  margin-bottom: 0.75rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 56.25rem) {
+  .inner {
+    flex-direction: row;
+    justify-content: center;
+    gap: 4rem;
+    padding: 2rem 3rem;
+  }
+  .words {
+    flex: 1 1 0;
+  }
+  .inner .words p,
+  .play .words p {
+    font-size: 1.125rem;
+  }
+  .diagram {
+    flex: 1 1 0;
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Diagrams. Sizes are in the units of the 360-wide drawings; 15 is the smallest that stays
+   readable on a 320 px phone. */
+.diagram text {
+  fill: var(--ink);
+  font-size: 15px;
+  text-anchor: middle;
+}
+.diagram .strong {
+  font-weight: 700;
+}
+.diagram .name {
+  font-size: 18px;
+}
+.diagram .start {
+  text-anchor: start;
+}
+.diagram .soft,
+.diagram .struck {
+  fill: var(--muted);
+}
+.diagram .struck {
+  text-decoration: line-through;
+}
+.diagram .big {
+  font-size: 26px;
+  font-weight: 700;
+}
+.diagram .pip {
+  font-size: 34px;
+}
+.diagram .stat {
+  font-size: 38px;
+  font-weight: 700;
+}
+.diagram .hp {
+  fill: var(--key-face);
+  font-size: 22px;
+  font-weight: 700;
+}
+.diagram .huge {
+  font-size: 56px;
+}
+.diagram .banner {
+  fill: var(--white);
+  font-size: 32px;
+  font-weight: 700;
+}
+.diagram .red {
+  fill: var(--red);
+}
+.card {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.named {
+  stroke-width: 3;
+}
+.slot {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.card-back {
+  fill: var(--red);
+}
+.tier-off {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.d20-body {
+  fill: var(--ink);
+}
+.d20-lines {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* Steps */
+[data-show]:not(.on) {
+  opacity: 0;
+  visibility: hidden;
+}
+.turn,
+.die {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.turn:not(.on) {
+  transform: scaleX(0);
+}
+.deal:not(.on) {
+  transform: translateY(-28px);
+}
+.trade {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.trade:not(.on) {
+  transform: translateY(-28px);
+}
+/* The traded cards shrink into the deck, which is drawn over them. */
+#recruit[data-step='4'] .trade {
+  transform: translate(var(--to-deck), 148px) scale(0.9);
+}
+.trade:nth-of-type(4) {
+  --to-deck: 30px;
+}
+.trade:nth-of-type(5) {
+  --to-deck: -90px;
+}
+.trade:nth-of-type(6) {
+  --to-deck: -210px;
+}
+.pick:not(.on) {
+  transform: translateX(-170px);
+}
+.block:not(.on) {
+  transform: translateX(80px);
+}
+#fight[data-step='2'] .attacker {
+  transform: translateY(-112px);
+}
+#fight[data-step='3'] .attacker {
+  transform: translateY(-28px);
+}
+#win[data-step='1'] .die {
+  transform: rotate(-360deg);
+}
+#win[data-step='2'] .die {
+  transform: rotate(-240deg);
+}
+#win[data-step='3'] .die {
+  transform: rotate(-120deg);
+}
+
+/* Scrolling through the steps. script.js adds "animated" unless the visitor asked for reduced
+   motion, and "static" to the scenes that don't fit on the screen. */
+.animated .scene[data-steps]:not(.static) {
+  height: calc(100vh + 4 * var(--step-length));
+}
+.animated .scene:not(.static) > .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+/* On a short screen the diagram shrinks to fit, down to the size where its text is still readable. */
+.animated .scene:not(.static) .inner {
+  max-height: 100vh;
+  max-height: 100svh;
+}
+@media (max-width: 56.24rem) {
+  .animated .scene:not(.static) .words {
+    flex-shrink: 0;
+  }
+}
+.animated .scene:not(.static) .diagram {
+  min-height: 14.5rem;
+}
+.animated .scene:not(.static) :is([data-show], .attacker, .die) {
+  transition:
+    transform 400ms ease-out,
+    opacity 300ms ease-out,
+    visibility 300ms;
+}
+/* The old side of a card turns away before the new one turns in, and numbers swap at once. */
+.animated .scene:not(.static) .turn {
+  transition-duration: 180ms;
+}
+.animated .scene:not(.static) .turn.on {
+  transition-delay: 180ms;
+}
+.animated .scene:not(.static) :is(.attack, .defense, .leader-hp) {
+  transition: none;
+}
+.animated .keycap {
+  animation: press 500ms 300ms ease-in-out;
+}
+.animated .wordmark path {
+  animation: strike 1ms backwards;
+}
+.animated .wordmark path:nth-child(1) {
+  animation-delay: 550ms;
+}
+.animated .wordmark path:nth-child(2) {
+  animation-delay: 660ms;
+}
+.animated .wordmark path:nth-child(3) {
+  animation-delay: 770ms;
+}
+.animated .wordmark path:nth-child(4) {
+  animation-delay: 880ms;
+}
+.animated .wordmark path:nth-child(5) {
+  animation-delay: 990ms;
+}
+.animated .wordmark path:nth-child(6) {
+  animation-delay: 1100ms;
+}
+.animated .wordmark path:nth-child(7) {
+  animation-delay: 1210ms;
+}
+.animated .wordmark path:nth-child(8) {
+  animation-delay: 1320ms;
+}
+@keyframes press {
+  45% {
+    transform: translateY(12px);
+  }
+}
+@keyframes strike {
+  from {
+    opacity: 0;
+  }
+}
