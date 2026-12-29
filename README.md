@@ -83,7 +83,9 @@ shows newcomers how a duel works and links to the full rules. It is plain HTML, 
 JavaScript with no build step:
 
 - **View it:** open `site/index.html` in a browser.
-- **Publish it:** copy the `site/` folder to any static web host.
+- **Publish it:** pushing a change in `site/` to `main` publishes it to GitHub Pages with
+  [this workflow](.github/workflows/site.yml). The repository's Pages source must be set to
+  **GitHub Actions**. The folder also works on any other static web host.
 - **Keep it right:** it shows only the game's basics, so most rules changes don't affect it. If one
   of those basics changes, reread the page and update it.
 
